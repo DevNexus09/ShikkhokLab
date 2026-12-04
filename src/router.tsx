@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
+import { SettingsPage } from '@/pages/SettingsPage'
 
-const routes: [path: string, title: string][] = [
+const routes: [path: string, title: string, element?: ReactNode][] = [
   ['/', 'Landing'],
   ['/login', 'Login'],
   ['/onboarding', 'Onboarding'],
@@ -21,10 +23,13 @@ const routes: [path: string, title: string][] = [
   ['/app/mentor', 'Mentor Inbox'],
   ['/app/mentor/review/:sessionId', 'Mentor Review'],
   ['/app/principal', 'Principal Dashboard'],
-  ['/app/settings', 'Settings'],
+  ['/app/settings', 'Settings', <SettingsPage />],
   ['*', '404 Not Found'],
 ]
 
 export const router = createBrowserRouter(
-  routes.map(([path, title]) => ({ path, element: <PlaceholderPage title={title} /> })),
+  routes.map(([path, title, element]) => ({
+    path,
+    element: element ?? <PlaceholderPage title={title} />,
+  })),
 )

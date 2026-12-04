@@ -1,9 +1,136 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
-  --color-brand-50: oklch(0.97 0.02 165);
-  --color-brand-500: oklch(0.6 0.13 165);
-  --color-brand-600: oklch(0.52 0.12 165);
-  --color-brand-700: oklch(0.45 0.1 165);
+  --font-display: 'Bricolage Grotesque', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+
+  /* Primary: deep flag green */
+  --color-primary-50: #eaf4ee;
+  --color-primary-100: #cfe6d8;
+  --color-primary-200: #a3cfb4;
+  --color-primary-300: #6fb38c;
+  --color-primary-400: #3e9466;
+  --color-primary-500: #1f7a4d;
+  --color-primary-600: #146c43;
+  --color-primary-700: #0f5132;
+  --color-primary-800: #0b3d26;
+  --color-primary-900: #072a1a;
+
+  /* Accent: marigold */
+  --color-accent-50: #fff8e6;
+  --color-accent-100: #fdecc0;
+  --color-accent-200: #fbdc8a;
+  --color-accent-300: #f8c94d;
+  --color-accent-400: #f5b81f;
+  --color-accent-500: #f2a900;
+  --color-accent-600: #cc8a00;
+  --color-accent-700: #9e6a00;
+  --color-accent-800: #7a5200;
+  --color-accent-900: #4f3500;
+
+  /* Status */
+  --color-danger-50: #fcedeb;
+  --color-danger-100: #f8d5d1;
+  --color-danger-200: #efaaa2;
+  --color-danger-500: #c0392b;
+  --color-danger-600: #a93226;
+  --color-danger-700: #8e2a20;
+  --color-danger-800: #6e2019;
+  --color-success-50: #e9f6ee;
+  --color-success-100: #cdebd8;
+  --color-success-500: #2e8b57;
+  --color-success-600: #237a48;
+  --color-success-700: #1b5e37;
+  --color-warning-50: #fff6e0;
+  --color-warning-100: #fde8b4;
+  --color-warning-500: #e09b00;
+  --color-warning-600: #b37a00;
+  --color-warning-700: #8a5d00;
+  --color-info-50: #eaf2fb;
+  --color-info-100: #cfe1f6;
+  --color-info-500: #2f74c0;
+  --color-info-600: #2563a8;
+  --color-info-700: #1d4e85;
+
+  /* Paper, ink and warm greys */
+  --color-surface: #fbf8f2;
+  --color-surface-sunken: #f4efe5;
+  --color-ink: #1c1c1a;
+  --color-line: #e6e0d4;
+  --color-line-strong: #8f887d; /* form borders: 3:1 against white */
+  --color-muted-50: #f7f5f0;
+  --color-muted-100: #efece5;
+  --color-muted-200: #e2ded5;
+  --color-muted-300: #cbc5ba;
+  --color-muted-400: #a39c90;
+  --color-muted-500: #7d776d;
+  --color-muted-600: #625d55;
+  --color-muted-700: #4a4640;
+  --color-muted-800: #33302c;
+
+  /* Classroom simulator only */
+  --color-chalk: #1f3b2f;
+  --color-chalk-light: #2a4d3d;
+  --color-chalk-text: #eeeadf;
+
+  --shadow-soft: 0 1px 2px rgb(28 28 26 / 0.05), 0 2px 8px rgb(28 28 26 / 0.05);
+  --shadow-lift: 0 8px 24px rgb(28 28 26 / 0.12), 0 2px 6px rgb(28 28 26 / 0.06);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-sheet-up: sheet-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-in-right: slide-in-right 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-surface font-body text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-accent-400);
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
