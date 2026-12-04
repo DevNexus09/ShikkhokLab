@@ -7,6 +7,7 @@ import { practiceSessions } from '@/data/practiceSessions'
 import { principalStats } from '@/data/principal'
 import { rechecks } from '@/data/rechecks'
 import { reteachPacks } from '@/data/reteachPacks'
+import { newTeacherReadiness } from '@/data/readiness'
 import { SATHI_FALLBACK, helpSnippets, sathiScripts } from '@/data/sathi'
 import type {
   AppNotification,
@@ -19,6 +20,7 @@ import type {
   Persona,
   PracticeSession,
   PrincipalStats,
+  ReadinessProgress,
   ReCheck,
   ReteachPack,
   SathiMessage,
@@ -194,6 +196,8 @@ export function simulateSheetProcessing(
 }
 
 // ---------------------------------------------------------------- Practise
+
+export const getReadiness = (): Promise<ReadinessProgress> => respond(newTeacherReadiness)
 
 export const getSessions = (): Promise<SessionSummary[]> =>
   respond(practiceSessions.map(summarizeSession).sort((a, b) => b.date.localeCompare(a.date)))

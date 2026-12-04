@@ -116,3 +116,12 @@ export interface MentorInboxItem {
   note: string
   commentCount: number
 }
+
+/** New teacher's rehearsal progress toward their first real class. */
+export interface ReadinessProgress {
+  practiceMinutesThisMonth: number
+  practiceMinutesGoal: number
+  /** Coach overall score per session, oldest first (1 to 5). */
+  scores: number[]
+  readyAt: number
+}

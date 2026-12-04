@@ -7,6 +7,7 @@ import { useLanguage } from '@/context/useLanguage'
 import { MobileNav } from './MobileNav'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
+import type { ShellContext } from './useShell'
 
 /** Layout for every /app/* route. */
 export function AppShell() {
@@ -66,7 +67,7 @@ export function AppShell() {
           className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] outline-none sm:px-6 md:pb-10 lg:px-8"
         >
           <div key={pathname} className="animate-fade-in">
-            <Outlet />
+            <Outlet context={{ openSathi: () => setSathiOpen(true) } satisfies ShellContext} />
           </div>
         </main>
       </div>

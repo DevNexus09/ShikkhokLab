@@ -6,6 +6,7 @@ import { LoginPage } from '@/pages/LoginPage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { SettingsPage } from '@/pages/SettingsPage'
+import { TeacherHomePage } from '@/pages/TeacherHomePage'
 
 type RouteDef = [path: string, title: string, element?: ReactNode]
 
@@ -22,7 +23,7 @@ const publicRoutes: RouteDef[] = [
 ]
 
 const appRoutes: RouteDef[] = [
-  ['/app', 'Teacher Home'],
+  ['/app', 'Teacher Home', <TeacherHomePage />],
   ['/app/find', 'Class Tests'],
   ['/app/find/new', 'New Diagnostic'],
   ['/app/find/:testId', 'Find Results'],
