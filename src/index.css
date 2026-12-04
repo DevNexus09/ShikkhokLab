@@ -97,6 +97,20 @@
       transform: translateX(100%);
     }
   }
+  --animate-confetti: confetti 2s ease-in both;
+  @keyframes confetti {
+    0% {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(420px) rotate(540deg);
+    }
+  }
 }
 
 @layer base {
