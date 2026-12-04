@@ -1,4 +1,4 @@
-import type { Topic } from './bank'
+import type { Bilingual, Topic } from './bank'
 import type { PersonaId } from './persona'
 
 export type Speaker = 'teacher' | PersonaId
@@ -135,4 +135,46 @@ export interface ReadinessProgress {
   /** Coach overall score per session, oldest first (1 to 5). */
   scores: number[]
   readyAt: number
+}
+
+// ---------------------------------------------------------------- Live classroom simulator
+
+export type KnowledgeState = 'holds' | 'wavering' | 'cleared'
+
+export type ClassMove = 'ask-mitu' | 'model' | 'counter' | 'explain' | 'check'
+
+/** What a simulated student can say; the engine picks a cue, the script supplies the line. */
+export type SimCue =
+  | 'holds'
+  | 'stubborn'
+  | 'wavering'
+  | 'breakthrough'
+  | 'correct'
+  | 'why'
+  | 'joke'
+  | 'guess'
+  | 'repeat'
+
+export interface TeacherLine {
+  bn: string
+  en: string
+  move?: ClassMove
+}
+
+export interface SimScript {
+  lines: Record<PersonaId, Partial<Record<SimCue, Bilingual[]>>>
+  /** Teacher line per teaching-move chip. `{name}` is replaced with a student's Bangla name. */
+  moves: Record<ClassMove, TeacherLine>
+  /** Phrases the fake live transcription "hears" when the mic is tapped. */
+  spoken: TeacherLine[]
+  /** Demo autopilot: teacher lines at seconds from when autopilot starts. */
+  autopilot: (TeacherLine & { at: number })[]
+}
+
+/** A finished live run, handed to the coach feedback screen. */
+export interface LiveRun {
+  durationSec: number
+  mode: 'voice' | 'text'
+  transcript: TranscriptTurn[]
+  knowledgeEvents: KnowledgeStateEvent[]
 }

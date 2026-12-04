@@ -5,22 +5,34 @@ import { ProgressBar } from '@/components/ui/ProgressBar'
 import { cn } from '@/lib/cn'
 import { PROCESSING_STAGES, simulateSheetProcessing } from '@/services/mockApi'
 
-const share = 100 / PROCESSING_STAGES.length
+type PipelineProps = {
+  total: number
+  stages?: string[]
+  /** Where to go once done; defaults to the Find results. */
+  resultsPath?: (testId: string) => string
+}
+
+const findPath = (testId: string) => `/app/find/${testId}`
 
 /** Simulated reading pipeline. Each stage owns an equal slice of the overall progress. */
-export function ProcessingPipeline({ total }: { total: number }) {
+export function ProcessingPipeline({
+  total,
+  stages = PROCESSING_STAGES,
+  resultsPath = findPath,
+}: PipelineProps) {
   const navigate = useNavigate()
   const [percent, setPercent] = useState(0)
+  const share = 100 / stages.length
 
   useEffect(() => {
     let cancelled = false
     simulateSheetProcessing(total, (p) => !cancelled && setPercent(p.percent)).then(
-      ({ testId }) => !cancelled && navigate(`/app/find/${testId}`),
+      ({ testId }) => !cancelled && navigate(resultsPath(testId)),
     )
     return () => {
       cancelled = true
     }
-  }, [total, navigate])
+  }, [total, navigate, resultsPath])
 
   return (
     <div className="space-y-5">
@@ -28,7 +40,7 @@ export function ProcessingPipeline({ total }: { total: number }) {
         {percent < 100 ? `Reading sheets, ${percent}% done` : 'All sheets read. Opening results.'}
       </p>
       <ol className="space-y-3">
-        {PROCESSING_STAGES.map((stage, i) => {
+        {stages.map((stage, i) => {
           const stagePct = Math.min(100, Math.max(0, (percent - i * share) * (100 / share)))
           const done = stagePct === 100
           const active = stagePct > 0 && !done

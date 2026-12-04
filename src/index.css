@@ -4,6 +4,8 @@
   --font-display: 'Bricolage Grotesque', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-body);
+  /* Kalam has no Bangla glyphs; Bangla falls through to Hind Siliguri. */
+  --font-chalk: 'Kalam', 'Hind Siliguri', cursive;
 
   /* Primary: deep flag green */
   --color-primary-50: #eaf4ee;
@@ -112,6 +114,29 @@
     }
   }
   /* Classroom avatars */
+  --animate-wave: wave 0.9s ease-in-out infinite;
+  --animate-typing-dot: typing-dot 1s ease-in-out infinite;
+  @keyframes wave {
+    0%,
+    100% {
+      transform: scaleY(0.3);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes typing-dot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
   --animate-avatar-bounce: avatar-bounce 0.9s ease-in-out infinite;
   --animate-glow-pulse: glow-pulse 1.4s ease-in-out infinite;
   --animate-pop-in: pop-in 260ms cubic-bezier(0.3, 1.5, 0.6, 1) both;
@@ -191,6 +216,20 @@
   }
   .print-root {
     display: block;
+  }
+  /* Reteach pack: flows over several pages, so it gets real margins. */
+  @page pack {
+    margin: 14mm;
+  }
+  body {
+    background: #fff !important;
+  }
+  .reteach-print {
+    page: pack;
+  }
+  .print-break {
+    break-before: page;
+    page-break-before: always;
   }
   .print-root .sheet-paper {
     width: 210mm;

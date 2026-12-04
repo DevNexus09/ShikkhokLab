@@ -8,14 +8,23 @@ export interface StudentGroup {
   activity: string
 }
 
+export interface GroupTask {
+  /** null = the whole class. */
+  groupId: string | null
+  task: string
+}
+
 export interface LessonPlanStep {
+  id: string
   startMin: number
-  durationMin: number
+  endMin: number
   title: string
+  /** The teaching move this step is built on. */
+  move: string
   description: string
   teacherSays?: string
-  groupIds?: string[]
-  materials?: string[]
+  tasks: GroupTask[]
+  materials: string[]
 }
 
 export interface WorksheetItem {
@@ -29,7 +38,15 @@ export interface Worksheet {
   title: string
   instructions: string
   items: WorksheetItem[]
-  stretch: WorksheetItem
+  /** Only the secure group gets a stretch task. */
+  stretch?: WorksheetItem
+}
+
+/** The parts of a pack that "Ask Sathi to rewrite" swaps for simple Bangla. */
+export interface ReteachText {
+  lessonPlan: LessonPlanStep[]
+  groups: Record<string, { focus: string; activity: string }>
+  worksheets: Record<string, { title: string; instructions: string }>
 }
 
 export interface ReteachPack {

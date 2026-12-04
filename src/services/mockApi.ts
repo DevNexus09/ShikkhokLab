@@ -5,10 +5,11 @@ import { notifications } from '@/data/notifications'
 import { personas } from '@/data/personas'
 import { practiceSessions } from '@/data/practiceSessions'
 import { principalStats } from '@/data/principal'
-import { rechecks } from '@/data/rechecks'
-import { reteachPacks } from '@/data/reteachPacks'
+import { recheckQuestions, rechecks } from '@/data/rechecks'
+import { reteachBangla, reteachPacks } from '@/data/reteachPacks'
 import { newTeacherReadiness } from '@/data/readiness'
 import { SATHI_FALLBACK, helpSnippets, sathiScripts } from '@/data/sathi'
+import { simScript } from '@/data/simScript'
 import type {
   AppNotification,
   ClassSection,
@@ -16,6 +17,7 @@ import type {
   DiagnosticTest,
   FindResults,
   HelpSnippet,
+  LiveRun,
   MentorInboxItem,
   Misconception,
   Persona,
@@ -23,10 +25,15 @@ import type {
   PracticeSession,
   PrincipalStats,
   ReadinessProgress,
+  ProveResults,
   ReCheck,
+  ReCheckDraft,
+  ReCheckRow,
   ReteachPack,
+  ReteachText,
   SathiMessage,
   SessionSummary,
+  SimScript,
   Teacher,
   TestSummary,
   Topic,
@@ -241,7 +248,38 @@ export const getPracticeProgress = (): Promise<PracticeProgress> => {
   })
 }
 
+/** Session id the live simulator hands to the feedback screen. */
+export const LIVE_SESSION_ID = 's-new'
+
+// shortcut: in-memory only, a page refresh on /feedback/s-new falls back to the latest mock session.
+let liveRun: LiveRun | undefined
+
+export const getSimScript = (): Promise<SimScript> => respond(simScript)
+
+/** Stores the run so the feedback screen can replay it. Nothing leaves the browser. */
+export function saveLiveRun(run: LiveRun): void {
+  liveRun = run
+}
+
+/** The live run is scored with the most recent mock session's coach feedback. */
+function liveSession(): PracticeSession {
+  const latest = practiceSessions.reduce((a, b) => (b.date > a.date ? b : a))
+  if (!liveRun) return { ...latest, id: LIVE_SESSION_ID }
+  const turnIds = new Set(liveRun.transcript.map((t) => t.id))
+  return {
+    ...latest,
+    ...liveRun,
+    id: LIVE_SESSION_ID,
+    date: new Date().toISOString().slice(0, 10),
+    keyMoments: latest.keyMoments.filter((k) => turnIds.has(k.turnId)),
+    mentorStatus: 'not-shared',
+    mentorComments: [],
+    mentorScore: undefined,
+  }
+}
+
 export const getSession = (id: string): Promise<PracticeSession> => {
+  if (id === LIVE_SESSION_ID) return respond(liveSession())
   const session = practiceSessions.find((s) => s.id === id)
   return session ? respond(session) : notFound('Practice session', id)
 }
@@ -253,11 +291,76 @@ export const getReteachPack = (testId: string): Promise<ReteachPack> => {
   return pack ? respond(pack) : notFound('Reteach pack for test', testId)
 }
 
-export const getReChecks = (): Promise<ReCheck[]> => respond(rechecks)
+/** Simulated Sathi rewrite: returns a pre-written simple-Bangla version of the pack text. */
+export const rewriteReteachInBangla = (testId: string): Promise<ReteachText> => {
+  const text = reteachBangla[testId]
+  return text ? respond(text) : notFound('Bangla rewrite for test', testId)
+}
+
+const summaryOf = (testId: string) => {
+  const test = diagnostics.find((t) => t.id === testId)
+  return test && summarizeTest(test)
+}
+
+export const getReChecks = (): Promise<ReCheckRow[]> =>
+  respond(
+    rechecks
+      .map((recheck) => ({ recheck, test: summaryOf(recheck.testId)! }))
+      .sort((a, b) => b.recheck.date.localeCompare(a.recheck.date)),
+  )
 
 export const getReCheck = (testId: string): Promise<ReCheck> => {
   const recheck = rechecks.find((r) => r.testId === testId)
   return recheck ? respond(recheck) : notFound('Re-check for test', testId)
+}
+
+/** Simulated generator: the misconceptions found on the test, and the pre-written 5-item sheet. */
+export const getReCheckDraft = (testId: string): Promise<ReCheckDraft> => {
+  const test = diagnostics.find((t) => t.id === testId)
+  const section = sections.find((s) => s.id === test?.sectionId)
+  if (!test || !section) return notFound('Test', testId)
+  const found = new Set(test.matches.map((m) => m.misconceptionId))
+  const questions = (recheckQuestions[test.topic] ?? []).filter((q) =>
+    q.predicted.some((p) => found.has(p.misconceptionId)),
+  )
+  // Only offer misconceptions the 5-item sheet can detect.
+  const covered = new Set(questions.flatMap((q) => q.predicted.map((p) => p.misconceptionId)))
+  return respond({
+    test: summarizeTest(test),
+    section,
+    misconceptions: misconceptionBank.filter((m) => covered.has(m.id)),
+    questions,
+  })
+}
+
+export const RECHECK_STAGES = [
+  'Aligning pages (corner markers)',
+  'Reading handwriting (2 reads per answer)',
+  'Comparing with the first diagnostic',
+  'Measuring change per misconception',
+]
+
+export const getProveResults = (testId: string): Promise<ProveResults> => {
+  const recheck = rechecks.find((r) => r.testId === testId && r.status === 'results-in')
+  const test = summaryOf(testId)
+  if (!recheck || !test) return notFound('Re-check results for test', testId)
+  const student = (id: string) => allStudents.find((s) => s.id === id)!
+  const movements = recheck.results.flatMap(({ misconceptionId, ...r }) =>
+    [
+      ...r.clearedStudentIds.map((id) => ({ id, status: 'cleared' as const })),
+      ...r.stillHoldingStudentIds.map((id) => ({
+        id,
+        status: r.newStudentIds.includes(id) ? ('new' as const) : ('still' as const),
+      })),
+    ].map(({ id, status }) => ({ student: student(id), misconceptionId, status })),
+  )
+  const ids = new Set(recheck.results.map((r) => r.misconceptionId))
+  return respond({
+    recheck,
+    test,
+    misconceptions: misconceptionBank.filter((m) => ids.has(m.id)),
+    movements: movements.sort((a, b) => a.student.roll - b.student.roll),
+  })
 }
 
 // ---------------------------------------------------------------- Mentor and principal
