@@ -100,6 +100,7 @@ export interface PracticeSession {
 export interface SessionSummary {
   id: string
   title: string
+  topic: Topic
   date: string
   durationSec: number
   mode: 'voice' | 'text'
@@ -107,6 +108,16 @@ export interface SessionSummary {
   misconceptionIds: string[]
   clearedCount: number
   mentorStatus: MentorStatus
+}
+
+export interface PracticeProgress {
+  /** Oldest first. */
+  trend: { date: string; overall: number }[]
+  /** Minutes rehearsed in the month of the latest session. */
+  minutesThisMonth: number
+  month: string
+  /** Average score per rubric area across all sessions, best first. */
+  rubric: { key: RubricKey; label: string; average: number }[]
 }
 
 export interface MentorInboxItem {

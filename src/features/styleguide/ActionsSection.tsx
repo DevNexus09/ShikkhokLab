@@ -9,6 +9,8 @@ import {
   TriangleAlert,
 } from 'lucide-react'
 import { Avatar } from '@/components/ui/Avatar'
+import { StudentAvatar, type AvatarState } from '@/features/practise/avatars/StudentAvatar'
+import type { PersonaId } from '@/types'
 import { Badge } from '@/components/ui/Badge'
 import { Button, type ButtonVariant } from '@/components/ui/Button'
 import { IconButton } from '@/components/ui/IconButton'
@@ -78,6 +80,22 @@ export function ActionsSection() {
           ))}
         </div>
       </Demo>
+      <Demo label="Classroom students (idle, speaking, raised hand, confused, got it)">
+        {AVATAR_ROWS.map(([persona, state]) => (
+          <figure key={persona} className="flex flex-col items-center gap-1">
+            <StudentAvatar persona={persona} state={state} className="size-20" />
+            <figcaption className="text-xs text-muted-600">{state}</figcaption>
+          </figure>
+        ))}
+      </Demo>
     </Section>
   )
 }
+
+const AVATAR_ROWS: [PersonaId, AvatarState][] = [
+  ['rafi', 'speaking'],
+  ['mitu', 'confused'],
+  ['sabbir', 'raised-hand'],
+  ['nusrat', 'got-it'],
+  ['tanvir', 'idle'],
+]

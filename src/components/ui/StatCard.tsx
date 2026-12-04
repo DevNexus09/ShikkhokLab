@@ -45,20 +45,22 @@ export function StatCard({
           </div>
         )}
       </div>
-      {delta !== undefined && (
+      {(delta !== undefined || caption) && (
         <p className="flex flex-wrap items-center gap-x-1.5 text-sm">
-          <span
-            className={cn(
-              'inline-flex items-center gap-0.5 font-semibold tabular-nums',
-              good === null ? 'text-muted-600' : good ? 'text-success-700' : 'text-danger-700',
-            )}
-          >
-            <Arrow aria-hidden="true" className="size-4" />
-            <span className="sr-only">{delta > 0 ? 'Up' : delta < 0 ? 'Down' : 'No change'}</span>
-            {delta > 0 ? '+' : delta < 0 ? '−' : ''}
-            {Math.abs(delta)}
-            {unit}
-          </span>
+          {delta !== undefined && (
+            <span
+              className={cn(
+                'inline-flex items-center gap-0.5 font-semibold tabular-nums',
+                good === null ? 'text-muted-600' : good ? 'text-success-700' : 'text-danger-700',
+              )}
+            >
+              <Arrow aria-hidden="true" className="size-4" />
+              <span className="sr-only">{delta > 0 ? 'Up' : delta < 0 ? 'Down' : 'No change'}</span>
+              {delta > 0 ? '+' : delta < 0 ? '−' : ''}
+              {Math.abs(delta)}
+              {unit}
+            </span>
+          )}
           {caption && <span className="text-muted-600">{caption}</span>}
         </p>
       )}

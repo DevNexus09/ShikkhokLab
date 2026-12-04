@@ -82,9 +82,11 @@ export interface TestSummary {
   sectionName: string
   date: string
   status: TestStatus
+  sheetsUploaded: number
   studentCount: number
   averageScore: number
   topMisconceptionId?: string
+  topMisconceptionTitle?: string
   topMisconceptionCount: number
   hasRecheck: boolean
 }

@@ -111,6 +111,34 @@
       transform: translateY(420px) rotate(540deg);
     }
   }
+  /* Classroom avatars */
+  --animate-avatar-bounce: avatar-bounce 0.9s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 1.4s ease-in-out infinite;
+  --animate-pop-in: pop-in 260ms cubic-bezier(0.3, 1.5, 0.6, 1) both;
+  @keyframes avatar-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
 }
 
 @layer base {
@@ -146,5 +174,32 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Diagnostic sheet: a copy is portalled into <body> as .print-root and is the only thing printed. */
+.print-root {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  body > :not(.print-root) {
+    display: none !important;
+  }
+  .print-root {
+    display: block;
+  }
+  .print-root .sheet-paper {
+    width: 210mm;
+    max-width: none;
+    height: 296.5mm; /* a hair under 297mm so rounding never spills onto a second page */
+    aspect-ratio: auto;
+    overflow: hidden;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }

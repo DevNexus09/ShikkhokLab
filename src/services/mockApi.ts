@@ -12,12 +12,14 @@ import { SATHI_FALLBACK, helpSnippets, sathiScripts } from '@/data/sathi'
 import type {
   AppNotification,
   ClassSection,
+  DiagnosticQuestion,
   DiagnosticTest,
   FindResults,
   HelpSnippet,
   MentorInboxItem,
   Misconception,
   Persona,
+  PracticeProgress,
   PracticeSession,
   PrincipalStats,
   ReadinessProgress,
@@ -27,6 +29,7 @@ import type {
   SessionSummary,
   Teacher,
   TestSummary,
+  Topic,
 } from '@/types'
 
 /** Every call waits 300–900 ms so loading states are visible in the demo. */
@@ -63,9 +66,11 @@ function summarizeTest(test: DiagnosticTest): TestSummary {
     sectionName: section?.name ?? test.sectionId,
     date: test.date,
     status: test.status,
+    sheetsUploaded: test.sheetsUploaded,
     studentCount: section?.students.length ?? 0,
     averageScore: averageScore(test),
     topMisconceptionId: top?.[0],
+    topMisconceptionTitle: misconceptionBank.find((b) => b.id === top?.[0])?.title.en,
     topMisconceptionCount: top?.[1] ?? 0,
     hasRecheck: Boolean(test.recheckId),
   }
@@ -75,6 +80,7 @@ function summarizeSession(s: PracticeSession): SessionSummary {
   return {
     id: s.id,
     title: s.title,
+    topic: s.topic,
     date: s.date,
     durationSec: s.durationSec,
     mode: s.mode,
@@ -149,6 +155,12 @@ export const getFindResults = (testId: string): Promise<FindResults> => {
   })
 }
 
+/** The 10 printed questions for a topic, taken from that topic's diagnostic. */
+export const getSheetQuestions = (topic: Topic): Promise<DiagnosticQuestion[]> => {
+  const test = diagnostics.find((t) => t.topic === topic)
+  return test ? respond(test.questions) : notFound('Diagnostic sheet', topic)
+}
+
 export interface ProcessingProgress {
   percent: number
   stage: string
@@ -156,23 +168,21 @@ export interface ProcessingProgress {
   total: number
 }
 
-const STAGES = [
-  'Straightening photos',
-  'Finding roll numbers',
-  'Reading handwriting',
-  'Matching answers to the misconception bank',
-  'Grouping students',
+export const PROCESSING_STAGES = [
+  'Aligning pages (corner markers)',
+  'Reading handwriting (2 reads per answer)',
+  'Checking equivalent answers (2/4 = 1/2)',
+  'Matching misconceptions',
 ]
 
 /**
- * Pretends to read answer-sheet photos. Nothing leaves the browser: the files are only counted.
+ * Pretends to read answer-sheet photos. Nothing leaves the browser: only the sheet count is used.
  * Resolves after about 4 seconds with the id of the demo results.
  */
 export function simulateSheetProcessing(
-  files: File[],
+  total: number,
   onProgress: (progress: ProcessingProgress) => void,
 ): Promise<{ testId: string; sheetsRead: number; lowConfidence: number }> {
-  const total = files.length
   const steps = 20
   return new Promise((resolve) => {
     let step = 0
@@ -182,7 +192,12 @@ export function simulateSheetProcessing(
       onProgress({
         percent,
         stage:
-          STAGES[Math.min(STAGES.length - 1, Math.floor((step - 1) / (steps / STAGES.length)))],
+          PROCESSING_STAGES[
+            Math.min(
+              PROCESSING_STAGES.length - 1,
+              Math.floor((step - 1) / (steps / PROCESSING_STAGES.length)),
+            )
+          ],
         processed: Math.round((percent / 100) * total),
         total,
       })
@@ -201,6 +216,30 @@ export const getReadiness = (): Promise<ReadinessProgress> => respond(newTeacher
 
 export const getSessions = (): Promise<SessionSummary[]> =>
   respond(practiceSessions.map(summarizeSession).sort((a, b) => b.date.localeCompare(a.date)))
+
+export const getPracticeProgress = (): Promise<PracticeProgress> => {
+  const sorted = [...practiceSessions].sort((a, b) => a.date.localeCompare(b.date))
+  const month = sorted.at(-1)?.date.slice(0, 7) ?? ''
+  const items = sorted.flatMap((s) => s.coachScore.items)
+  const keys = [...new Set(items.map((i) => i.key))]
+  return respond({
+    trend: sorted.map((s) => ({ date: s.date, overall: s.coachScore.overall })),
+    minutesThisMonth: Math.round(
+      sorted.filter((s) => s.date.startsWith(month)).reduce((t, s) => t + s.durationSec, 0) / 60,
+    ),
+    month,
+    rubric: keys
+      .map((key) => {
+        const mine = items.filter((i) => i.key === key)
+        return {
+          key,
+          label: mine[0].label,
+          average: Math.round((mine.reduce((t, i) => t + i.score, 0) / mine.length) * 10) / 10,
+        }
+      })
+      .sort((a, b) => b.average - a.average),
+  })
+}
 
 export const getSession = (id: string): Promise<PracticeSession> => {
   const session = practiceSessions.find((s) => s.id === id)
