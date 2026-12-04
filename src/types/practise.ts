@@ -1,0 +1,118 @@
+import type { Topic } from './bank'
+import type { PersonaId } from './persona'
+
+export type Speaker = 'teacher' | PersonaId
+
+export interface TranscriptTurn {
+  id: string
+  /** Seconds from the start of the session. */
+  t: number
+  speaker: Speaker
+  bn: string
+  en: string
+  misconceptionId?: string
+}
+
+export type KnowledgeChange = 'surfaced' | 'reinforced' | 'wavering' | 'cleared'
+
+export interface KnowledgeStateEvent {
+  t: number
+  personaId: PersonaId
+  misconceptionId: string
+  change: KnowledgeChange
+  cause: string
+}
+
+export type RubricKey = 'questions' | 'inclusion' | 'cleared' | 'checking' | 'clarity'
+
+export interface RubricEvidence {
+  t: number
+  quote: string
+}
+
+export interface RubricItem {
+  key: RubricKey
+  label: string
+  score: 1 | 2 | 3 | 4 | 5
+  comment: string
+  evidence: RubricEvidence[]
+}
+
+export interface CoachScore {
+  /** Average of the five items, one decimal place. */
+  overall: number
+  items: RubricItem[]
+  strength: string
+  nextStep: string
+}
+
+export type KeyMomentType = 'breakthrough' | 'missed-chance' | 'good-question' | 'left-out'
+
+export interface KeyMoment {
+  id: string
+  t: number
+  type: KeyMomentType
+  title: string
+  description: string
+  turnId: string
+}
+
+export interface MentorComment {
+  id: string
+  sessionId: string
+  keyMomentId?: string
+  t?: number
+  mentorId: string
+  text: string
+  createdAt: string
+}
+
+export interface MentorScore {
+  sessionId: string
+  mentorId: string
+  agreesWithCoach: boolean
+  adjustments: { key: RubricKey; score: RubricItem['score']; reason: string }[]
+  overallNote: string
+}
+
+export type MentorStatus = 'not-shared' | 'pending' | 'reviewed'
+
+export interface PracticeSession {
+  id: string
+  title: string
+  topic: Topic
+  misconceptionIds: string[]
+  basedOnTestId: string
+  teacherId: string
+  date: string
+  durationSec: number
+  mode: 'voice' | 'text'
+  personaIds: PersonaId[]
+  transcript: TranscriptTurn[]
+  knowledgeEvents: KnowledgeStateEvent[]
+  coachScore: CoachScore
+  keyMoments: KeyMoment[]
+  mentorStatus: MentorStatus
+  mentorComments: MentorComment[]
+  mentorScore?: MentorScore
+}
+
+export interface SessionSummary {
+  id: string
+  title: string
+  date: string
+  durationSec: number
+  mode: 'voice' | 'text'
+  overall: number
+  misconceptionIds: string[]
+  clearedCount: number
+  mentorStatus: MentorStatus
+}
+
+export interface MentorInboxItem {
+  session: SessionSummary
+  teacherName: string
+  sharedAt: string
+  note: string
+  commentCount: number
+}
