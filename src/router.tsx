@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
+import { LandingPage } from '@/pages/LandingPage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 
@@ -12,7 +13,7 @@ const toRoute = ([path, title, element]: RouteDef) => ({
 })
 
 const publicRoutes: RouteDef[] = [
-  ['/', 'Landing'],
+  ['/', 'Landing', <LandingPage />],
   ['/login', 'Login'],
   ['/onboarding', 'Onboarding'],
   ['*', '404 Not Found'],
