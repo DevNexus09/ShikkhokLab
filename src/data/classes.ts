@@ -1,0 +1,171 @@
+import type { ClassSection, Student, Teacher } from '@/types'
+
+export const SCHOOL_NAME = 'Green Valley School, Dhaka'
+
+export const teachers: Teacher[] = [
+  {
+    id: 'tch-ashish',
+    name: 'Ashish Roy',
+    nameBn: 'আশীষ রায়',
+    role: 'teacher',
+    school: SCHOOL_NAME,
+    subject: 'Mathematics',
+    yearsTeaching: 2,
+    sectionIds: ['7A', '7B'],
+    mentorId: 'tch-sultana',
+  },
+  {
+    id: 'tch-sultana',
+    name: 'Sultana Begum',
+    nameBn: 'সুলতানা বেগম',
+    role: 'mentor',
+    school: SCHOOL_NAME,
+    subject: 'Mathematics',
+    yearsTeaching: 18,
+    sectionIds: ['8A', '8B'],
+  },
+  {
+    id: 'tch-tanzila',
+    name: 'Tanzila Rahman',
+    nameBn: 'তানজিলা রহমান',
+    role: 'newTeacher',
+    school: SCHOOL_NAME,
+    subject: 'Mathematics',
+    yearsTeaching: 0,
+    sectionIds: ['7C'],
+    mentorId: 'tch-sultana',
+  },
+  {
+    id: 'tch-kamrul',
+    name: 'Md. Kamrul Hasan',
+    nameBn: 'মোঃ কামরুল হাসান',
+    role: 'principal',
+    school: SCHOOL_NAME,
+    subject: 'Principal',
+    yearsTeaching: 24,
+    sectionIds: [],
+  },
+]
+
+export const CURRENT_TEACHER_ID = 'tch-ashish'
+
+const names7A = [
+  'Rina Akter',
+  'Tomal Hossain',
+  'Farhan Ahmed',
+  'Nabila Jahan',
+  'Arif Rahman',
+  'Sadia Islam',
+  'Mahin Chowdhury',
+  'Tasnim Ferdous',
+  'Rakib Hasan',
+  'Jannatul Ferdous',
+  'Shakil Ahmed',
+  'Moumita Das',
+  'Imran Kabir',
+  'Sumaiya Khatun',
+  'Rifat Karim',
+  'Ayesha Siddika',
+  'Nayeem Uddin',
+  'Lamia Sultana',
+  'Tanjim Alam',
+  'Priya Saha',
+  'Sajid Mahmud',
+  'Fariha Tabassum',
+  'Ashraful Islam',
+  'Bristi Roy',
+  'Mehedi Hasan',
+  'Anika Tahsin',
+  'Ridoy Sarker',
+  'Sanjida Akter',
+  'Fahim Faisal',
+  'Tahmina Begum',
+  'Junayed Hossain',
+  'Orpita Biswas',
+  'Shuvo Paul',
+  'Mim Akter',
+  'Ahnaf Tahmid',
+  'Rumana Parvin',
+  'Ovi Chakraborty',
+  'Sharmin Nahar',
+  'Zubair Hossain',
+  'Sinthia Islam',
+]
+
+const names7B = [
+  'Tahsin Ahmed',
+  'Mariya Islam',
+  'Sohan Mia',
+  'Afrin Sultana',
+  'Rayhan Kabir',
+  'Nadia Rahman',
+  'Siam Hossain',
+  'Tamanna Akter',
+  'Abir Hasan',
+  'Lubna Yasmin',
+  'Nafis Iqbal',
+  'Sraboni Ghosh',
+  'Asif Mahmud',
+  'Rupa Khatun',
+  'Tanim Rahman',
+  'Ishrat Jahan',
+  'Saikat Dey',
+  'Maliha Tasnim',
+  'Hasib Rahman',
+  'Puja Rani Das',
+  'Fardin Islam',
+  'Raisa Anjum',
+  'Emon Ali',
+  'Sabrina Haque',
+  'Arman Hossain',
+  'Tisha Mondal',
+  'Kawsar Ahmed',
+  'Jui Akter',
+  'Niloy Saha',
+  'Farzana Yeasmin',
+  'Robin Sarkar',
+  'Shapla Begum',
+  'Towhid Alam',
+  'Nishat Tasnim',
+  'Arnob Roy',
+  'Mahiya Hossain',
+  'Sourav Debnath',
+  'Rubaiya Karim',
+  'Ashik Iqbal',
+  'Fatema Tuz Zohra',
+]
+
+function roster(sectionId: string, names: string[]): Student[] {
+  return names.map((name, i) => ({
+    id: `${sectionId}-${String(i + 1).padStart(2, '0')}`,
+    roll: i + 1,
+    name,
+    sectionId,
+  }))
+}
+
+export const sections: ClassSection[] = [
+  {
+    id: '7A',
+    classLevel: 7,
+    section: 'A',
+    name: 'Class 7 · Section A',
+    school: SCHOOL_NAME,
+    teacherId: 'tch-ashish',
+    students: roster('7A', names7A),
+  },
+  {
+    id: '7B',
+    classLevel: 7,
+    section: 'B',
+    name: 'Class 7 · Section B',
+    school: SCHOOL_NAME,
+    teacherId: 'tch-ashish',
+    students: roster('7B', names7B),
+  },
+]
+
+/** Student id for a roll number, e.g. studentId('7A', 1) === '7A-01'. */
+export function studentId(sectionId: string, roll: number): string {
+  return `${sectionId}-${String(roll).padStart(2, '0')}`
+}

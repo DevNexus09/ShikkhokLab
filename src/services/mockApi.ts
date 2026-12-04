@@ -1,0 +1,421 @@
+import { CURRENT_TEACHER_ID, sections, teachers } from '@/data/classes'
+import { diagnostics } from '@/data/diagnostics'
+import { misconceptionBank } from '@/data/misconceptionBank'
+import { notifications } from '@/data/notifications'
+import { personas } from '@/data/personas'
+import { practiceSessions } from '@/data/practiceSessions'
+import { principalStats } from '@/data/principal'
+import { recheckQuestions, rechecks } from '@/data/rechecks'
+import { reteachBangla, reteachPacks } from '@/data/reteachPacks'
+import { newTeacherReadiness } from '@/data/readiness'
+import { SATHI_FALLBACK, helpSnippets, sathiScripts } from '@/data/sathi'
+import { simScript } from '@/data/simScript'
+import type {
+  AppNotification,
+  ClassSection,
+  DiagnosticQuestion,
+  DiagnosticTest,
+  FindResults,
+  HelpSnippet,
+  LiveRun,
+  MentorInboxItem,
+  Misconception,
+  Persona,
+  PracticeProgress,
+  PracticeSession,
+  PrincipalStats,
+  ReadinessProgress,
+  ProveResults,
+  ReCheck,
+  ReCheckDraft,
+  ReCheckRow,
+  ReteachPack,
+  ReteachText,
+  SathiMessage,
+  SessionSummary,
+  SimScript,
+  Teacher,
+  TestSummary,
+  Topic,
+} from '@/types'
+
+/** Every call waits 300–900 ms so loading states are visible in the demo. */
+function respond<T>(value: T): Promise<T> {
+  return new Promise((resolve) => setTimeout(() => resolve(value), 300 + Math.random() * 600))
+}
+
+function notFound(what: string, id: string): Promise<never> {
+  return new Promise((_, reject) =>
+    setTimeout(
+      () => reject(new Error(`${what} "${id}" was not found.`)),
+      300 + Math.random() * 300,
+    ),
+  )
+}
+
+const allStudents = sections.flatMap((s) => s.students)
+
+function averageScore(test: DiagnosticTest): number {
+  return Math.round((test.answers.filter((a) => a.correct).length / test.answers.length) * 100)
+}
+
+function summarizeTest(test: DiagnosticTest): TestSummary {
+  const section = sections.find((s) => s.id === test.sectionId)
+  const counts = new Map<string, number>()
+  for (const m of test.matches)
+    counts.set(m.misconceptionId, (counts.get(m.misconceptionId) ?? 0) + 1)
+  const [top] = [...counts].sort((a, b) => b[1] - a[1])
+  return {
+    id: test.id,
+    title: test.title,
+    topic: test.topic,
+    sectionId: test.sectionId,
+    sectionName: section?.name ?? test.sectionId,
+    date: test.date,
+    status: test.status,
+    sheetsUploaded: test.sheetsUploaded,
+    studentCount: section?.students.length ?? 0,
+    averageScore: averageScore(test),
+    topMisconceptionId: top?.[0],
+    topMisconceptionTitle: misconceptionBank.find((b) => b.id === top?.[0])?.title.en,
+    topMisconceptionCount: top?.[1] ?? 0,
+    hasRecheck: Boolean(test.recheckId),
+  }
+}
+
+function summarizeSession(s: PracticeSession): SessionSummary {
+  return {
+    id: s.id,
+    title: s.title,
+    topic: s.topic,
+    date: s.date,
+    durationSec: s.durationSec,
+    mode: s.mode,
+    overall: s.coachScore.overall,
+    misconceptionIds: s.misconceptionIds,
+    clearedCount: s.knowledgeEvents.filter((e) => e.change === 'cleared').length,
+    mentorStatus: s.mentorStatus,
+  }
+}
+
+// ---------------------------------------------------------------- People and classes
+
+export const getCurrentTeacher = (): Promise<Teacher> =>
+  respond(teachers.find((t) => t.id === CURRENT_TEACHER_ID)!)
+
+export const getTeachers = (): Promise<Teacher[]> => respond(teachers)
+
+export const getNotifications = (): Promise<AppNotification[]> => respond(notifications)
+
+export const getClasses = (): Promise<ClassSection[]> => respond(sections)
+
+export const getClass = (id: string): Promise<ClassSection> => {
+  const section = sections.find((s) => s.id === id)
+  return section ? respond(section) : notFound('Class', id)
+}
+
+export const getPersonas = (): Promise<Persona[]> => respond(personas)
+
+// ---------------------------------------------------------------- Misconception bank
+
+export const getBank = (): Promise<Misconception[]> => respond(misconceptionBank)
+
+export const getBankEntry = (id: string): Promise<Misconception> => {
+  const entry = misconceptionBank.find((m) => m.id.toLowerCase() === id.toLowerCase())
+  return entry ? respond(entry) : notFound('Misconception', id)
+}
+
+// ---------------------------------------------------------------- Find
+
+export const getTests = (): Promise<TestSummary[]> =>
+  respond(diagnostics.map(summarizeTest).sort((a, b) => b.date.localeCompare(a.date)))
+
+export const getTest = (id: string): Promise<DiagnosticTest> => {
+  const test = diagnostics.find((t) => t.id === id)
+  return test ? respond(test) : notFound('Test', id)
+}
+
+export const getFindResults = (testId: string): Promise<FindResults> => {
+  const test = diagnostics.find((t) => t.id === testId)
+  const section = sections.find((s) => s.id === test?.sectionId)
+  if (!test || !section) return notFound('Test', testId)
+  const ids = [...new Set(test.matches.map((m) => m.misconceptionId))]
+  const summary = ids
+    .map((id) => {
+      const studentIds = test.matches
+        .filter((m) => m.misconceptionId === id)
+        .map((m) => m.studentId)
+      return {
+        misconception: misconceptionBank.find((b) => b.id === id)!,
+        count: studentIds.length,
+        students: section.students.filter((s) => studentIds.includes(s.id)),
+      }
+    })
+    .sort((a, b) => b.count - a.count)
+  const withAny = new Set(test.matches.map((m) => m.studentId))
+  return respond({
+    test,
+    section,
+    averageScore: averageScore(test),
+    summary,
+    secureStudents: section.students.filter((s) => !withAny.has(s.id)),
+  })
+}
+
+/** The 10 printed questions for a topic, taken from that topic's diagnostic. */
+export const getSheetQuestions = (topic: Topic): Promise<DiagnosticQuestion[]> => {
+  const test = diagnostics.find((t) => t.topic === topic)
+  return test ? respond(test.questions) : notFound('Diagnostic sheet', topic)
+}
+
+export interface ProcessingProgress {
+  percent: number
+  stage: string
+  processed: number
+  total: number
+}
+
+export const PROCESSING_STAGES = [
+  'Aligning pages (corner markers)',
+  'Reading handwriting (2 reads per answer)',
+  'Checking equivalent answers (2/4 = 1/2)',
+  'Matching misconceptions',
+]
+
+/**
+ * Pretends to read answer-sheet photos. Nothing leaves the browser: only the sheet count is used.
+ * Resolves after about 4 seconds with the id of the demo results.
+ */
+export function simulateSheetProcessing(
+  total: number,
+  onProgress: (progress: ProcessingProgress) => void,
+): Promise<{ testId: string; sheetsRead: number; lowConfidence: number }> {
+  const steps = 20
+  return new Promise((resolve) => {
+    let step = 0
+    const timer = setInterval(() => {
+      step += 1
+      const percent = Math.round((step / steps) * 100)
+      onProgress({
+        percent,
+        stage:
+          PROCESSING_STAGES[
+            Math.min(
+              PROCESSING_STAGES.length - 1,
+              Math.floor((step - 1) / (steps / PROCESSING_STAGES.length)),
+            )
+          ],
+        processed: Math.round((percent / 100) * total),
+        total,
+      })
+      if (step === steps) {
+        clearInterval(timer)
+        const demo = diagnostics[0]
+        resolve({ testId: demo.id, sheetsRead: total, lowConfidence: demo.lowConfidence.length })
+      }
+    }, 200)
+  })
+}
+
+// ---------------------------------------------------------------- Practise
+
+export const getReadiness = (): Promise<ReadinessProgress> => respond(newTeacherReadiness)
+
+export const getSessions = (): Promise<SessionSummary[]> =>
+  respond(practiceSessions.map(summarizeSession).sort((a, b) => b.date.localeCompare(a.date)))
+
+export const getPracticeProgress = (): Promise<PracticeProgress> => {
+  const sorted = [...practiceSessions].sort((a, b) => a.date.localeCompare(b.date))
+  const month = sorted.at(-1)?.date.slice(0, 7) ?? ''
+  const items = sorted.flatMap((s) => s.coachScore.items)
+  const keys = [...new Set(items.map((i) => i.key))]
+  return respond({
+    trend: sorted.map((s) => ({ date: s.date, overall: s.coachScore.overall })),
+    minutesThisMonth: Math.round(
+      sorted.filter((s) => s.date.startsWith(month)).reduce((t, s) => t + s.durationSec, 0) / 60,
+    ),
+    month,
+    rubric: keys
+      .map((key) => {
+        const mine = items.filter((i) => i.key === key)
+        return {
+          key,
+          label: mine[0].label,
+          average: Math.round((mine.reduce((t, i) => t + i.score, 0) / mine.length) * 10) / 10,
+        }
+      })
+      .sort((a, b) => b.average - a.average),
+  })
+}
+
+/** Session id the live simulator hands to the feedback screen. */
+export const LIVE_SESSION_ID = 's-new'
+
+// shortcut: in-memory only, a page refresh on /feedback/s-new falls back to the latest mock session.
+let liveRun: LiveRun | undefined
+
+export const getSimScript = (): Promise<SimScript> => respond(simScript)
+
+/** Stores the run so the feedback screen can replay it. Nothing leaves the browser. */
+export function saveLiveRun(run: LiveRun): void {
+  liveRun = run
+}
+
+/** The live run is scored with the most recent mock session's coach feedback. */
+function liveSession(): PracticeSession {
+  const latest = practiceSessions.reduce((a, b) => (b.date > a.date ? b : a))
+  if (!liveRun) return { ...latest, id: LIVE_SESSION_ID }
+  const turnIds = new Set(liveRun.transcript.map((t) => t.id))
+  return {
+    ...latest,
+    ...liveRun,
+    id: LIVE_SESSION_ID,
+    date: new Date().toISOString().slice(0, 10),
+    keyMoments: latest.keyMoments.filter((k) => turnIds.has(k.turnId)),
+    mentorStatus: 'not-shared',
+    mentorComments: [],
+    mentorScore: undefined,
+  }
+}
+
+export const getSession = (id: string): Promise<PracticeSession> => {
+  if (id === LIVE_SESSION_ID) return respond(liveSession())
+  const session = practiceSessions.find((s) => s.id === id)
+  return session ? respond(session) : notFound('Practice session', id)
+}
+
+// ---------------------------------------------------------------- Reteach and Prove
+
+export const getReteachPack = (testId: string): Promise<ReteachPack> => {
+  const pack = reteachPacks.find((p) => p.testId === testId)
+  return pack ? respond(pack) : notFound('Reteach pack for test', testId)
+}
+
+/** Simulated Sathi rewrite: returns a pre-written simple-Bangla version of the pack text. */
+export const rewriteReteachInBangla = (testId: string): Promise<ReteachText> => {
+  const text = reteachBangla[testId]
+  return text ? respond(text) : notFound('Bangla rewrite for test', testId)
+}
+
+const summaryOf = (testId: string) => {
+  const test = diagnostics.find((t) => t.id === testId)
+  return test && summarizeTest(test)
+}
+
+export const getReChecks = (): Promise<ReCheckRow[]> =>
+  respond(
+    rechecks
+      .map((recheck) => ({ recheck, test: summaryOf(recheck.testId)! }))
+      .sort((a, b) => b.recheck.date.localeCompare(a.recheck.date)),
+  )
+
+export const getReCheck = (testId: string): Promise<ReCheck> => {
+  const recheck = rechecks.find((r) => r.testId === testId)
+  return recheck ? respond(recheck) : notFound('Re-check for test', testId)
+}
+
+/** Simulated generator: the misconceptions found on the test, and the pre-written 5-item sheet. */
+export const getReCheckDraft = (testId: string): Promise<ReCheckDraft> => {
+  const test = diagnostics.find((t) => t.id === testId)
+  const section = sections.find((s) => s.id === test?.sectionId)
+  if (!test || !section) return notFound('Test', testId)
+  const found = new Set(test.matches.map((m) => m.misconceptionId))
+  const questions = (recheckQuestions[test.topic] ?? []).filter((q) =>
+    q.predicted.some((p) => found.has(p.misconceptionId)),
+  )
+  // Only offer misconceptions the 5-item sheet can detect.
+  const covered = new Set(questions.flatMap((q) => q.predicted.map((p) => p.misconceptionId)))
+  return respond({
+    test: summarizeTest(test),
+    section,
+    misconceptions: misconceptionBank.filter((m) => covered.has(m.id)),
+    questions,
+  })
+}
+
+export const RECHECK_STAGES = [
+  'Aligning pages (corner markers)',
+  'Reading handwriting (2 reads per answer)',
+  'Comparing with the first diagnostic',
+  'Measuring change per misconception',
+]
+
+export const getProveResults = (testId: string): Promise<ProveResults> => {
+  const recheck = rechecks.find((r) => r.testId === testId && r.status === 'results-in')
+  const test = summaryOf(testId)
+  if (!recheck || !test) return notFound('Re-check results for test', testId)
+  const student = (id: string) => allStudents.find((s) => s.id === id)!
+  const movements = recheck.results.flatMap(({ misconceptionId, ...r }) =>
+    [
+      ...r.clearedStudentIds.map((id) => ({ id, status: 'cleared' as const })),
+      ...r.stillHoldingStudentIds.map((id) => ({
+        id,
+        status: r.newStudentIds.includes(id) ? ('new' as const) : ('still' as const),
+      })),
+    ].map(({ id, status }) => ({ student: student(id), misconceptionId, status })),
+  )
+  const ids = new Set(recheck.results.map((r) => r.misconceptionId))
+  return respond({
+    recheck,
+    test,
+    misconceptions: misconceptionBank.filter((m) => ids.has(m.id)),
+    movements: movements.sort((a, b) => a.student.roll - b.student.roll),
+  })
+}
+
+// ---------------------------------------------------------------- Mentor and principal
+
+export const getMentorInbox = (): Promise<MentorInboxItem[]> =>
+  respond(
+    practiceSessions
+      .filter((s) => s.mentorStatus !== 'not-shared')
+      .map((s) => ({
+        session: summarizeSession(s),
+        teacherName: teachers.find((t) => t.id === s.teacherId)?.name ?? '',
+        sharedAt: s.date,
+        note:
+          s.mentorStatus === 'pending'
+            ? 'Rehearsed all three fraction misconceptions before tomorrow’s reteach lesson. Is the finger vote enough of a check?'
+            : 'Would value your eyes on how I handle Rafi and Sabbir.',
+        commentCount: s.mentorComments.length,
+      }))
+      .sort((a, b) => b.sharedAt.localeCompare(a.sharedAt)),
+  )
+
+export const getPrincipalStats = (): Promise<PrincipalStats> => respond(principalStats)
+
+// ---------------------------------------------------------------- Shikkhok Sathi
+
+let messageSeq = 0
+
+/** Keyword-matched scripted reply. Nothing is generated; unknown questions get an honest fallback. */
+export function askSathi(question: string): Promise<SathiMessage> {
+  const q = question.toLowerCase()
+  const best = sathiScripts
+    .map((script) => ({
+      script,
+      hits: script.keywords.filter((k) => q.includes(k.toLowerCase())).length,
+    }))
+    .filter((x) => x.hits > 0)
+    .sort((a, b) => b.hits - a.hits)[0]
+  messageSeq += 1
+  return respond(
+    best
+      ? {
+          id: `sathi-${messageSeq}`,
+          role: 'sathi',
+          text: best.script.answer,
+          citations: best.script.citations,
+          actions: best.script.actions,
+        }
+      : { id: `sathi-${messageSeq}`, role: 'sathi', text: SATHI_FALLBACK },
+  )
+}
+
+export const getSathiSuggestions = (): Promise<string[]> =>
+  respond(sathiScripts.map((s) => s.question))
+
+export const getHelpSnippets = (): Promise<HelpSnippet[]> => respond(helpSnippets)
+
+export const getStudentName = (id: string): string | undefined =>
+  allStudents.find((s) => s.id === id)?.name

@@ -1,0 +1,166 @@
+import { AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { useParams } from 'react-router-dom'
+import { ButtonLink } from '@/components/ui/ButtonLink'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { Skeleton } from '@/components/ui/Skeleton'
+import { Tabs } from '@/components/ui/Tabs'
+import { useToast } from '@/context/useToast'
+import { buildRows } from '@/features/find/answerCells'
+import { MisconceptionResultCard } from '@/features/find/MisconceptionResultCard'
+import { ReadCheckCard } from '@/features/find/ReadCheckCard'
+import { ResultsHeader } from '@/features/find/ResultsHeader'
+import { ResultsStats } from '@/features/find/ResultsStats'
+import { StudentHeatmap } from '@/features/find/StudentHeatmap'
+import { StudentList } from '@/features/find/StudentList'
+import { UnnamedPatterns } from '@/features/find/UnnamedPatterns'
+import { useAsync } from '@/lib/useAsync'
+import { getFindResults } from '@/services/mockApi'
+import type { FindResults, LowConfidenceRead } from '@/types'
+
+const readKey = (r: LowConfidenceRead) => `${r.studentId}:${r.questionNumber}`
+
+function Section({
+  title,
+  hint,
+  children,
+}: {
+  title: string
+  hint?: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="text-xl font-semibold">{title}</h2>
+        {hint && <p className="mt-0.5 text-sm text-muted-600">{hint}</p>}
+      </div>
+      {children}
+    </section>
+  )
+}
+
+function Results({ results }: { results: FindResults }) {
+  const { toast } = useToast()
+  const { test, section, summary } = results
+  const [resolved, setResolved] = useState<string[]>([])
+  const rows = useMemo(() => buildRows(results), [results])
+
+  const pending = test.lowConfidence.filter((r) => !resolved.includes(readKey(r)))
+  const sheetsToCheck = new Set(pending.map((r) => r.studentId)).size
+  const studentOf = (id: string) => section.students.find((s) => s.id === id)
+
+  function resolve(read: LowConfidenceRead, answer: string) {
+    const left = pending.length - 1
+    setResolved((r) => [...r, readKey(read)])
+    toast({
+      title: `Q${read.questionNumber} saved as ${answer}`,
+      description: left ? `${left} reads left to check.` : 'Every answer is now checked.',
+      tone: 'success',
+    })
+  }
+
+  const views = [
+    {
+      id: 'misconception',
+      label: 'By misconception',
+      content: (
+        <ul className="grid gap-4 xl:grid-cols-2">
+          {summary.map((item) => (
+            <li key={item.misconception.id}>
+              <MisconceptionResultCard item={item} test={test} total={section.students.length} />
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      id: 'student',
+      label: 'By student',
+      content: (
+        <>
+          <div className="hidden md:block">
+            <StudentHeatmap rows={rows} questions={test.questions.length} />
+          </div>
+          <div className="md:hidden">
+            <StudentList rows={rows} questions={test.questions.length} />
+          </div>
+        </>
+      ),
+    },
+  ]
+
+  return (
+    <div className="space-y-8">
+      <ResultsHeader results={results} needCheck={sheetsToCheck} />
+      <ResultsStats results={results} resolvedReads={resolved.length} />
+
+      <Section
+        title="What your class holds"
+        hint="Sorted by how many students hold each misconception. Open a card to see the evidence."
+      >
+        <Tabs label="Results view" items={views} />
+      </Section>
+
+      <Section
+        title="Needs your check"
+        hint="The two reads of these answers disagreed. Pick the right one so the counts stay honest."
+      >
+        {pending.length === 0 ? (
+          <p className="flex items-center gap-2 rounded-xl border border-success-100 bg-success-50 p-4 font-medium text-success-700">
+            <CheckCircle2 aria-hidden="true" className="size-5" /> All answers checked.
+          </p>
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {pending.map((r) => (
+              <li key={readKey(r)}>
+                <ReadCheckCard
+                  read={r}
+                  student={studentOf(r.studentId)}
+                  onResolve={(answer) => resolve(r, answer)}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+
+      {test.unmatchedClusters.length > 0 && (
+        <Section
+          title="Unnamed patterns"
+          hint="Several students gave the same wrong answer, but it matches nothing in the bank yet."
+        >
+          <UnnamedPatterns clusters={test.unmatchedClusters} questions={test.questions} />
+        </Section>
+      )}
+    </div>
+  )
+}
+
+export function FindResultsPage() {
+  const { testId = '' } = useParams()
+  const { data, error } = useAsync(() => getFindResults(testId), `find:${testId}`)
+
+  if (error)
+    return (
+      <EmptyState
+        icon={<AlertTriangle />}
+        title="We couldn't find that test"
+        description={error.message}
+        action={<ButtonLink to="/app/find">Back to class tests</ButtonLink>}
+      />
+    )
+  if (!data)
+    return (
+      <div className="space-y-6" aria-busy="true" aria-label="Loading results">
+        <Skeleton className="h-16 w-2/3" />
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-32" />
+          ))}
+        </div>
+        <Skeleton className="h-64" />
+      </div>
+    )
+  return <Results key={testId} results={data} />
+}
