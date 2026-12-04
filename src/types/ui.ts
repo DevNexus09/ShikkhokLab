@@ -12,3 +12,10 @@ export interface Crumb {
   label: string
   to?: string
 }
+
+export interface AppNotification {
+  id: string
+  title: string
+  time: string
+  unread: boolean
+}

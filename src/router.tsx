@@ -1,12 +1,24 @@
 import type { ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
+import { AppShell } from '@/components/layout/AppShell'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 
-const routes: [path: string, title: string, element?: ReactNode][] = [
+type RouteDef = [path: string, title: string, element?: ReactNode]
+
+const toRoute = ([path, title, element]: RouteDef) => ({
+  path,
+  element: element ?? <PlaceholderPage title={title} />,
+})
+
+const publicRoutes: RouteDef[] = [
   ['/', 'Landing'],
   ['/login', 'Login'],
   ['/onboarding', 'Onboarding'],
+  ['*', '404 Not Found'],
+]
+
+const appRoutes: RouteDef[] = [
   ['/app', 'Teacher Home'],
   ['/app/find', 'Class Tests'],
   ['/app/find/new', 'New Diagnostic'],
@@ -24,12 +36,9 @@ const routes: [path: string, title: string, element?: ReactNode][] = [
   ['/app/mentor/review/:sessionId', 'Mentor Review'],
   ['/app/principal', 'Principal Dashboard'],
   ['/app/settings', 'Settings', <SettingsPage />],
-  ['*', '404 Not Found'],
 ]
 
-export const router = createBrowserRouter(
-  routes.map(([path, title, element]) => ({
-    path,
-    element: element ?? <PlaceholderPage title={title} />,
-  })),
-)
+export const router = createBrowserRouter([
+  { element: <AppShell />, children: appRoutes.map(toRoute) },
+  ...publicRoutes.map(toRoute),
+])

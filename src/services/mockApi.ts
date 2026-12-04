@@ -1,6 +1,7 @@
 import { CURRENT_TEACHER_ID, sections, teachers } from '@/data/classes'
 import { diagnostics } from '@/data/diagnostics'
 import { misconceptionBank } from '@/data/misconceptionBank'
+import { notifications } from '@/data/notifications'
 import { personas } from '@/data/personas'
 import { practiceSessions } from '@/data/practiceSessions'
 import { principalStats } from '@/data/principal'
@@ -8,6 +9,7 @@ import { rechecks } from '@/data/rechecks'
 import { reteachPacks } from '@/data/reteachPacks'
 import { SATHI_FALLBACK, helpSnippets, sathiScripts } from '@/data/sathi'
 import type {
+  AppNotification,
   ClassSection,
   DiagnosticTest,
   FindResults,
@@ -87,6 +89,8 @@ export const getCurrentTeacher = (): Promise<Teacher> =>
   respond(teachers.find((t) => t.id === CURRENT_TEACHER_ID)!)
 
 export const getTeachers = (): Promise<Teacher[]> => respond(teachers)
+
+export const getNotifications = (): Promise<AppNotification[]> => respond(notifications)
 
 export const getClasses = (): Promise<ClassSection[]> => respond(sections)
 
