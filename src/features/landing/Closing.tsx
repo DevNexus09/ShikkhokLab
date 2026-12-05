@@ -33,7 +33,6 @@ export function LandingFooter() {
         <Logo />
         <div className="space-y-1 text-sm text-muted-700 md:text-right">
           <p>Built for Class 6, 7, 8 maths: fractions, decimals, ratio.</p>
-          <p>Team [Team name] · [Hackathon name] 2026</p>
           <p className="text-muted-600">Prototype: all data shown is sample data.</p>
         </div>
       </div>
