@@ -2,7 +2,7 @@ import { Info, X } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
-import { SathiDrawer } from '@/features/sathi/SathiDrawer'
+import { SathiPopup } from '@/features/sathi/SathiPopup'
 import { MobileNav } from './MobileNav'
 import { RouteFallback } from './RootLayout'
 import { Sidebar } from './Sidebar'
@@ -57,7 +57,7 @@ export function AppShell() {
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] outline-none sm:px-6 md:pb-10 lg:px-8"
+          className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] outline-none sm:px-6 md:pb-24 lg:px-8"
         >
           <div key={pathname} className="animate-fade-in">
             <Suspense fallback={<RouteFallback />}>
@@ -69,7 +69,11 @@ export function AppShell() {
 
       <MobileNav />
 
-      <SathiDrawer open={sathiOpen} onClose={() => setSathiOpen(false)} />
+      <SathiPopup
+        open={sathiOpen}
+        onOpen={() => setSathiOpen(true)}
+        onClose={() => setSathiOpen(false)}
+      />
     </div>
   )
 }

@@ -1,27 +1,18 @@
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { Badge } from '@/components/ui/Badge'
-import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { useLanguage } from '@/context/useLanguage'
-import { ActionsSection } from '@/features/styleguide/ActionsSection'
-import { FeedbackSection } from '@/features/styleguide/FeedbackSection'
-import { FormsSection } from '@/features/styleguide/FormsSection'
-import { FoundationsSection } from '@/features/styleguide/FoundationsSection'
-import { LanguageSection } from '@/features/styleguide/LanguageSection'
-import { NavigationSection } from '@/features/styleguide/NavigationSection'
-import { OverlaysSection } from '@/features/styleguide/OverlaysSection'
+import { AccountSection, PrivacySection } from '@/features/settings/AccountSection'
+import { NotificationsSection, PreferencesSection } from '@/features/settings/PreferencesSection'
+import { ProfileSection } from '@/features/settings/ProfileSection'
 
 const toc = [
-  ['foundations', 'Foundations'],
-  ['actions', 'Buttons, badges, avatars'],
-  ['forms', 'Form controls'],
-  ['feedback', 'Cards, stats, feedback'],
-  ['navigation', 'Navigation'],
-  ['overlays', 'Overlays'],
-  ['language', 'Language'],
+  ['profile', 'Profile'],
+  ['preferences', 'Language and practice'],
+  ['notifications', 'Notifications'],
+  ['privacy', 'Privacy and data'],
+  ['account', 'Account'],
 ]
 
-// shortcut: temporary styleguide; replace with real settings once the UI kit is signed off
 export function SettingsPage() {
   const { t } = useLanguage()
   return (
@@ -32,16 +23,11 @@ export function SettingsPage() {
             items={[{ label: t('nav.home'), to: '/app' }, { label: t('nav.settings') }]}
           />
         }
-        title={
-          <span className="flex flex-wrap items-center gap-2">
-            {t('page.settings')} <Badge tone="accent">Styleguide</Badge>
-          </span>
-        }
-        subtitle="Every component in every variant, for review at 375, 768 and 1280px."
-        actions={<LanguageToggle />}
+        title={t('page.settings')}
+        subtitle="Your profile, language, notifications and privacy."
       />
       <div className="mt-8 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10">
-        <nav aria-label="Styleguide sections" className="hidden lg:block">
+        <nav aria-label="Settings sections" className="hidden lg:block">
           <ul className="sticky top-6 space-y-1 text-sm">
             {toc.map(([id, label]) => (
               <li key={id}>
@@ -55,14 +41,12 @@ export function SettingsPage() {
             ))}
           </ul>
         </nav>
-        <div className="min-w-0 space-y-12">
-          <FoundationsSection />
-          <ActionsSection />
-          <FormsSection />
-          <FeedbackSection />
-          <NavigationSection />
-          <OverlaysSection />
-          <LanguageSection />
+        <div className="max-w-3xl min-w-0 space-y-6 [&>*]:scroll-mt-6">
+          <ProfileSection />
+          <PreferencesSection />
+          <NotificationsSection />
+          <PrivacySection />
+          <AccountSection />
         </div>
       </div>
     </div>

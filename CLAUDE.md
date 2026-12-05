@@ -94,7 +94,7 @@ src/
   `success`, `warning`, `info`, `surface` (paper), `ink`, `muted-*`, `line`/`line-strong`, and `chalk`
   (classroom simulator only; wrap dark areas in `.on-dark` for an amber focus ring).
 - Fonts: `font-display` (Bricolage Grotesque, headings) and `font-body` (Hind Siliguri, body + Bangla).
-- Reuse `src/components/ui/*` before writing new UI. `/app/settings` is a temporary styleguide.
+- Reuse `src/components/ui/*` before writing new UI.
 - Language: `useLanguage()` gives `t(key)` from `src/lib/i18n.ts` for UI chrome. Student dialogue is
   always Bangla, whatever the toggle says. Toasts: `useToast().toast({...})`.
 

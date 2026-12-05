@@ -1,7 +1,6 @@
-import { Bell, Menu, Sparkles, X } from 'lucide-react'
+import { Bell, Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { Button } from '@/components/ui/Button'
 import { IconButton } from '@/components/ui/IconButton'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { useLanguage } from '@/context/useLanguage'
@@ -49,16 +48,6 @@ export function TopBar({ railExpanded, onToggleRail, onOpenSathi }: TopBarProps)
         <div className="hidden md:block">
           <NotificationsMenu />
         </div>
-        <Button
-          variant="accent"
-          size="sm"
-          iconLeft={<Sparkles aria-hidden="true" />}
-          onClick={onOpenSathi}
-          aria-label={t('nav.sathi')}
-          className="max-sm:size-11 max-sm:px-0"
-        >
-          <span className="hidden sm:inline">{t('nav.sathi')}</span>
-        </Button>
         <div className="md:hidden">
           <Dropdown
             label={t('shell.account')}

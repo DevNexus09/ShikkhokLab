@@ -3,16 +3,8 @@ import { Avatar } from '@/components/ui/Avatar'
 import { Select } from '@/components/ui/Select'
 import { useLanguage } from '@/context/useLanguage'
 import { ROLES, useRole } from '@/context/useRole'
-import { useAsync } from '@/lib/useAsync'
-import { getTeachers } from '@/services/mockApi'
+import { useRoleUser } from './useRoleUser'
 import { NAV } from './nav'
-
-/** Demo persona for the current role (one mock teacher per role). */
-function useRoleUser() {
-  const { role } = useRole()
-  const { data } = useAsync(getTeachers, 'teachers')
-  return data?.find((teacher) => teacher.role === role)
-}
 
 export function UserIdentity({ avatarOnly }: { avatarOnly?: boolean }) {
   const { role } = useRole()
