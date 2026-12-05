@@ -1,4 +1,5 @@
 import { CURRENT_TEACHER_ID, sections, teachers } from '@/data/classes'
+import { NEW_TEACHER_TARGET_SESSIONS, classTrend, teachingMoves } from '@/data/dashboard'
 import { diagnostics } from '@/data/diagnostics'
 import { mentorAgreement } from '@/data/mentor'
 import { misconceptionBank } from '@/data/misconceptionBank'
@@ -35,6 +36,7 @@ import type {
   PracticeProgress,
   PracticeSession,
   PrincipalStats,
+  PrincipalSummary,
   ReadinessProgress,
   ProveResults,
   ReCheck,
@@ -43,11 +45,13 @@ import type {
   ReteachPack,
   ReteachText,
   Role,
+  RubricKey,
   RubricScores,
   SathiMessage,
   SessionSummary,
   SimScript,
   Teacher,
+  TeacherDashboard,
   TestSummary,
   Topic,
 } from '@/types'
@@ -462,6 +466,71 @@ export function submitMentorReview(
 }
 
 export const getPrincipalStats = (): Promise<PrincipalStats> => respond(principalStats)
+
+// ---------------------------------------------------------------- Dashboards
+
+const round1 = (n: number) => Math.round(n * 10) / 10
+
+export function getTeacherDashboard(): Promise<TeacherDashboard> {
+  const sorted = [...practiceSessions].sort((a, b) => a.date.localeCompare(b.date))
+  const scores = sorted.map((s) => s.coachScore.overall)
+  const latestMonth = sorted[sorted.length - 1].date.slice(0, 7)
+  const quietName = personas.find((p) => p.id === 'mitu')!.name.en
+  return respond({
+    sessionCount: sorted.length,
+    practiceMinutes: Math.round(sorted.reduce((t, s) => t + s.durationSec, 0) / 60),
+    averageScore: round1(scores.reduce((a, b) => a + b, 0) / scores.length),
+    scoreDelta: round1(scores[scores.length - 1] - scores[scores.length - 2]),
+    clearedThisMonth: rechecks
+      .filter((r) => r.status === 'results-in' && r.date >= latestMonth)
+      .flatMap((r) => r.results)
+      .reduce((t, r) => t + r.before - r.after, 0),
+    rubric: sorted[0].coachScore.items.map(({ key, label }) => ({ key, label })),
+    rubricBySession: sorted.map((s, i) => ({
+      session: `S${i + 1}`,
+      date: s.date,
+      scores: Object.fromEntries(s.coachScore.items.map((it) => [it.key, it.score])) as Record<
+        RubricKey,
+        number
+      >,
+    })),
+    classTrend,
+    moves: [...teachingMoves].sort((a, b) => b.worked / b.tried - a.worked / a.tried),
+    quietShare: sorted.map((s, i) => {
+      const questions = s.transcript.filter((t) => t.speaker === 'teacher' && t.en.includes('?'))
+      return {
+        session: `S${i + 1}`,
+        questions: questions.length,
+        toQuiet: questions.filter((t) => t.en.includes(quietName)).length,
+      }
+    }),
+  })
+}
+
+export function getPrincipalSummary(): Promise<PrincipalSummary> {
+  const { practiceHours, monthlyTrend, teacherCount, averageClearRate } = principalStats
+  const fresh = practiceHours.filter((p) => p.isNewTeacher)
+  const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
+  const first = monthlyTrend[0]
+  const last = monthlyTrend[monthlyTrend.length - 1]
+  return respond({
+    activeTeachers: practiceHours.filter((p) => p.sessions > 0).length,
+    teacherCount,
+    newTeacherAvgHours: round1(avg(fresh.map((p) => p.hours))),
+    newTeacherAvgSessions: round1(avg(fresh.map((p) => p.sessions))),
+    targetSessions: NEW_TEACHER_TARGET_SESSIONS,
+    targetHours: newTeacherReadiness.practiceMinutesGoal / 60,
+    averageReduction: averageClearRate,
+    rechecksCompleted: monthlyTrend.reduce((t, m) => t + m.rechecksRun, 0),
+    trainedShare: Math.round(
+      (practiceHours.filter((p) => p.sessions >= NEW_TEACHER_TARGET_SESSIONS).length /
+        teacherCount) *
+        100,
+    ),
+    ratesBefore: { month: first.month, rate: first.misconceptionRate },
+    ratesAfter: { month: last.month, rate: last.misconceptionRate },
+  })
+}
 
 // ---------------------------------------------------------------- Shikkhok Sathi
 

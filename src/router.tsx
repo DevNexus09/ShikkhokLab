@@ -13,11 +13,13 @@ import { MentorReviewPage } from '@/pages/MentorReviewPage'
 import { NewDiagnosticPage } from '@/pages/NewDiagnosticPage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { PractiseHubPage } from '@/pages/PractiseHubPage'
+import { PrincipalDashboardPage } from '@/pages/PrincipalDashboardPage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { ProveListPage } from '@/pages/ProveListPage'
 import { ProveResultsPage } from '@/pages/ProveResultsPage'
 import { ReteachPage } from '@/pages/ReteachPage'
 import { SettingsPage } from '@/pages/SettingsPage'
+import { TeacherDashboardPage } from '@/pages/TeacherDashboardPage'
 import { TeacherHomePage } from '@/pages/TeacherHomePage'
 
 type RouteDef = [path: string, title: string, element?: ReactNode]
@@ -48,10 +50,10 @@ const appRoutes: RouteDef[] = [
   ['/app/prove/:testId', 'Before / After Results', <ProveResultsPage />],
   ['/app/bank', 'Misconception Bank', <BankListPage />],
   ['/app/bank/:id', 'Bank Entry', <BankEntryPage />],
-  ['/app/dashboard', 'Teacher Dashboard'],
+  ['/app/dashboard', 'Teacher Dashboard', <TeacherDashboardPage />],
   ['/app/mentor', 'Mentor Inbox', <MentorInboxPage />],
   ['/app/mentor/review/:sessionId', 'Mentor Review', <MentorReviewPage />],
-  ['/app/principal', 'Principal Dashboard'],
+  ['/app/principal', 'Principal Dashboard', <PrincipalDashboardPage />],
   ['/app/settings', 'Settings', <SettingsPage />],
 ]
 

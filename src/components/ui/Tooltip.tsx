@@ -5,14 +5,15 @@ type TooltipProps = {
   content: ReactNode
   children: ReactElement<{ 'aria-describedby'?: string }>
   side?: 'top' | 'bottom'
+  className?: string
 }
 
-export function Tooltip({ content, children, side = 'top' }: TooltipProps) {
+export function Tooltip({ content, children, side = 'top', className }: TooltipProps) {
   const id = useId()
   const [open, setOpen] = useState(false)
   return (
     <span
-      className="relative inline-flex"
+      className={cn('relative inline-flex', className)}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)}
