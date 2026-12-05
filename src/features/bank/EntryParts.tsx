@@ -1,4 +1,4 @@
-import { MathText } from '@/features/find/MathText'
+import { MathText } from '@/features/check/MathText'
 import type { Misconception } from '@/types'
 
 function Answer({ label, text, tone }: { label: string; text: string; tone: string }) {

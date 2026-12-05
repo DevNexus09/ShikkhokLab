@@ -2,7 +2,7 @@ import { ArrowRight, Globe2, TrendingDown } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
-import { MathText } from '@/features/find/MathText'
+import { MathText } from '@/features/check/MathText'
 import type { Misconception, ReCheckResult } from '@/types'
 import { percentDrop } from './format'
 

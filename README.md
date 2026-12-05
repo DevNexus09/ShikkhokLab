@@ -1,9 +1,9 @@
-# Shikkhok Lab: Find, Practise, Prove
+# Shikkhok Lab: Check, Practise, Prove
 
-Shikkhok Lab helps Bangladeshi Class 7 maths teachers (fractions, decimals, ratio) close the loop
+Shikkhok Lab helps Bangladeshi Class 6, 7, 8 maths teachers (fractions, decimals, ratio) close the loop
 on student misconceptions:
 
-- **Find**: photograph the answer sheets from a 10-question diagnostic. The app shows which
+- **Check**: photograph the answer sheets from a 10-question diagnostic. The app shows which
   misconceptions the class holds and which students hold each one.
 - **Practise**: rehearse the reteach with 5 simulated AI students (Bangla voice or text). A coach
   scores the lesson against a rubric, quoting evidence from the transcript.
@@ -55,7 +55,7 @@ Deploys as a static site. `vercel.json` rewrites every path to `/index.html` so 
 src/
   components/ui/        Reusable UI (Button, Card, Badge, Modal, EmptyState, ErrorState, ...)
   components/layout/    AppShell, RootLayout, Sidebar, TopBar, MobileNav, DemoTour, ...
-  features/             One folder per feature: find, practise, prove, reteach, mentor, sathi,
+  features/             One folder per feature: check, practise, prove, reteach, mentor, sathi,
                         dashboard, principal, bank, home, landing, login, onboarding, styleguide
   pages/                One component per route (lazy-loaded)
   data/                 Typed mock data only
@@ -75,9 +75,9 @@ scripts/screenshots.mjs Responsive audit script (Playwright)
 | `/login`                        | Mock login with role choice            |
 | `/onboarding`                   | School, class and topic setup          |
 | `/app`                          | Teacher home                           |
-| `/app/find`                     | Class tests list                       |
-| `/app/find/new`                 | New diagnostic: print sheet and upload |
-| `/app/find/:testId`             | Find results                           |
+| `/app/check`                    | Class tests list                       |
+| `/app/check/new`                | New diagnostic: print sheet and upload |
+| `/app/check/:testId`            | Check results                          |
 | `/app/practise`                 | Practice hub                           |
 | `/app/practise/session/:id`     | Live classroom simulator               |
 | `/app/practise/feedback/:id`    | Coach feedback and replay              |

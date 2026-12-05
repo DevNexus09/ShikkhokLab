@@ -30,7 +30,7 @@ export function PrintPack({
       <section className="flex min-h-[260mm] flex-col justify-center">
         <p className="text-sm font-semibold tracking-widest uppercase">Shikkhok Lab</p>
         <h1 className="mt-2 font-display text-4xl font-bold">Reteach pack: {title}</h1>
-        <p className="mt-3 text-lg">Built from Find results on {builtOn}</p>
+        <p className="mt-3 text-lg">Built from Check results on {builtOn}</p>
         <p className="mt-1">
           {classLabel} · {students} students · {groups.length} groups · 40-minute lesson
         </p>

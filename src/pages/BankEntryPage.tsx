@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom'
 import { Badge } from '@/components/ui/Badge'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { PageHeader } from '@/components/ui/PageHeader'
+import { Card } from '@/components/ui/Card'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Tabs } from '@/components/ui/Tabs'
@@ -33,78 +33,111 @@ const ENTRY_SECTIONS: EntrySection[] = [
   { id: 'nctb', label: 'NCTB link', icon: <BookOpen />, render: (m) => <Nctb m={m} /> },
 ]
 
+function SectionCard({ s, index, m }: { s: EntrySection; index: number; m: Misconception }) {
+  return (
+    <section
+      id={s.id}
+      aria-labelledby={`${s.id}-h`}
+      className="scroll-mt-24 rounded-xl border border-line bg-white shadow-soft"
+    >
+      <header className="flex items-center gap-3 border-b border-line px-5 py-4">
+        <span
+          aria-hidden="true"
+          className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-50 text-primary-700 [&>svg]:size-5"
+        >
+          {s.icon}
+        </span>
+        <div className="min-w-0">
+          <p className="text-xs font-semibold tracking-wide text-muted-600 uppercase">
+            Part {index + 1}
+          </p>
+          <h2 id={`${s.id}-h`} className="text-lg font-semibold text-ink">
+            {s.label}
+          </h2>
+        </div>
+      </header>
+      <div className="p-5">{s.render(m)}</div>
+    </section>
+  )
+}
+
 function Entry({ m }: { m: Misconception }) {
   return (
     <div className="space-y-6">
-      <PageHeader
-        title={m.title.en}
-        subtitle={
-          <span lang="bn" className="text-base">
-            {m.title.bn}
-          </span>
-        }
-        actions={
-          <ButtonLink to={`/app/practise?misconception=${m.id}`} className="w-full sm:w-auto">
+      <Card className="overflow-hidden">
+        <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-muted-100 px-2 py-0.5 font-mono text-xs font-semibold text-muted-700">
+                {m.id}
+              </span>
+              <Badge tone="accent" className="capitalize">
+                {m.topic}
+              </Badge>
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{m.title.en}</h1>
+            <p lang="bn" className="text-lg text-muted-700">
+              {m.title.bn}
+            </p>
+          </div>
+          <ButtonLink
+            to={`/app/practise?misconception=${m.id}`}
+            className="w-full shrink-0 sm:w-auto sm:self-start lg:self-auto"
+          >
             <DoorOpen aria-hidden="true" className="size-5" /> Practise this misconception
           </ButtonLink>
-        }
-      />
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="rounded-md bg-muted-100 px-2 py-0.5 font-mono text-xs font-semibold text-muted-700">
-          {m.id}
-        </span>
-        <Badge tone="accent" className="capitalize">
-          {m.topic}
-        </Badge>
-        <ProgressBar
-          value={m.prevalence}
-          max={100}
-          label={`Seen in ${m.prevalence}% of sections`}
-          showValue
-          size="sm"
-          tone="accent"
-          className="w-full sm:w-64"
-        />
-      </div>
+        </div>
+        <div className="border-t border-line bg-surface px-5 py-4 sm:px-6">
+          <ProgressBar
+            value={m.prevalence}
+            max={100}
+            label={`Seen in ${m.prevalence}% of sections nationwide`}
+            showValue
+            size="sm"
+            tone="accent"
+            className="w-full max-w-md"
+          />
+        </div>
+      </Card>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_18rem]">
-        {/* Desktop: sticky table of contents + anchored sections */}
-        <nav aria-label="On this page" className="hidden lg:block">
-          <ol className="sticky top-24 space-y-1 text-sm">
-            {ENTRY_SECTIONS.map((s, i) => (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  className="flex min-h-9 items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-muted-700 hover:bg-primary-50 hover:text-primary-800"
-                >
-                  <span className="tabular-nums text-muted-500">{i + 1}.</span> {s.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div className="hidden space-y-10 lg:block">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="hidden space-y-6 lg:block">
           {ENTRY_SECTIONS.map((s, i) => (
-            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-24">
-              <h2 id={`${s.id}-h`} className="mb-4 text-xl font-semibold">
-                {i + 1}. {s.label}
-              </h2>
-              {s.render(m)}
-            </section>
+            <SectionCard key={s.id} s={s} index={i} m={m} />
           ))}
         </div>
 
         {/* Mobile and tablet: tabs */}
-        <Tabs
-          label="Entry sections"
-          className="lg:hidden"
-          items={ENTRY_SECTIONS.map((s) => ({ ...s, content: s.render(m) }))}
-        />
+        <Card className="p-4 sm:p-5 lg:hidden">
+          <Tabs
+            label="Entry sections"
+            items={ENTRY_SECTIONS.map((s) => ({ ...s, content: s.render(m) }))}
+          />
+        </Card>
 
-        <aside className="lg:col-start-2 xl:col-start-3 xl:row-start-1">
-          <div className="xl:sticky xl:top-24">
-            <SeenInClasses id={m.id} />
-          </div>
+        <aside className="space-y-6 lg:sticky lg:top-24">
+          <nav
+            aria-label="On this page"
+            className="hidden rounded-xl border border-line bg-white p-2 shadow-soft lg:block"
+          >
+            <p className="px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-muted-600 uppercase">
+              On this page
+            </p>
+            <ol>
+              {ENTRY_SECTIONS.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-700 hover:bg-primary-50 hover:text-primary-800 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-500"
+                  >
+                    {s.icon}
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <SeenInClasses id={m.id} />
         </aside>
       </div>
     </div>

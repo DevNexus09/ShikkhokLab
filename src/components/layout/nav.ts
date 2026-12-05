@@ -22,7 +22,7 @@ export interface NavItem {
 }
 
 const home: NavItem = { to: '/app', label: 'nav.home', icon: House }
-const find: NavItem = { to: '/app/find', label: 'nav.find', icon: ScanSearch }
+const check: NavItem = { to: '/app/check', label: 'nav.check', icon: ScanSearch }
 const practise: NavItem = { to: '/app/practise', label: 'nav.practise', icon: Presentation }
 const prove: NavItem = { to: '/app/prove', label: 'nav.prove', icon: TrendingUp }
 const bank: NavItem = {
@@ -52,14 +52,14 @@ const principal: NavItem = {
 const settings: NavItem = { to: '/app/settings', label: 'nav.settings', icon: Settings }
 
 export const NAV: Record<Role, NavItem[]> = {
-  teacher: [home, find, practise, prove, bank, progress, settings],
+  teacher: [home, check, practise, prove, bank, progress, settings],
   newTeacher: [home, practise, bank, progress, settings],
   mentor: [mentor, bank, settings],
   principal: [principal, settings],
 }
 
 const sections: Record<string, TKey> = {
-  find: 'nav.find',
+  check: 'nav.check',
   practise: 'nav.practise',
   prove: 'nav.prove',
   reteach: 'page.reteach',
@@ -71,8 +71,8 @@ const sections: Record<string, TKey> = {
 }
 
 const details: Record<string, TKey> = {
-  'find/new': 'page.findNew',
-  find: 'page.findResults',
+  'check/new': 'page.checkNew',
+  check: 'page.checkResults',
   'practise/session': 'page.session',
   'practise/feedback': 'page.feedback',
   prove: 'page.proveResults',

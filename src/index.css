@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+/* Sidebar rail is open while hovered, while a keyboard user is inside it, or when toggled. */
+@custom-variant rail-open {
+  &:is(.rail:hover, .rail:has(:focus-visible), .rail[data-expanded]),
+  :is(.rail:hover, .rail:has(:focus-visible), .rail[data-expanded]) & {
+    @slot;
+  }
+}
+
 @theme {
   --font-display: 'Bricolage Grotesque', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;

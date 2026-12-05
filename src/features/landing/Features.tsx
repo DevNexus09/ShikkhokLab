@@ -12,7 +12,7 @@ import { Reveal, Section } from './Section'
 
 const features: { title: string; text: string; icon: LucideIcon }[] = [
   {
-    title: 'Find',
+    title: 'Check',
     text: 'Phone photos of answer sheets become a class map of misconceptions, with the students behind each one.',
     icon: ScanSearch,
   },

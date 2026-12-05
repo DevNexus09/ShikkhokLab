@@ -3,7 +3,7 @@ import type { Lang } from '@/types/ui'
 // UI chrome only. Student dialogue is always Bangla and lives in mock data, not here.
 const en = {
   'nav.home': 'Home',
-  'nav.find': 'Find',
+  'nav.check': 'Check',
   'nav.practise': 'Practise',
   'nav.prove': 'Prove',
   'nav.reteach': 'Reteach',
@@ -53,13 +53,13 @@ const en = {
   'sathi.confirm': 'Confirm',
   'sathi.cancelled': 'Cancelled. Nothing was created.',
 
-  'page.landing': 'Find, Practise, Prove',
+  'page.landing': 'Check, Practise, Prove',
   'page.login': 'Log in',
   'page.onboarding': 'Set up your class',
   'page.home': 'Teacher home',
-  'page.find': 'Class tests',
-  'page.findNew': 'New diagnostic test',
-  'page.findResults': 'Find results',
+  'page.check': 'Check',
+  'page.checkNew': 'New check',
+  'page.checkResults': 'Check results',
   'page.practise': 'Practice hub',
   'page.session': 'Classroom simulator',
   'page.feedback': 'Coach feedback',
@@ -76,7 +76,7 @@ const en = {
   'page.notFound': 'Page not found',
 
   'action.startPractice': 'Start practice',
-  'action.newTest': 'New diagnostic',
+  'action.newTest': 'New check',
   'action.uploadPhotos': 'Upload photos',
   'action.takePhoto': 'Take photo',
   'action.viewResults': 'View results',
@@ -98,7 +98,7 @@ export type TKey = keyof typeof en
 
 const bn: Record<TKey, string> = {
   'nav.home': 'হোম',
-  'nav.find': 'খুঁজুন',
+  'nav.check': 'যাচাই',
   'nav.practise': 'অনুশীলন',
   'nav.prove': 'প্রমাণ',
   'nav.reteach': 'পুনরায় পড়ানো',
@@ -151,9 +151,9 @@ const bn: Record<TKey, string> = {
   'page.login': 'লগ ইন',
   'page.onboarding': 'আপনার ক্লাস সাজান',
   'page.home': 'শিক্ষকের হোম',
-  'page.find': 'ক্লাস টেস্ট',
-  'page.findNew': 'নতুন ডায়াগনস্টিক টেস্ট',
-  'page.findResults': 'খোঁজার ফলাফল',
+  'page.check': 'যাচাই',
+  'page.checkNew': 'নতুন যাচাই',
+  'page.checkResults': 'যাচাইয়ের ফলাফল',
   'page.practise': 'অনুশীলন কেন্দ্র',
   'page.session': 'ক্লাসরুম সিমুলেটর',
   'page.feedback': 'কোচের মতামত',
@@ -170,7 +170,7 @@ const bn: Record<TKey, string> = {
   'page.notFound': 'পৃষ্ঠাটি পাওয়া যায়নি',
 
   'action.startPractice': 'অনুশীলন শুরু করুন',
-  'action.newTest': 'নতুন ডায়াগনস্টিক',
+  'action.newTest': 'নতুন যাচাই',
   'action.uploadPhotos': 'ছবি আপলোড করুন',
   'action.takePhoto': 'ছবি তুলুন',
   'action.viewResults': 'ফলাফল দেখুন',

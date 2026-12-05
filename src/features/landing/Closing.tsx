@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
-import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Logo } from '@/components/layout/Logo'
 import { Reveal } from './Section'
+import { TryDemoButton } from '@/features/landing/TryDemoButton'
 
 export function FinalCta() {
   return (
@@ -17,9 +17,9 @@ export function FinalCta() {
           ক্লাসে যাওয়ার আগে অনুশীলন, ক্লাসের পরে প্রমাণ।
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink to="/login" variant="accent" size="lg">
+          <TryDemoButton variant="accent" size="lg">
             Try the demo <ArrowRight aria-hidden="true" />
-          </ButtonLink>
+          </TryDemoButton>
         </div>
       </Reveal>
     </section>
@@ -32,7 +32,7 @@ export function LandingFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <Logo />
         <div className="space-y-1 text-sm text-muted-700 md:text-right">
-          <p>Built for Class 7 maths: fractions, decimals, ratio.</p>
+          <p>Built for Class 6, 7, 8 maths: fractions, decimals, ratio.</p>
           <p>Team [Team name] · [Hackathon name] 2026</p>
           <p className="text-muted-600">Prototype: all data shown is sample data.</p>
         </div>

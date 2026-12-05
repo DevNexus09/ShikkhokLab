@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn'
 type Status = 'done' | 'active' | 'todo'
 
 const STEPS: { label: string; detail: string; to: string; status: Status }[] = [
-  { label: 'Find', detail: 'Diagnostic marked', to: '/app/find/t-7a-fractions', status: 'done' },
+  { label: 'Check', detail: 'Diagnostic marked', to: '/app/check/t-7a-fractions', status: 'done' },
   { label: 'Practise', detail: '4 rehearsals', to: '/app/practise', status: 'done' },
   { label: 'Teach', detail: 'Reteach lesson', to: '/app/reteach/t-7a-fractions', status: 'active' },
   { label: 'Prove', detail: 'Run the re-check', to: '/app/prove', status: 'todo' },

@@ -97,7 +97,7 @@ export interface MisconceptionSummary {
   students: Student[]
 }
 
-export interface FindResults {
+export interface CheckResults {
   test: DiagnosticTest
   section: ClassSection
   averageScore: number

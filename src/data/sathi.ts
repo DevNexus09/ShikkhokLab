@@ -46,8 +46,8 @@ const pack7B = reteachPacks.find((p) => p.testId === t7B.id)!
 const groups7B = pack7B.groups.filter((g) => g.misconceptionId)
 const fr02 = misconceptionBank.find((b) => b.id === 'FR-02')!
 const findSource = (t: typeof t7A, section: string) => ({
-  label: `Find results, ${section} Fractions, ${day(t.date)}`,
-  to: `/app/find/${t.id}`,
+  label: `Check results, ${section} Fractions, ${day(t.date)}`,
+  to: `/app/check/${t.id}`,
 })
 
 export const sathiScripts: SathiScript[] = [
@@ -124,8 +124,8 @@ export const sathiScripts: SathiScript[] = [
     },
     citations: [
       {
-        label: `Find results, 7A Decimals, ${day(test('t-7a-decimals').date)}`,
-        to: '/app/find/t-7a-decimals',
+        label: `Check results, 7A Decimals, ${day(test('t-7a-decimals').date)}`,
+        to: '/app/check/t-7a-decimals',
       },
     ],
     actions: [],
@@ -150,7 +150,9 @@ export const sathiScripts: SathiScript[] = [
     question: 'What should I reteach first in 7A?',
     keywords: ['reteach', 'first', 'priority', 'start', 'আগে', 'কী পড়াব'],
     answer: `Start with FR-01: ${fr7A[0].n} of 40 students hold it, and it feeds into the others. Then FR-02 (${count('t-7a-fractions', 'FR-02')} students) and FR-03 (${count('t-7a-fractions', 'FR-03')}). Your reteach pack already groups them, with a 40-minute plan.`,
-    citations: [{ label: 'Find results · 7A Fractions · 10 Nov', to: '/app/find/t-7a-fractions' }],
+    citations: [
+      { label: 'Check results · 7A Fractions · 10 Nov', to: '/app/check/t-7a-fractions' },
+    ],
     actions: [{ label: 'Open reteach pack', to: '/app/reteach/t-7a-fractions' }],
   },
   {
@@ -203,8 +205,8 @@ export const sathiScripts: SathiScript[] = [
     question: 'What is the most common decimals misconception in 7A?',
     keywords: ['decimal', 'decimals', 'দশমিক', 'de-'],
     answer: `${de7A[0].m}, "${title(de7A[0].m)}": ${de7A[0].n} of 40 students. Close behind is ${de7A[1].m}, "${title(de7A[1].m)}" (${de7A[1].n}). Both come from carrying whole-number habits into decimals.`,
-    citations: [{ label: 'Find results · 7A Decimals · 24 Nov', to: '/app/find/t-7a-decimals' }],
-    actions: [{ label: 'Open decimals results', to: '/app/find/t-7a-decimals' }],
+    citations: [{ label: 'Check results · 7A Decimals · 24 Nov', to: '/app/check/t-7a-decimals' }],
+    actions: [{ label: 'Open decimals results', to: '/app/check/t-7a-decimals' }],
   },
   {
     id: 'compare-7b',
@@ -212,10 +214,10 @@ export const sathiScripts: SathiScript[] = [
     keywords: ['7b', 'compare', 'section b', 'difference', 'তুলনা'],
     answer: `7B shows less FR-01 (${count('t-7b-fractions', 'FR-01')} vs ${count('t-7a-fractions', 'FR-01')}) but more FR-02 (${count('t-7b-fractions', 'FR-02')} vs ${count('t-7a-fractions', 'FR-02')}) and FR-04 (${count('t-7b-fractions', 'FR-04')} vs ${count('t-7a-fractions', 'FR-04')}). So in 7B, start with "add across" rather than comparing.`,
     citations: [
-      { label: 'Find results · 7A Fractions', to: '/app/find/t-7a-fractions' },
-      { label: 'Find results · 7B Fractions', to: '/app/find/t-7b-fractions' },
+      { label: 'Check results · 7A Fractions', to: '/app/check/t-7a-fractions' },
+      { label: 'Check results · 7B Fractions', to: '/app/check/t-7b-fractions' },
     ],
-    actions: [{ label: 'Open 7B results', to: '/app/find/t-7b-fractions' }],
+    actions: [{ label: 'Open 7B results', to: '/app/check/t-7b-fractions' }],
   },
   {
     id: 'unmatched',
@@ -223,8 +225,8 @@ export const sathiScripts: SathiScript[] = [
     question: 'What are the unnamed answer clusters?',
     keywords: ['unmatched', 'cluster', 'unnamed', 'new pattern', '1/6', '2/15'],
     answer: `Two patterns in 7A Fractions do not match anything in the bank yet: ${cluster.map((c) => `${c.studentIds.length} students wrote "${c.answer}" for Q${c.questionNumber} (${c.note.toLowerCase().replace(/\.$/, '')})`).join('; ')}. Naming them adds them to your school's bank.`,
-    citations: [{ label: 'Find results · 7A Fractions', to: '/app/find/t-7a-fractions' }],
-    actions: [{ label: 'Review clusters', to: '/app/find/t-7a-fractions' }],
+    citations: [{ label: 'Check results · 7A Fractions', to: '/app/check/t-7a-fractions' }],
+    actions: [{ label: 'Review clusters', to: '/app/check/t-7a-fractions' }],
   },
   {
     id: 'photos',
@@ -233,7 +235,7 @@ export const sathiScripts: SathiScript[] = [
     answer:
       'Lay the sheets flat on a desk near a window, hold the phone straight above, and fit the whole sheet including the QR corner. One sheet per photo. Blurry or tilted sheets are flagged as "low confidence" for you to check.',
     citations: [{ label: 'Help: photographing sheets' }],
-    actions: [{ label: 'New diagnostic', to: '/app/find/new' }],
+    actions: [{ label: 'New diagnostic', to: '/app/check/new' }],
   },
   {
     id: 'share-mentor',

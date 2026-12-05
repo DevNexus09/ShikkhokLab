@@ -52,7 +52,7 @@ export function ProveResultsPage() {
             Re-checked {formatDate(recheck.date)} · {recheck.studentsChecked} students · class
             average {recheck.averageScoreBefore}% → {recheck.averageScoreAfter}%.{' '}
             <Link
-              to={`/app/find/${test.id}`}
+              to={`/app/check/${test.id}`}
               className="font-medium text-primary-700 underline underline-offset-2"
             >
               Original test ({formatDate(test.date)})

@@ -1,4 +1,4 @@
-import type { FindResults, Misconception, Student } from '@/types'
+import type { CheckResults, Misconception, Student } from '@/types'
 
 export type CellKind = 'correct' | 'misconception' | 'wrong' | 'blank'
 
@@ -31,7 +31,7 @@ export const cellLabel: Record<CellKind, string> = {
 }
 
 /** One row per student: each answer classified for the heatmap and the mobile detail sheet. */
-export function buildRows({ test, section, summary }: FindResults): StudentRow[] {
+export function buildRows({ test, section, summary }: CheckResults): StudentRow[] {
   const bank = new Map(summary.map((s) => [s.misconception.id, s.misconception]))
   const matched = new Map<string, Misconception>()
   for (const m of test.matches)

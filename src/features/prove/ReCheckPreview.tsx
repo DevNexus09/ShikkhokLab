@@ -1,6 +1,6 @@
 import { Info } from 'lucide-react'
 import { Checkbox } from '@/components/ui/Checkbox'
-import { MathText } from '@/features/find/MathText'
+import { MathText } from '@/features/check/MathText'
 import type { DiagnosticQuestion, Misconception } from '@/types'
 
 type ReCheckPreviewProps = {

@@ -1,8 +1,8 @@
 import { Gauge, ScanEye, Target, Users } from 'lucide-react'
 import { StatCard } from '@/components/ui/StatCard'
-import type { FindResults } from '@/types'
+import type { CheckResults } from '@/types'
 
-type ResultsStatsProps = { results: FindResults; resolvedReads: number }
+type ResultsStatsProps = { results: CheckResults; resolvedReads: number }
 
 export function ResultsStats({ results, resolvedReads }: ResultsStatsProps) {
   const { test, section, summary, secureStudents, averageScore } = results

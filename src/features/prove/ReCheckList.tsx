@@ -48,7 +48,7 @@ export function ReCheckList({ rows, onContinue }: ReCheckListProps) {
                 <FileSearch aria-hidden="true" className="mr-1 inline size-4 text-muted-600" />
                 Original:{' '}
                 <Link
-                  to={`/app/find/${test.id}`}
+                  to={`/app/check/${test.id}`}
                   className="font-medium text-primary-700 underline underline-offset-2"
                 >
                   {test.title}, {formatDate(test.date)}

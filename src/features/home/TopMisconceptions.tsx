@@ -1,13 +1,13 @@
 import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useAsync } from '@/lib/useAsync'
-import { getFindResults } from '@/services/mockApi'
+import { getCheckResults } from '@/services/mockApi'
 import { MisconceptionCard } from './MisconceptionCard'
 
 const TEST_ID = 't-7a-fractions'
 
 export function TopMisconceptions({ className }: { className?: string }) {
-  const { data } = useAsync(() => getFindResults(TEST_ID), `find:${TEST_ID}`)
+  const { data } = useAsync(() => getCheckResults(TEST_ID), `check:${TEST_ID}`)
   const total = data?.section.students.length ?? 0
 
   return (

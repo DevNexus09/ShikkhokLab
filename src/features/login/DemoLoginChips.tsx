@@ -1,13 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useRole } from '@/context/useRole'
-import type { Role } from '@/types'
-
-const DEMOS: { role: Role; label: string; to: string }[] = [
-  { role: 'teacher', label: 'Working teacher', to: '/app' },
-  { role: 'newTeacher', label: 'New teacher / B.Ed student', to: '/onboarding' },
-  { role: 'mentor', label: 'Mentor', to: '/app/mentor' },
-  { role: 'principal', label: 'Principal', to: '/app/principal' },
-]
+import { DEMOS } from './demos'
 
 export function DemoLoginChips() {
   const navigate = useNavigate()

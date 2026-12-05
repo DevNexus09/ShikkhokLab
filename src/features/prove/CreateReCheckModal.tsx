@@ -6,9 +6,9 @@ import { Modal } from '@/components/ui/Modal'
 import { Select } from '@/components/ui/Select'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Stepper } from '@/components/ui/Stepper'
-import { DiagnosticSheet } from '@/features/find/DiagnosticSheet'
-import { ProcessingPipeline } from '@/features/find/ProcessingPipeline'
-import { UploadStep } from '@/features/find/UploadStep'
+import { DiagnosticSheet } from '@/features/check/DiagnosticSheet'
+import { ProcessingPipeline } from '@/features/check/ProcessingPipeline'
+import { UploadStep } from '@/features/check/UploadStep'
 import { useAsync } from '@/lib/useAsync'
 import { RECHECK_STAGES, getReCheckDraft, getTests } from '@/services/mockApi'
 import { ReCheckPreview } from './ReCheckPreview'
@@ -94,7 +94,7 @@ export function CreateReCheckModal({
           <ProcessingPipeline total={reading} stages={RECHECK_STAGES} resultsPath={provePath} />
         ) : step === 0 ? (
           <Select
-            label="Original Find test"
+            label="Original Check test"
             hint="The re-check targets the misconceptions this test found."
             value={testId}
             onChange={(e) => {

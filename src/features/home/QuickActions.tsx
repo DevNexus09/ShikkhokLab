@@ -18,7 +18,7 @@ function Icon({ children }: { children: ReactNode }) {
 
 type QuickActionsProps = {
   className?: string
-  /** New teachers have no class yet: swap the Find and Prove actions for the bank. */
+  /** New teachers have no class yet: swap the Check and Prove actions for the bank. */
   practiseOnly?: boolean
 }
 
@@ -34,11 +34,11 @@ export function QuickActions({ className, practiseOnly }: QuickActionsProps) {
         )}
       >
         {!practiseOnly && (
-          <Link to="/app/find/new" className={tile}>
+          <Link to="/app/check/new" className={tile}>
             <Icon>
               <ScanLine />
             </Icon>
-            New class test (Find)
+            New class test (Check)
           </Link>
         )}
         <Link to="/app/practise" className={tile}>

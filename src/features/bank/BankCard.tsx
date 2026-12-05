@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/Badge'
 import { ProgressBar } from '@/components/ui/ProgressBar'
-import { MathText } from '@/features/find/MathText'
+import { MathText } from '@/features/check/MathText'
 import type { Misconception } from '@/types'
 
 export function BankCard({ m }: { m: Misconception }) {

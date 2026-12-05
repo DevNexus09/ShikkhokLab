@@ -1,8 +1,7 @@
-import { Info, LogOut, X } from 'lucide-react'
+import { Info, X } from 'lucide-react'
 import { Suspense, useState } from 'react'
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
-import { useRole } from '@/context/useRole'
 import { SathiPopup } from '@/features/sathi/SathiPopup'
 import { MobileNav } from './MobileNav'
 import { RouteFallback } from './RootLayout'
@@ -14,8 +13,6 @@ import type { ShellContext } from './useShell'
 export function AppShell() {
   const { t } = useLanguage()
   const { pathname } = useLocation()
-  const navigate = useNavigate()
-  const { setRole } = useRole()
   const [railExpanded, setRailExpanded] = useState(false)
   const [sathiOpen, setSathiOpen] = useState(false)
   const [bannerOpen, setBannerOpen] = useState(true)
@@ -33,26 +30,15 @@ export function AppShell() {
           tabIndex={-1}
           aria-label={t('shell.closeMenu')}
           onClick={closeRail}
-          className="fixed inset-0 z-35 hidden animate-fade-in bg-ink/40 md:block lg:hidden"
+          className="fixed inset-0 z-35 hidden animate-fade-in bg-ink/40 md:block"
         />
       )}
 
-      <div className="flex min-h-dvh flex-col md:pl-18 lg:pl-64">
+      <div className="flex min-h-dvh flex-col md:pl-18">
         {bannerOpen && (
           <div className="flex items-center gap-2 border-b border-accent-200 bg-accent-50 py-0.5 pr-1 pl-4 text-xs text-accent-900 sm:pl-6 lg:pl-8">
             <Info aria-hidden="true" className="size-3.5 shrink-0" />
             <p className="min-w-0 flex-1">{t('shell.banner')}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setRole('teacher')
-                navigate('/')
-              }}
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-2 font-semibold hover:bg-accent-100 sm:min-h-8"
-            >
-              <LogOut aria-hidden="true" className="size-3.5" />
-              {t('shell.exitDemo')}
-            </button>
             <button
               type="button"
               aria-label={t('shell.dismissBanner')}

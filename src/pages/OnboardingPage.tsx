@@ -13,7 +13,7 @@ import type { OnboardingDraft } from '@/types'
 const STEPS = ['About you', 'Your classes', 'Topics']
 const INTROS = [
   'Tell us a little about yourself so we can set up your lab.',
-  'Add the Class 7 sections you teach. You can change these later.',
+  'Add the Class 6, 7 and 8 sections you teach. You can change these later.',
   'Pick the topics you want to diagnose and practise.',
 ]
 

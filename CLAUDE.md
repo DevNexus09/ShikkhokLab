@@ -1,9 +1,9 @@
-# Shikkhok Lab: Find, Practise, Prove
+# Shikkhok Lab: Check, Practise, Prove
 
 Frontend-only clickable mockup for a hackathon preliminary round. Edtech for Bangladeshi teachers
 (Class 7 maths: fractions, decimals, ratio).
 
-- **Find**: teacher photographs answer sheets from a 10-question diagnostic; app shows which
+- **Check**: teacher photographs answer sheets from a 10-question diagnostic; app shows which
   misconceptions the class holds and which students hold each one.
 - **Practise**: teacher rehearses reteaching with 5 simulated AI students (Bangla voice or text);
   a coach scores the lesson against a rubric with quoted evidence.
@@ -49,7 +49,7 @@ Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run format`.
 src/
   components/ui/        (Button, Card, Badge, ...)
   components/layout/    (AppShell, Sidebar, TopBar, MobileNav, ...)
-  features/             (find/, practise/, prove/, reteach/, mentor/, sathi/, dashboard/, bank/, landing/)
+  features/             (check/, practise/, prove/, reteach/, mentor/, sathi/, dashboard/, bank/, landing/)
   pages/
   data/                 (mock data only)
   services/mockApi.ts
@@ -64,11 +64,12 @@ src/
 | ------------------------------- | ------------------------------------ |
 | `/`                             | Landing page (public)                |
 | `/login`                        | Mock login with role choice          |
+| `/signup`                       | Mock sign-up (nothing saved)         |
 | `/onboarding`                   | School, class and topic setup        |
 | `/app`                          | Teacher home                         |
-| `/app/find`                     | Class tests list                     |
-| `/app/find/new`                 | New diagnostic: print sheet + upload |
-| `/app/find/:testId`             | Find results                         |
+| `/app/check`                    | Class tests list                     |
+| `/app/check/new`                | New diagnostic: print sheet + upload |
+| `/app/check/:testId`            | Check results                        |
 | `/app/practise`                 | Practice hub (start, past sessions)  |
 | `/app/practise/session/:id`     | Live classroom simulator             |
 | `/app/practise/feedback/:id`    | Coach feedback + replay              |

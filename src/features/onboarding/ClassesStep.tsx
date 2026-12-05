@@ -6,9 +6,11 @@ import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
 import type { StepProps } from './AboutStep'
 
+const LEVELS = ['6', '7', '8']
 const SECTIONS = ['A', 'B', 'C', 'D', 'E']
 
 export function ClassesStep({ draft, update, error }: StepProps) {
+  const [level, setLevel] = useState('7')
   const [section, setSection] = useState('A')
   const [students, setStudents] = useState('40')
   const [addError, setAddError] = useState<string>()
@@ -20,13 +22,14 @@ export function ClassesStep({ draft, update, error }: StepProps) {
       setAddError('Enter a number of students from 1 to 150.')
       return
     }
-    if (draft.classes.some((c) => c.section === section)) {
-      setAddError(`Class 7${section} is already added.`)
+    const id = `${level}${section}`
+    if (draft.classes.some((c) => c.id === id)) {
+      setAddError(`Class ${id} is already added.`)
       return
     }
     setAddError(undefined)
     update({
-      classes: [...draft.classes, { id: `7${section}`, section, students: n }],
+      classes: [...draft.classes, { id, classLevel: Number(level), section, students: n }],
       noClassYet: false,
     })
   }
@@ -38,11 +41,20 @@ export function ClassesStep({ draft, update, error }: StepProps) {
       <form
         onSubmit={add}
         noValidate
-        className="grid gap-4 sm:grid-cols-[auto_1fr_1fr_auto] sm:items-start"
+        className="grid grid-cols-2 gap-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-start"
       >
-        <p className="pt-9 font-semibold max-sm:hidden" aria-hidden="true">
-          Class 7
-        </p>
+        <Select
+          label="Class"
+          value={level}
+          onChange={(e) => setLevel(e.target.value)}
+          disabled={disabled}
+        >
+          {LEVELS.map((l) => (
+            <option key={l} value={l}>
+              Class {l}
+            </option>
+          ))}
+        </Select>
         <Select
           label="Section"
           value={section}
@@ -51,27 +63,29 @@ export function ClassesStep({ draft, update, error }: StepProps) {
         >
           {SECTIONS.map((s) => (
             <option key={s} value={s}>
-              Class 7 {s}
+              Section {s}
             </option>
           ))}
         </Select>
-        <Input
-          label="Number of students"
-          type="number"
-          inputMode="numeric"
-          min={1}
-          max={150}
-          value={students}
-          onChange={(e) => setStudents(e.target.value)}
-          error={addError}
-          disabled={disabled}
-        />
+        <div className="col-span-2 sm:col-span-1">
+          <Input
+            label="Number of students"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={150}
+            value={students}
+            onChange={(e) => setStudents(e.target.value)}
+            error={addError}
+            disabled={disabled}
+          />
+        </div>
         <Button
           type="submit"
           variant="secondary"
           iconLeft={<Plus aria-hidden="true" />}
           disabled={disabled}
-          className="sm:mt-7"
+          className="col-span-2 sm:col-span-1 sm:mt-7"
         >
           Add class
         </Button>
@@ -88,10 +102,10 @@ export function ClassesStep({ draft, update, error }: StepProps) {
                 key={c.id}
                 className="flex items-center gap-1 rounded-full bg-primary-50 py-1 pr-1 pl-4 text-sm font-medium text-primary-800"
               >
-                Class 7{c.section} · {c.students} students
+                Class {c.id} · {c.students} students
                 <button
                   type="button"
-                  aria-label={`Remove Class 7${c.section}`}
+                  aria-label={`Remove Class ${c.id}`}
                   onClick={() => update({ classes: draft.classes.filter((x) => x.id !== c.id) })}
                   className="flex size-11 items-center justify-center rounded-full hover:bg-primary-100 sm:size-8"
                 >

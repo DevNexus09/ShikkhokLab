@@ -16,7 +16,7 @@ type Step = { title: string; text: string; ai: string; icon: LucideIcon; place: 
 // `place` is the step's cell in the 3x3 desktop loop, clockwise from the top.
 const steps: Step[] = [
   {
-    title: 'Find',
+    title: 'Check',
     text: 'Photograph a 10-question diagnostic. See which misconceptions your class holds, and who holds each one.',
     ai: 'Reads answer sheets',
     icon: ScanSearch,

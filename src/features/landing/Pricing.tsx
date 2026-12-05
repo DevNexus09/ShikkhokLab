@@ -20,7 +20,7 @@ const tiers: Tier[] = [
     price: 'Free',
     unit: 'to start',
     note: 'Pro: ৳249 per month',
-    points: ['Find for one class', '3 practice sessions a month', 'Misconception Bank'],
+    points: ['Check for one class', '3 practice sessions a month', 'Misconception Bank'],
     cta: 'Start free',
   },
   {

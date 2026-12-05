@@ -1,6 +1,6 @@
 export type * from './bank'
 export type * from './dashboard'
-export type * from './find'
+export type * from './check'
 export type * from './persona'
 export type * from './practise'
 export type * from './principal'

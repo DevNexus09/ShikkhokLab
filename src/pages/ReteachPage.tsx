@@ -76,7 +76,7 @@ function Pack({ pack }: { pack: ReteachPack }) {
     <div className="space-y-6">
       <PageHeader
         title={`Reteach pack: ${pack.title}`}
-        subtitle={`Built from Find results on ${builtOn}`}
+        subtitle={`Built from Check results on ${builtOn}`}
         actions={
           <>
             <Button variant="outline" iconLeft={<Printer />} onClick={() => window.print()}>
@@ -163,7 +163,7 @@ export function ReteachPage() {
         icon={<AlertTriangle />}
         title="No reteach pack for this test yet"
         description={error.message}
-        action={<ButtonLink to="/app/find">Back to class tests</ButtonLink>}
+        action={<ButtonLink to="/app/check">Back to Check</ButtonLink>}
       />
     )
   if (!data)

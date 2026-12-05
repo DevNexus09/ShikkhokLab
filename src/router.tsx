@@ -18,8 +18,9 @@ const toRoute = ([path, title, element]: RouteDef) => ({
 })
 
 const publicRoutes: RouteDef[] = [
-  ['/', 'Find, Practise, Prove', page(() => import('@/pages/LandingPage'), 'LandingPage')],
+  ['/', 'Check, Practise, Prove', page(() => import('@/pages/LandingPage'), 'LandingPage')],
   ['/login', 'Log in', page(() => import('@/pages/LoginPage'), 'LoginPage')],
+  ['/signup', 'Sign up', page(() => import('@/pages/SignupPage'), 'SignupPage')],
   ['/onboarding', 'Set up', page(() => import('@/pages/OnboardingPage'), 'OnboardingPage')],
   // Full-screen, outside the app shell
   [
@@ -32,16 +33,16 @@ const publicRoutes: RouteDef[] = [
 
 const appRoutes: RouteDef[] = [
   ['/app', 'Home', page(() => import('@/pages/TeacherHomePage'), 'TeacherHomePage')],
-  ['/app/find', 'Class tests', page(() => import('@/pages/FindListPage'), 'FindListPage')],
+  ['/app/check', 'Check', page(() => import('@/pages/CheckListPage'), 'CheckListPage')],
   [
-    '/app/find/new',
-    'New diagnostic',
+    '/app/check/new',
+    'New check',
     page(() => import('@/pages/NewDiagnosticPage'), 'NewDiagnosticPage'),
   ],
   [
-    '/app/find/:testId',
-    'Find results',
-    page(() => import('@/pages/FindResultsPage'), 'FindResultsPage'),
+    '/app/check/:testId',
+    'Check results',
+    page(() => import('@/pages/CheckResultsPage'), 'CheckResultsPage'),
   ],
   ['/app/practise', 'Practise', page(() => import('@/pages/PractiseHubPage'), 'PractiseHubPage')],
   [

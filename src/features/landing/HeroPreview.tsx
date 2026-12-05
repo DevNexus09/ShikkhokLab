@@ -7,7 +7,7 @@ import { Fraction } from '@/components/ui/Fraction'
 const holders = ['Sabbir Hossain', 'Mitu Akter', 'Rafi Islam', 'Nusrat Jahan']
 const students = ['সাব্বির', 'মিতু', 'রাফি']
 
-/** A composed product preview from real components: a Find result over a practice classroom. */
+/** A composed product preview from real components: a Check result over a practice classroom. */
 export function HeroPreview() {
   return (
     <div
@@ -49,7 +49,7 @@ export function HeroPreview() {
       <Card className="relative z-10 -mt-14 w-[88%] p-5 shadow-lift sm:-mt-16 sm:p-6">
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 text-sm font-semibold text-muted-700">
-            <ScanSearch aria-hidden="true" className="size-4 text-primary-600" /> Find · Class 7A
+            <ScanSearch aria-hidden="true" className="size-4 text-primary-600" /> Check · Class 7A
           </span>
           <Badge tone="danger" dot>
             FR-01

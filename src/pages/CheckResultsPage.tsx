@@ -6,17 +6,17 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Tabs } from '@/components/ui/Tabs'
 import { useToast } from '@/context/useToast'
-import { buildRows } from '@/features/find/answerCells'
-import { MisconceptionResultCard } from '@/features/find/MisconceptionResultCard'
-import { ReadCheckCard } from '@/features/find/ReadCheckCard'
-import { ResultsHeader } from '@/features/find/ResultsHeader'
-import { ResultsStats } from '@/features/find/ResultsStats'
-import { StudentHeatmap } from '@/features/find/StudentHeatmap'
-import { StudentList } from '@/features/find/StudentList'
-import { UnnamedPatterns } from '@/features/find/UnnamedPatterns'
+import { buildRows } from '@/features/check/answerCells'
+import { MisconceptionResultCard } from '@/features/check/MisconceptionResultCard'
+import { ReadCheckCard } from '@/features/check/ReadCheckCard'
+import { ResultsHeader } from '@/features/check/ResultsHeader'
+import { ResultsStats } from '@/features/check/ResultsStats'
+import { StudentHeatmap } from '@/features/check/StudentHeatmap'
+import { StudentList } from '@/features/check/StudentList'
+import { UnnamedPatterns } from '@/features/check/UnnamedPatterns'
 import { useAsync } from '@/lib/useAsync'
-import { getFindResults } from '@/services/mockApi'
-import type { FindResults, LowConfidenceRead } from '@/types'
+import { getCheckResults } from '@/services/mockApi'
+import type { CheckResults, LowConfidenceRead } from '@/types'
 
 const readKey = (r: LowConfidenceRead) => `${r.studentId}:${r.questionNumber}`
 
@@ -40,7 +40,7 @@ function Section({
   )
 }
 
-function Results({ results }: { results: FindResults }) {
+function Results({ results }: { results: CheckResults }) {
   const { toast } = useToast()
   const { test, section, summary } = results
   const [resolved, setResolved] = useState<string[]>([])
@@ -137,9 +137,9 @@ function Results({ results }: { results: FindResults }) {
   )
 }
 
-export function FindResultsPage() {
+export function CheckResultsPage() {
   const { testId = '' } = useParams()
-  const { data, error } = useAsync(() => getFindResults(testId), `find:${testId}`)
+  const { data, error } = useAsync(() => getCheckResults(testId), `check:${testId}`)
 
   if (error)
     return (
@@ -147,7 +147,7 @@ export function FindResultsPage() {
         icon={<AlertTriangle />}
         title="We couldn't find that test"
         description={error.message}
-        action={<ButtonLink to="/app/find">Back to class tests</ButtonLink>}
+        action={<ButtonLink to="/app/check">Back to Check</ButtonLink>}
       />
     )
   if (!data)

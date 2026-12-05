@@ -1,35 +1,7 @@
 import { Link } from 'react-router-dom'
-import { LogoMark } from '@/components/layout/Logo'
+import { BrandPanel } from '@/features/login/BrandPanel'
 import { DemoLoginChips } from '@/features/login/DemoLoginChips'
 import { LoginForm } from '@/features/login/LoginForm'
-
-function BrandPanel() {
-  return (
-    <aside className="on-dark bg-chalk text-chalk-text lg:flex lg:w-1/2 lg:flex-col lg:justify-between lg:p-12">
-      <Link
-        to="/"
-        className="flex items-center gap-2.5 rounded-lg px-4 py-3 lg:p-0"
-        aria-label="Shikkhok Lab home"
-      >
-        <LogoMark />
-        <span className="font-display text-lg font-bold tracking-tight">Shikkhok Lab</span>
-      </Link>
-
-      <figure className="hidden max-w-md lg:block">
-        <blockquote className="font-display text-3xl leading-snug font-semibold">
-          “Find the misconception. Practise the reteach. Prove it worked.”
-        </blockquote>
-        <figcaption lang="bn" className="mt-4 text-lg text-chalk-text/80">
-          ভুল ধারণা খুঁজুন, অনুশীলন করুন, প্রমাণ করুন।
-        </figcaption>
-      </figure>
-
-      <p className="hidden text-sm text-chalk-text/70 lg:block">
-        Class 7 maths · Fractions, decimals and ratio
-      </p>
-    </aside>
-  )
-}
 
 export function LoginPage() {
   return (
@@ -46,6 +18,15 @@ export function LoginPage() {
             <p className="mt-2 text-muted-600">Log in to your teaching lab.</p>
           </div>
           <LoginForm />
+          <p className="text-center text-sm text-muted-600">
+            New to Shikkhok Lab?{' '}
+            <Link
+              to="/signup"
+              className="font-semibold text-primary-700 underline-offset-4 hover:underline"
+            >
+              Create an account
+            </Link>
+          </p>
           <DemoLoginChips />
         </div>
       </main>

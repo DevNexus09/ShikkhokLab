@@ -25,7 +25,7 @@ import type {
   ClassSection,
   DiagnosticQuestion,
   DiagnosticTest,
-  FindResults,
+  CheckResults,
   HelpSnippet,
   LiveRun,
   MentorAgreement,
@@ -174,7 +174,7 @@ export const getBankSightings = (id: string): Promise<BankSighting[]> =>
       .sort((a, b) => b.date.localeCompare(a.date)),
   )
 
-// ---------------------------------------------------------------- Find
+// ---------------------------------------------------------------- Check
 
 export const getTests = (): Promise<TestSummary[]> =>
   respond(diagnostics.map(summarizeTest).sort((a, b) => b.date.localeCompare(a.date)))
@@ -184,7 +184,7 @@ export const getTest = (id: string): Promise<DiagnosticTest> => {
   return test ? respond(test) : notFound('Test', id)
 }
 
-export const getFindResults = (testId: string): Promise<FindResults> => {
+export const getCheckResults = (testId: string): Promise<CheckResults> => {
   const test = diagnostics.find((t) => t.id === testId)
   const section = sections.find((s) => s.id === test?.sectionId)
   if (!test || !section) return notFound('Test', testId)

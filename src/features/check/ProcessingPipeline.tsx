@@ -8,17 +8,17 @@ import { PROCESSING_STAGES, simulateSheetProcessing } from '@/services/mockApi'
 type PipelineProps = {
   total: number
   stages?: string[]
-  /** Where to go once done; defaults to the Find results. */
+  /** Where to go once done; defaults to the Check results. */
   resultsPath?: (testId: string) => string
 }
 
-const findPath = (testId: string) => `/app/find/${testId}`
+const checkPath = (testId: string) => `/app/check/${testId}`
 
 /** Simulated reading pipeline. Each stage owns an equal slice of the overall progress. */
 export function ProcessingPipeline({
   total,
   stages = PROCESSING_STAGES,
-  resultsPath = findPath,
+  resultsPath = checkPath,
 }: PipelineProps) {
   const navigate = useNavigate()
   const [percent, setPercent] = useState(0)

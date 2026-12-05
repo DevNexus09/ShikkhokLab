@@ -7,6 +7,7 @@ import { DialogShell } from '@/components/ui/DialogShell'
 import { IconButton } from '@/components/ui/IconButton'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { useLanguage } from '@/context/useLanguage'
+import { TryDemoButton } from '@/features/landing/TryDemoButton'
 
 const links = [
   ['#how-it-works', 'How it works'],
@@ -45,9 +46,9 @@ export function LandingHeader() {
           <ButtonLink to="/login" variant="ghost" size="sm" className="hidden md:inline-flex">
             {t('action.login')}
           </ButtonLink>
-          <ButtonLink to="/login" size="sm" className="hidden sm:inline-flex">
+          <TryDemoButton size="sm" className="hidden sm:inline-flex">
             Try the demo
-          </ButtonLink>
+          </TryDemoButton>
           <IconButton
             aria-label="Open menu"
             aria-haspopup="dialog"
@@ -81,9 +82,9 @@ export function LandingHeader() {
         </nav>
         <div className="mt-8 space-y-3">
           <LanguageToggle />
-          <ButtonLink to="/login" size="lg" className="w-full">
+          <TryDemoButton size="lg" className="w-full">
             Try the demo
-          </ButtonLink>
+          </TryDemoButton>
           <ButtonLink to="/login" variant="outline" size="lg" className="w-full">
             {t('action.login')}
           </ButtonLink>

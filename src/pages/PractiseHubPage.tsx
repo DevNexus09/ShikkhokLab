@@ -7,8 +7,8 @@ import { NewSessionCard, type Seed } from '@/features/practise/NewSessionCard'
 import { PastSessions } from '@/features/practise/PastSessions'
 import { ProgressCard } from '@/features/practise/ProgressCard'
 import { useAsync } from '@/lib/useAsync'
-import { getBank, getFindResults, getPersonas, getSessions } from '@/services/mockApi'
-import type { FindResults, Misconception } from '@/types'
+import { getBank, getCheckResults, getPersonas, getSessions } from '@/services/mockApi'
+import type { CheckResults, Misconception } from '@/types'
 
 const SEED_TOP = 3
 
@@ -17,8 +17,8 @@ function useSeed(bank: Misconception[] | undefined) {
   const [params] = useSearchParams()
   const fromTest = params.get('fromTest')
   const listed = params.get('misconception')?.split(',').filter(Boolean) ?? []
-  const test = useAsync<FindResults | null>(
-    () => (fromTest ? getFindResults(fromTest) : Promise.resolve(null)),
+  const test = useAsync<CheckResults | null>(
+    () => (fromTest ? getCheckResults(fromTest) : Promise.resolve(null)),
     `seed:${fromTest}`,
   )
 

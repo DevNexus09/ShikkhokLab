@@ -1,5 +1,5 @@
 import type { Misconception } from './bank'
-import type { DiagnosticQuestion, TestSummary } from './find'
+import type { DiagnosticQuestion, TestSummary } from './check'
 import type { ClassSection, Student } from './school'
 
 export interface ReCheckResult {

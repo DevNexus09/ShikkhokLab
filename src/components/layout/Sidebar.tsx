@@ -7,49 +7,48 @@ import { NAV } from './nav'
 import { RoleSwitcher, UserIdentity } from './RoleSwitcher'
 
 type SidebarProps = {
-  /** Tablet only: rail expanded as an overlay. Desktop is always expanded. */
+  /** Opened with the menu button (touch tablets, which can't hover). */
   expanded: boolean
   onNavigate: () => void
 }
 
-/** Hidden on mobile, 72px icon rail on tablet, 256px sidebar from 1024px. */
+// Visible when the rail is open, screen-reader-only while it is collapsed.
+const wideText = 'sr-only rail-open:not-sr-only'
+
+/**
+ * Hidden on mobile. From 768px a 72px icon rail that slides open to 256px over the page on
+ * hover, keyboard focus, or the menu button. See the `rail-open` variant in index.css.
+ */
 export function Sidebar({ expanded, onNavigate }: SidebarProps) {
   const { role } = useRole()
   const { t } = useLanguage()
   const items = NAV[role]
-  // Text that is visible when expanded, screen-reader-only on the tablet rail.
-  const wideText = expanded ? '' : 'sr-only lg:not-sr-only'
 
   return (
     <aside
-      className={cn(
-        'fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-white md:flex',
-        expanded ? 'w-64 shadow-lift lg:shadow-none' : 'w-18 lg:w-64',
-      )}
+      data-expanded={expanded || undefined}
+      className="rail fixed inset-y-0 left-0 z-40 hidden w-18 flex-col overflow-x-hidden border-r border-line bg-white transition-[width,box-shadow] duration-200 ease-out md:flex rail-open:w-64 rail-open:shadow-lift motion-reduce:transition-none"
     >
       <Link
         to={items[0].to}
         onClick={onNavigate}
-        className={cn(
-          'flex h-16 shrink-0 items-center px-4',
-          !expanded && 'justify-center lg:justify-start lg:px-5',
-        )}
+        className="flex h-16 shrink-0 items-center px-4.5"
       >
-        <Logo textClassName={wideText} />
+        <Logo textClassName={cn('whitespace-nowrap', wideText)} />
       </Link>
 
       <nav aria-label={t('nav.main')} className="flex-1 px-3 py-3">
         <ul className="space-y-1">
           {items.map(({ to, label, icon: Icon }) => (
-            <li key={to} className="group relative">
+            <li key={to}>
               <NavLink
                 to={to}
                 end={to === '/app'}
                 onClick={onNavigate}
+                title={t(label)}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium transition-colors',
-                    !expanded && 'justify-center lg:justify-start',
+                    'flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-medium whitespace-nowrap transition-colors',
                     isActive
                       ? 'bg-primary-600 text-white'
                       : 'text-muted-700 hover:bg-primary-50 hover:text-primary-800',
@@ -59,26 +58,16 @@ export function Sidebar({ expanded, onNavigate }: SidebarProps) {
                 <Icon aria-hidden="true" className="size-5 shrink-0" />
                 <span className={cn('truncate', wideText)}>{t(label)}</span>
               </NavLink>
-              {!expanded && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none invisible absolute top-1/2 left-full z-50 ml-3 w-max -translate-y-1/2 rounded-md bg-ink px-2.5 py-1.5 text-xs font-medium text-white shadow-lift group-focus-within:visible group-hover:visible lg:hidden"
-                >
-                  {t(label)}
-                </span>
-              )}
             </li>
           ))}
         </ul>
       </nav>
 
-      <div className={cn('border-t border-line p-3', !expanded && 'flex justify-center lg:block')}>
-        {!expanded && (
-          <div className="lg:hidden">
-            <UserIdentity avatarOnly />
-          </div>
-        )}
-        <div className={cn('space-y-3 p-1', !expanded && 'hidden lg:block')}>
+      <div className="border-t border-line p-3">
+        <div className="flex justify-center rail-open:hidden">
+          <UserIdentity avatarOnly />
+        </div>
+        <div className="hidden w-58 space-y-3 p-1 rail-open:block">
           <UserIdentity />
           <RoleSwitcher />
         </div>

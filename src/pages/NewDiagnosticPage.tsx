@@ -5,10 +5,10 @@ import { Card, CardBody } from '@/components/ui/Card'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Stepper } from '@/components/ui/Stepper'
-import { ChooseStep } from '@/features/find/ChooseStep'
-import { PrintStep } from '@/features/find/PrintStep'
-import { ProcessingPipeline } from '@/features/find/ProcessingPipeline'
-import { UploadStep } from '@/features/find/UploadStep'
+import { ChooseStep } from '@/features/check/ChooseStep'
+import { PrintStep } from '@/features/check/PrintStep'
+import { ProcessingPipeline } from '@/features/check/ProcessingPipeline'
+import { UploadStep } from '@/features/check/UploadStep'
 import { useAsync } from '@/lib/useAsync'
 import { getClasses } from '@/services/mockApi'
 import type { Topic } from '@/types'
@@ -30,11 +30,11 @@ export function NewDiagnosticPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="New diagnostic"
+        title="New check"
         subtitle="Ten questions, printed on one page. Photograph the answer sheets and we show you which misconceptions your class holds."
       />
 
-      <Stepper steps={STEPS} current={step} label="New diagnostic steps" />
+      <Stepper steps={STEPS} current={step} label="New check steps" />
 
       <p className="flex items-start gap-2 rounded-lg border border-info-100 bg-info-50 px-4 py-3 text-sm text-info-700">
         <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />

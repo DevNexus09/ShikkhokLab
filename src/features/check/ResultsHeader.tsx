@@ -5,16 +5,16 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { useAsync } from '@/lib/useAsync'
 import { getReCheck } from '@/services/mockApi'
-import type { FindResults } from '@/types'
+import type { CheckResults } from '@/types'
 import { DiagnosticSheet } from './DiagnosticSheet'
 
-type ResultsHeaderProps = { results: FindResults; needCheck: number }
+type ResultsHeaderProps = { results: CheckResults; needCheck: number }
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 /** Prints the 5-question re-check through the same print-only sheet as a new diagnostic. */
-function PrintRecheck({ results }: { results: FindResults }) {
+function PrintRecheck({ results }: { results: CheckResults }) {
   const { test, section } = results
   const { data, error } = useAsync(() => getReCheck(test.id), `recheck:${test.id}`)
   return (

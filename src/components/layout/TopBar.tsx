@@ -1,6 +1,7 @@
-import { Bell, Menu, X } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Bell, LogOut, Menu, X } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
+import { Button } from '@/components/ui/Button'
 import { IconButton } from '@/components/ui/IconButton'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { useLanguage } from '@/context/useLanguage'
@@ -21,9 +22,10 @@ type TopBarProps = {
 }
 
 export function TopBar({ railExpanded, onToggleRail, onOpenSathi }: TopBarProps) {
-  const { role } = useRole()
+  const { role, setRole } = useRole()
   const { t } = useLanguage()
   const { pathname } = useLocation()
+  const navigate = useNavigate()
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-surface/95 px-4 backdrop-blur sm:px-6 lg:px-8">
@@ -44,6 +46,19 @@ export function TopBar({ railExpanded, onToggleRail, onOpenSathi }: TopBarProps)
 
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
         <DemoTour onOpenSathi={onOpenSathi} />
+        <Button
+          variant="outline"
+          size="sm"
+          iconLeft={<LogOut aria-hidden="true" />}
+          aria-label={t('shell.exitDemo')}
+          onClick={() => {
+            setRole('teacher')
+            navigate('/')
+          }}
+          className="text-danger-700 max-lg:size-11 max-lg:px-0"
+        >
+          <span className="hidden lg:inline">{t('shell.exitDemo')}</span>
+        </Button>
         <LanguageToggle />
         <div className="hidden md:block">
           <NotificationsMenu />

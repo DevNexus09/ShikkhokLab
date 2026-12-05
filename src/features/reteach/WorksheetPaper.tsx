@@ -1,5 +1,5 @@
 import { Sparkles } from 'lucide-react'
-import { MathText } from '@/features/find/MathText'
+import { MathText } from '@/features/check/MathText'
 import { cn } from '@/lib/cn'
 import type { StudentGroup, Worksheet, WorksheetItem } from '@/types'
 
