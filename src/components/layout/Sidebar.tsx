@@ -12,8 +12,9 @@ type SidebarProps = {
   onNavigate: () => void
 }
 
-// Visible when the rail is open, screen-reader-only while it is collapsed.
-const wideText = 'sr-only rail-open:not-sr-only'
+// Fades in as the rail widens (rather than popping in); stays readable to screen readers.
+const wideText =
+  'opacity-0 transition-opacity duration-150 rail-open:opacity-100 rail-open:delay-150 motion-reduce:transition-none'
 
 /**
  * Hidden on mobile. From 768px a 72px icon rail that slides open to 256px over the page on
@@ -27,7 +28,7 @@ export function Sidebar({ expanded, onNavigate }: SidebarProps) {
   return (
     <aside
       data-expanded={expanded || undefined}
-      className="rail fixed inset-y-0 left-0 z-40 hidden w-18 flex-col overflow-x-hidden border-r border-line bg-white transition-[width,box-shadow] duration-200 ease-out md:flex rail-open:w-64 rail-open:shadow-lift motion-reduce:transition-none"
+      className="rail fixed inset-y-0 left-0 z-40 hidden w-18 flex-col overflow-x-hidden border-r border-line bg-white transition-[width,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:flex rail-open:w-64 rail-open:delay-100 rail-open:shadow-lift motion-reduce:transition-none"
     >
       <Link
         to={items[0].to}
@@ -37,7 +38,7 @@ export function Sidebar({ expanded, onNavigate }: SidebarProps) {
         <Logo textClassName={cn('whitespace-nowrap', wideText)} />
       </Link>
 
-      <nav aria-label={t('nav.main')} className="flex-1 px-3 py-3">
+      <nav aria-label={t('nav.main')} className="flex flex-1 flex-col justify-center px-3 py-3">
         <ul className="space-y-1">
           {items.map(({ to, label, icon: Icon }) => (
             <li key={to}>
@@ -48,7 +49,7 @@ export function Sidebar({ expanded, onNavigate }: SidebarProps) {
                 title={t(label)}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-medium whitespace-nowrap transition-colors',
+                    'flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-medium whitespace-nowrap transition-colors duration-200 ease-out',
                     isActive
                       ? 'bg-primary-600 text-white'
                       : 'text-muted-700 hover:bg-primary-50 hover:text-primary-800',
@@ -56,7 +57,7 @@ export function Sidebar({ expanded, onNavigate }: SidebarProps) {
                 }
               >
                 <Icon aria-hidden="true" className="size-5 shrink-0" />
-                <span className={cn('truncate', wideText)}>{t(label)}</span>
+                <span className={cn('min-w-0 truncate', wideText)}>{t(label)}</span>
               </NavLink>
             </li>
           ))}

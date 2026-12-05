@@ -13,7 +13,6 @@ const links = [
   ['#how-it-works', 'How it works'],
   ['#features', 'Features'],
   ['#for-schools', 'For schools'],
-  ['#pricing', 'Pricing'],
 ] as const
 
 export function LandingHeader() {
