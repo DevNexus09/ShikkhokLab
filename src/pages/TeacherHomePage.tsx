@@ -28,13 +28,9 @@ function ActiveLine() {
 }
 
 /**
- * Desktop: 12 columns (8 + 4). Tablet: 2 columns. Mobile: 1 column.
- * The column wrappers are `display: contents` below lg so their cards join the parent grid;
- * `order-*` keeps the mobile reading order.
+ * Desktop: 12 columns, laid out in rows (8 + 4) so paired cards share a top edge and height.
+ * Tablet: 2 columns. Mobile: 1 column. `order-*` fixes the reading order below lg.
  */
-const mainCol = 'contents lg:col-span-8 lg:flex lg:flex-col lg:gap-6'
-const sideCol = 'contents lg:col-span-4 lg:flex lg:flex-col lg:gap-6'
-
 export function TeacherHomePage() {
   const { role } = useRole()
   const { data: teachers, error, reload } = useAsync(getTeachers, 'teachers')
@@ -58,26 +54,21 @@ export function TeacherHomePage() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
         {isNew ? (
           <>
-            <div className={mainCol}>
-              <PracticeScenarios className="order-1 md:col-span-2" />
-              <QuickActions practiseOnly className="order-4 md:col-span-2" />
-            </div>
-            <div className={sideCol}>
-              <ReadinessCard className="order-2" />
-              <PracticeHours className="order-3" />
-            </div>
+            <PracticeScenarios className="order-1 md:col-span-2 lg:order-none lg:col-span-8" />
+            <ReadinessCard className="order-2 lg:order-none lg:col-span-4" />
+            <QuickActions
+              practiseOnly
+              className="order-4 md:col-span-2 lg:order-none lg:col-span-8"
+            />
+            <PracticeHours className="order-3 lg:order-none lg:col-span-4" />
           </>
         ) : (
           <>
-            <div className={mainCol}>
-              <LoopTracker className="order-1 md:col-span-2" />
-              <TopMisconceptions className="order-3 md:col-span-2" />
-              <RecentPractice className="order-4" />
-            </div>
-            <div className={sideCol}>
-              <QuickActions className="order-2 md:col-span-2" />
-              <RecheckChart className="order-5" />
-            </div>
+            <LoopTracker className="md:col-span-2 lg:col-span-8" />
+            <QuickActions className="md:col-span-2 lg:col-span-4" />
+            <TopMisconceptions className="md:col-span-2 lg:col-span-8" />
+            <RecheckChart className="lg:col-span-4" />
+            <RecentPractice className="lg:col-span-12" />
           </>
         )}
       </div>

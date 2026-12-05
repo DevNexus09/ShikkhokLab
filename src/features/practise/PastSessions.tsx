@@ -31,40 +31,42 @@ export function PastSessions({ sessions }: { sessions: SessionSummary[] }) {
         description="Open one to replay it with the coach's notes."
       />
 
-      <table className="hidden w-full text-left text-sm md:table">
-        <thead className="border-b border-line bg-muted-50 text-xs font-semibold tracking-wide text-muted-700 uppercase">
-          <tr>
-            {['Session', 'Topic', 'Date', 'Length', 'Coach score', ''].map((h, i) => (
-              <th key={i} scope="col" className="px-4 py-3">
-                {h || <span className="sr-only">Mentor</span>}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-line">
-          {sessions.map((s) => (
-            <tr key={s.id} className="relative hover:bg-muted-50">
-              <th scope="row" className="px-4 py-3 font-semibold">
-                <Link
-                  to={`/app/practise/feedback/${s.id}`}
-                  className="rounded after:absolute after:inset-0 hover:text-primary-700"
-                >
-                  {s.title}
-                </Link>
-              </th>
-              <td className="px-4 py-3 capitalize">{s.topic}</td>
-              <td className="px-4 py-3 whitespace-nowrap">{fmtDate(s.date)}</td>
-              <td className="px-4 py-3 tabular-nums">{fmtDuration(s.durationSec)}</td>
-              <td className="px-4 py-3">
-                <Score s={s} />
-              </td>
-              <td className="px-4 py-3">
-                <Shared s={s} />
-              </td>
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-line bg-muted-50 text-xs font-semibold tracking-wide text-muted-700 uppercase">
+            <tr>
+              {['Session', 'Topic', 'Date', 'Length', 'Coach score', ''].map((h, i) => (
+                <th key={i} scope="col" className="px-4 py-3">
+                  {h || <span className="sr-only">Mentor</span>}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {sessions.map((s) => (
+              <tr key={s.id} className="relative hover:bg-muted-50">
+                <th scope="row" className="px-4 py-3 font-semibold">
+                  <Link
+                    to={`/app/practise/feedback/${s.id}`}
+                    className="rounded after:absolute after:inset-0 hover:text-primary-700"
+                  >
+                    {s.title}
+                  </Link>
+                </th>
+                <td className="px-4 py-3 capitalize">{s.topic}</td>
+                <td className="px-4 py-3 whitespace-nowrap">{fmtDate(s.date)}</td>
+                <td className="px-4 py-3 tabular-nums">{fmtDuration(s.durationSec)}</td>
+                <td className="px-4 py-3">
+                  <Score s={s} />
+                </td>
+                <td className="px-4 py-3">
+                  <Shared s={s} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <ul className="divide-y divide-line md:hidden">
         {sessions.map((s) => (

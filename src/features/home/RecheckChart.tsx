@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { cn } from '@/lib/cn'
 import { useAsync } from '@/lib/useAsync'
 import { getReCheck } from '@/services/mockApi'
 
@@ -16,7 +17,7 @@ export function RecheckChart({ className }: { className?: string }) {
   }))
 
   return (
-    <Card className={className}>
+    <Card className={cn('flex flex-col', className)}>
       <CardHeader
         title="Re-check results"
         description="7A · Fractions, students holding each misconception"
@@ -29,10 +30,10 @@ export function RecheckChart({ className }: { className?: string }) {
           </Link>
         }
       />
-      <div className="p-4 sm:p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         {rows ? (
-          <figure>
-            <div className="h-56" aria-hidden="true">
+          <figure className="flex flex-1 flex-col">
+            <div className="min-h-56 flex-1" aria-hidden="true">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={rows} margin={{ top: 4, right: 4, left: -24, bottom: 0 }}>
                   <CartesianGrid vertical={false} stroke="var(--color-line)" />

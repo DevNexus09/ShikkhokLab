@@ -32,6 +32,7 @@ const en = {
   'shell.account': 'Account menu',
   'shell.switchRole': 'Switch role (demo)',
   'shell.banner': 'Prototype preview: all data is sample data',
+  'shell.exitDemo': 'Exit demo',
   'shell.dismissBanner': 'Dismiss notice',
   'shell.skip': 'Skip to content',
 
@@ -126,6 +127,7 @@ const bn: Record<TKey, string> = {
   'shell.account': 'অ্যাকাউন্ট মেনু',
   'shell.switchRole': 'ভূমিকা বদলান (ডেমো)',
   'shell.banner': 'প্রোটোটাইপ প্রিভিউ: সব তথ্যই নমুনা তথ্য',
+  'shell.exitDemo': 'ডেমো থেকে বের হন',
   'shell.dismissBanner': 'বার্তাটি বন্ধ করুন',
   'shell.skip': 'মূল অংশে যান',
 

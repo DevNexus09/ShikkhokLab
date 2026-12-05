@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'r
 import { Button } from '@/components/ui/Button'
 import { IconButton } from '@/components/ui/IconButton'
 import { cn } from '@/lib/cn'
+import { CameraCapture } from './CameraCapture'
 import { sampleBatch } from './sampleSheets'
 
 type Photo = { id: string; url: string; name: string }
@@ -12,6 +13,7 @@ let seq = 0
 export function UploadStep({ onRead }: { onRead: (count: number) => void }) {
   const [photos, setPhotos] = useState<Photo[]>([])
   const [dragging, setDragging] = useState(false)
+  const [cameraOpen, setCameraOpen] = useState(false)
   const cameraRef = useRef<HTMLInputElement>(null)
   const galleryRef = useRef<HTMLInputElement>(null)
   const blobs = useRef(new Set<string>())
@@ -21,7 +23,7 @@ export function UploadStep({ onRead }: { onRead: (count: number) => void }) {
     return () => set.forEach((url) => URL.revokeObjectURL(url))
   }, [])
 
-  function addFiles(files: FileList | null) {
+  function addFiles(files: Iterable<File> | null) {
     // Local previews only: nothing is uploaded.
     const added = [...(files ?? [])]
       .filter((f) => f.type.startsWith('image/'))
@@ -77,10 +79,27 @@ export function UploadStep({ onRead }: { onRead: (count: number) => void }) {
         <Upload aria-hidden="true" className="size-8 text-primary-700" />
         <p className="font-semibold">Drag answer-sheet photos here</p>
         <p className="text-sm text-muted-600">JPG or PNG, as many as you like</p>
-        <Button variant="outline" onClick={() => galleryRef.current?.click()}>
-          Choose files
-        </Button>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button
+            variant="outline"
+            iconLeft={<Images />}
+            onClick={() => galleryRef.current?.click()}
+          >
+            Choose files
+          </Button>
+          <Button variant="outline" iconLeft={<Camera />} onClick={() => setCameraOpen(true)}>
+            Take photo
+          </Button>
+        </div>
       </div>
+
+      {cameraOpen && (
+        <CameraCapture
+          onClose={() => setCameraOpen(false)}
+          onCapture={(file) => addFiles([file])}
+          onChooseFiles={() => galleryRef.current?.click()}
+        />
+      )}
 
       <div className="grid gap-3 sm:grid-cols-2 md:hidden">
         <Button size="lg" iconLeft={<Camera />} onClick={() => cameraRef.current?.click()}>

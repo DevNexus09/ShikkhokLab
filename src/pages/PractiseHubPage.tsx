@@ -68,7 +68,7 @@ export function PractiseHubPage() {
         />
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             {seeding.loading || !personas.data || !bank.data ? (
               <Skeleton className="h-[40rem] w-full" />
             ) : (
@@ -79,13 +79,18 @@ export function PractiseHubPage() {
                 seed={seeding.seed}
               />
             )}
+          </div>
+          {/* Wrapper spans the first row only, so the sticky card stops before Past sessions. */}
+          <div className="lg:col-span-4">
+            <ProgressCard className="lg:sticky lg:top-24" />
+          </div>
+          <div className="min-w-0 lg:col-span-12">
             {sessions.data ? (
               <PastSessions sessions={sessions.data} />
             ) : (
               <Skeleton className="h-64 w-full" />
             )}
           </div>
-          <ProgressCard className="lg:col-span-4 lg:self-start" />
         </div>
       )}
     </div>

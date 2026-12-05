@@ -25,11 +25,11 @@ type QuickActionsProps = {
 export function QuickActions({ className, practiseOnly }: QuickActionsProps) {
   const { openSathi } = useShell()
   return (
-    <Card className={className}>
+    <Card className={cn('flex flex-col', className)}>
       <CardHeader title="Quick actions" />
       <div
         className={cn(
-          'grid grid-cols-2 gap-3 p-4 sm:p-5',
+          'grid flex-1 grid-cols-2 gap-3 p-4 sm:p-5',
           practiseOnly ? 'sm:grid-cols-3' : 'sm:grid-cols-4 lg:grid-cols-2',
         )}
       >

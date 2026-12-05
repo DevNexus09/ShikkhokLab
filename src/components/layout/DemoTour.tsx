@@ -1,6 +1,8 @@
-import { CheckCircle2, Circle, Map as MapIcon } from 'lucide-react'
+import { CheckCircle2, Circle, LogOut, Map as MapIcon } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useLanguage } from '@/context/useLanguage'
+import { useRole } from '@/context/useRole'
 import { Dropdown } from './Dropdown'
 
 const TEST = 't-7a-fractions'
@@ -23,6 +25,9 @@ const rowClass =
 export function DemoTour({ onOpenSathi }: { onOpenSathi: () => void }) {
   const [done, setDone] = useState<ReadonlySet<number>>(new Set())
   const mark = (i: number) => setDone((d) => new Set(d).add(i))
+  const navigate = useNavigate()
+  const { setRole } = useRole()
+  const { t } = useLanguage()
 
   return (
     <Dropdown
@@ -79,6 +84,20 @@ export function DemoTour({ onOpenSathi }: { onOpenSathi: () => void }) {
           )
         })}
       </ol>
+      <div className="border-t border-line p-2">
+        <button
+          type="button"
+          data-close
+          className={rowClass}
+          onClick={() => {
+            setRole('teacher')
+            navigate('/')
+          }}
+        >
+          <LogOut aria-hidden="true" className="size-5 shrink-0 text-danger-600" />
+          {t('shell.exitDemo')}
+        </button>
+      </div>
     </Dropdown>
   )
 }
