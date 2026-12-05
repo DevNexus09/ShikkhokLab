@@ -41,9 +41,9 @@ const groupInfo: Record<string, { name: string; focus: string; activity: string 
   },
 }
 
-function buildGroups(): StudentGroup[] {
-  const test = diagnostics.find((t) => t.id === 't-7a-fractions')
-  if (!test) throw new Error('7A fractions test missing')
+function buildGroups(testId: string): StudentGroup[] {
+  const test = diagnostics.find((t) => t.id === testId)
+  if (!test) throw new Error(`Test ${testId} missing`)
   const assigned = new Map<string, string>()
   for (const id of PRIORITY) {
     for (const m of test.matches.filter((x) => x.misconceptionId === id)) {
@@ -192,9 +192,13 @@ const worksheets: Worksheet[] = [
   },
 ]
 
-const groups = buildGroups()
+const groups7A = buildGroups('t-7a-fractions')
+const groups7B = buildGroups('t-7b-fractions')
 
-function lessonPlan(activity: (g: StudentGroup) => string): LessonPlanStep[] {
+function lessonPlan(
+  groups: StudentGroup[],
+  activity: (g: StudentGroup) => string,
+): LessonPlanStep[] {
   return [
     {
       id: 'warm-up',
@@ -269,8 +273,18 @@ export const reteachPacks: ReteachPack[] = [
     testId: 't-7a-fractions',
     title: '7A Fractions',
     createdAt: '2026-11-29',
-    groups,
-    lessonPlan: lessonPlan((g) => g.activity),
+    groups: groups7A,
+    lessonPlan: lessonPlan(groups7A, (g) => g.activity),
+    worksheets,
+  },
+  // Created from Shikkhok Sathi in the demo.
+  {
+    id: 'rp-7b-fractions',
+    testId: 't-7b-fractions',
+    title: '7B Fractions',
+    createdAt: '2026-12-05',
+    groups: groups7B,
+    lessonPlan: lessonPlan(groups7B, (g) => g.activity),
     worksheets,
   },
 ]
@@ -376,7 +390,7 @@ export const reteachBangla: Record<string, ReteachText> = {
   't-7a-fractions': {
     groups: groupBn,
     worksheets: worksheetsBn,
-    lessonPlan: lessonPlan((g) => groupBn[g.id]?.activity ?? g.activity).map((step) => {
+    lessonPlan: lessonPlan(groups7A, (g) => groupBn[g.id]?.activity ?? g.activity).map((step) => {
       const bn = stepsBn[step.id]
       return {
         ...step,

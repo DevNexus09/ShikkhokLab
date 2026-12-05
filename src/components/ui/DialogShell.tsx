@@ -7,8 +7,10 @@ import { IconButton } from './IconButton'
 export type DialogShellProps = {
   open: boolean
   onClose: () => void
-  title: string
+  title: ReactNode
   description?: string
+  /** Extra controls shown before the close button. */
+  headerActions?: ReactNode
   children: ReactNode
   footer?: ReactNode
 }
@@ -22,6 +24,7 @@ export function DialogShell({
   onClose,
   title,
   description,
+  headerActions,
   children,
   footer,
   className,
@@ -60,7 +63,10 @@ export function DialogShell({
             </p>
           )}
         </div>
-        <IconButton aria-label={t('action.close')} icon={<X />} onClick={onClose} />
+        <div className="flex shrink-0 items-center gap-1">
+          {headerActions}
+          <IconButton aria-label={t('action.close')} icon={<X />} onClick={onClose} />
+        </div>
       </header>
       <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5">{children}</div>
       {footer && (

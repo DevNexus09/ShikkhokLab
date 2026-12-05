@@ -1,9 +1,8 @@
-import { Info, Sparkles, X } from 'lucide-react'
+import { Info, X } from 'lucide-react'
 import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { Drawer } from '@/components/ui/Drawer'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { useLanguage } from '@/context/useLanguage'
+import { SathiDrawer } from '@/features/sathi/SathiDrawer'
 import { MobileNav } from './MobileNav'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
@@ -74,9 +73,7 @@ export function AppShell() {
 
       <MobileNav />
 
-      <Drawer open={sathiOpen} onClose={() => setSathiOpen(false)} title={t('nav.sathi')}>
-        <EmptyState icon={<Sparkles />} title={t('nav.sathi')} description={t('shell.sathiSoon')} />
-      </Drawer>
+      <SathiDrawer open={sathiOpen} onClose={() => setSathiOpen(false)} />
     </div>
   )
 }

@@ -9,7 +9,14 @@ import { principalStats } from '@/data/principal'
 import { recheckQuestions, rechecks } from '@/data/rechecks'
 import { reteachBangla, reteachPacks } from '@/data/reteachPacks'
 import { newTeacherReadiness } from '@/data/readiness'
-import { SATHI_FALLBACK, helpSnippets, sathiScripts } from '@/data/sathi'
+import {
+  SATHI_FALLBACK,
+  SATHI_PRINCIPAL_ONLY,
+  SATHI_SUGGESTED,
+  SATHI_SUGGESTED_PRINCIPAL,
+  helpSnippets,
+  sathiScripts,
+} from '@/data/sathi'
 import { simScript } from '@/data/simScript'
 import type {
   AppNotification,
@@ -35,6 +42,7 @@ import type {
   ReCheckRow,
   ReteachPack,
   ReteachText,
+  Role,
   RubricScores,
   SathiMessage,
   SessionSummary,
@@ -459,32 +467,37 @@ export const getPrincipalStats = (): Promise<PrincipalStats> => respond(principa
 
 let messageSeq = 0
 
-/** Keyword-matched scripted reply. Nothing is generated; unknown questions get an honest fallback. */
-export function askSathi(question: string): Promise<SathiMessage> {
-  const q = question.toLowerCase()
+/**
+ * Keyword-matched scripted reply (an exact suggested question always wins). Nothing is generated;
+ * unknown questions get an honest fallback, and principals never see student-level answers.
+ */
+export function askSathi(question: string, role: Role): Promise<SathiMessage> {
+  const q = question.trim().toLowerCase()
   const best = sathiScripts
     .map((script) => ({
       script,
-      hits: script.keywords.filter((k) => q.includes(k.toLowerCase())).length,
+      hits:
+        script.question.toLowerCase() === q
+          ? Infinity
+          : script.keywords.filter((k) => q.includes(k.toLowerCase())).length,
     }))
     .filter((x) => x.hits > 0)
-    .sort((a, b) => b.hits - a.hits)[0]
+    .sort((a, b) => b.hits - a.hits)[0]?.script
   messageSeq += 1
-  return respond(
-    best
-      ? {
-          id: `sathi-${messageSeq}`,
-          role: 'sathi',
-          text: best.script.answer,
-          citations: best.script.citations,
-          actions: best.script.actions,
-        }
-      : { id: `sathi-${messageSeq}`, role: 'sathi', text: SATHI_FALLBACK },
-  )
+  const id = `sathi-${messageSeq}`
+  if (!best) return respond({ id, role: 'sathi', text: SATHI_FALLBACK })
+  if (role === 'principal' && best.teacherOnly)
+    return respond({ id, role: 'sathi', text: SATHI_PRINCIPAL_ONLY })
+  const { answer, students, table, confirm, citations, actions } = best
+  return respond({ id, role: 'sathi', text: answer, students, table, confirm, citations, actions })
 }
 
-export const getSathiSuggestions = (): Promise<string[]> =>
-  respond(sathiScripts.map((s) => s.question))
+export const getSathiSuggestions = (role: Role): Promise<string[]> =>
+  respond(
+    (role === 'principal' ? SATHI_SUGGESTED_PRINCIPAL : SATHI_SUGGESTED).map(
+      (id) => sathiScripts.find((s) => s.id === id)?.question ?? id,
+    ),
+  )
 
 export const getHelpSnippets = (): Promise<HelpSnippet[]> => respond(helpSnippets)
 
