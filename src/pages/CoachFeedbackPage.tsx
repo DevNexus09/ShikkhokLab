@@ -1,7 +1,6 @@
-import { BookOpen, RotateCcw, Share2 } from 'lucide-react'
+import { BookOpen, Check, Lock, RotateCcw, Share2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { ErrorState } from '@/components/ui/ErrorState'
@@ -30,6 +29,11 @@ function Feedback({ session, history, teacherName }: FeedbackProps) {
   const [shared, setShared] = useState(session.mentorStatus !== 'not-shared')
   const [sharing, setSharing] = useState(false)
   const previous = history.find((s) => s.id !== session.id && s.date < session.date)
+  const date = new Date(session.date).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
 
   function quote(t: number) {
     const turn = session.transcript.find((x) => x.t === t)
@@ -52,13 +56,24 @@ function Feedback({ session, history, teacherName }: FeedbackProps) {
     <div className="space-y-6">
       <PageHeader
         title="Coach feedback"
-        subtitle={`${session.title} · ${new Date(session.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · ${clock(session.durationSec)} · ${session.mode === 'voice' ? 'Voice' : 'Text'}`}
+        subtitle={
+          <>
+            {session.title} · {date} · {clock(session.durationSec)} ·{' '}
+            {session.mode === 'voice' ? 'Voice' : 'Text'}
+            <span className="mt-1 flex items-center gap-1.5 text-sm">
+              <Lock aria-hidden="true" className="size-3.5 shrink-0" />
+              {shared
+                ? 'Shared with your mentor'
+                : 'Private. Only you see this unless you share it.'}
+            </span>
+          </>
+        }
         actions={
           <>
             {shared ? (
-              <Badge tone="accent" icon={<Share2 />}>
-                Shared with mentor
-              </Badge>
+              <span className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-success-50 px-4 text-[0.95rem] font-semibold text-success-700">
+                <Check aria-hidden="true" className="size-4" /> Shared with mentor
+              </span>
             ) : (
               <Button variant="outline" iconLeft={<Share2 />} loading={sharing} onClick={share}>
                 Share with mentor
@@ -74,17 +89,18 @@ function Feedback({ session, history, teacherName }: FeedbackProps) {
         }
       />
 
-      <p className="rounded-lg border border-info-100 bg-info-50 px-4 py-3 text-sm text-info-700">
-        Practice is private. Only you see this unless you share it.
-      </p>
+      <ScoreSummary score={session.coachScore} previous={previous?.overall} />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="min-w-0 space-y-6 lg:col-start-2 lg:row-start-1">
-          <ScoreSummary score={session.coachScore} previous={previous?.overall} />
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+        <div className="min-w-0 space-y-6">
           <RubricBreakdown items={session.coachScore.items} onQuote={quote} />
           <ClassOutcomes events={session.knowledgeEvents} />
         </div>
-        <section aria-label="Lesson replay" className="min-w-0 lg:col-start-1 lg:row-start-1">
+        {/* Sticky on desktop so a tapped rubric quote plays in view. */}
+        <section
+          aria-label="Lesson replay"
+          className="min-w-0 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-xl"
+        >
           <ReviewTranscript session={session} teacherName={teacherName} jumpRef={jump} />
         </section>
       </div>
@@ -111,7 +127,8 @@ export function CoachFeedbackPage() {
     return (
       <div className="space-y-6" aria-busy="true" aria-label="Loading feedback">
         <Skeleton className="h-16 w-2/3" />
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <Skeleton className="h-40" />
+        <div className="grid gap-6 lg:grid-cols-2">
           <Skeleton className="h-[32rem]" />
           <Skeleton className="h-[32rem]" />
         </div>

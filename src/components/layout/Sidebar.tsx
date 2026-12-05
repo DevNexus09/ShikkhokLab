@@ -16,6 +16,15 @@ type SidebarProps = {
 const wideText =
   'opacity-0 transition-opacity duration-150 rail-open:opacity-100 rail-open:delay-150 motion-reduce:transition-none'
 
+// Footer cross-fade; `invisible` keeps the hidden state out of tab order and the a11y tree.
+const swap =
+  'transition-[opacity,visibility,translate] duration-200 ease-out motion-reduce:transition-none'
+const swapOut = cn(swap, 'rail-open:invisible rail-open:opacity-0')
+const swapIn = cn(
+  swap,
+  'invisible translate-y-1 opacity-0 rail-open:visible rail-open:translate-y-0 rail-open:opacity-100 rail-open:delay-150',
+)
+
 /**
  * Hidden on mobile. From 768px a 72px icon rail that slides open to 256px over the page on
  * hover, keyboard focus, or the menu button. See the `rail-open` variant in index.css.
@@ -64,11 +73,12 @@ export function Sidebar({ expanded, onNavigate }: SidebarProps) {
         </ul>
       </nav>
 
-      <div className="border-t border-line p-3">
-        <div className="flex justify-center rail-open:hidden">
+      {/* Both states share one grid cell so the footer keeps its height and the nav never shifts. */}
+      <div className="grid border-t border-line p-3">
+        <div className={cn('flex items-end justify-center [grid-area:1/1]', swapOut)}>
           <UserIdentity avatarOnly />
         </div>
-        <div className="hidden w-58 space-y-3 p-1 rail-open:block">
+        <div className={cn('w-58 space-y-3 p-1 [grid-area:1/1]', swapIn)}>
           <UserIdentity />
           <RoleSwitcher />
         </div>

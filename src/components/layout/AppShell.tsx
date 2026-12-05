@@ -67,7 +67,7 @@ export function AppShell() {
         </main>
       </div>
 
-      <MobileNav />
+      <MobileNav onOpenSathi={() => setSathiOpen(true)} />
 
       <SathiPopup
         open={sathiOpen}

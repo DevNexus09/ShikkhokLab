@@ -42,6 +42,16 @@ export function SathiPopup({ open, onOpen, onClose }: Props) {
     wasOpen.current = open
   }, [open])
 
+  // On phones the panel is full-screen, so stop the page behind it from scrolling.
+  useEffect(() => {
+    if (!open || !window.matchMedia('(max-width: 639px)').matches) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [open])
+
   async function ask(text: string) {
     if (pending) return
     setMessages((m) => [...m, { id: crypto.randomUUID(), role: 'user', text }])
@@ -76,15 +86,15 @@ export function SathiPopup({ open, onOpen, onClose }: Props) {
           aria-describedby={`${id}-desc`}
           onKeyDown={(e) => e.key === 'Escape' && onClose()}
           className={cn(
-            'fixed inset-2 z-50 flex animate-sheet-up flex-col overflow-hidden rounded-2xl border border-line bg-white text-ink shadow-lift',
-            'sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(38rem,calc(100dvh-3rem))] sm:w-[25rem]',
+            'fixed inset-0 z-50 flex h-dvh animate-sheet-up flex-col overflow-hidden bg-white text-ink',
+            'sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(38rem,calc(100dvh-3rem))] sm:w-[25rem] sm:rounded-2xl sm:border sm:border-line sm:shadow-lift',
             expanded && 'sm:h-[calc(100dvh-3rem)] sm:w-[min(50rem,calc(100vw-3rem))]',
           )}
         >
-          <header className="flex items-center gap-3 border-b border-line py-2 pr-2 pl-4">
-            <LogoMark className="size-8" />
+          <header className="flex items-center gap-2 border-b border-line py-2 pt-[max(0.5rem,env(safe-area-inset-top))] pr-1 pl-3 sm:gap-3 sm:pr-2 sm:pl-4">
+            <LogoMark className="size-8 shrink-0" />
             <div className="min-w-0 flex-1">
-              <h2 id={`${id}-title`} className="truncate font-semibold">
+              <h2 id={`${id}-title`} className="truncate leading-tight font-semibold">
                 {t('nav.sathi')}
               </h2>
               <p id={`${id}-desc`} className="truncate text-xs text-muted-600">
@@ -102,7 +112,7 @@ export function SathiPopup({ open, onOpen, onClose }: Props) {
             <IconButton aria-label={t('action.close')} icon={<X />} onClick={onClose} />
           </header>
 
-          <div className="flex-1 overflow-y-auto px-4 py-4">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-4">
             {messages.length === 0 ? (
               <SathiEmpty onPick={ask} />
             ) : (
@@ -122,7 +132,7 @@ export function SathiPopup({ open, onOpen, onClose }: Props) {
             <div ref={endRef} />
           </div>
 
-          <footer className="border-t border-line bg-muted-50 px-4 py-3">
+          <footer className="border-t border-line bg-muted-50 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4">
             <SathiInput onSend={ask} disabled={pending} />
           </footer>
         </div>

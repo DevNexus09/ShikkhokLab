@@ -55,11 +55,12 @@ export function TopBar({ railExpanded, onToggleRail, onOpenSathi }: TopBarProps)
             setRole('teacher')
             navigate('/')
           }}
-          className="text-danger-700 max-lg:size-11 max-lg:px-0"
+          className="text-danger-700 max-md:hidden max-lg:size-11 max-lg:px-0"
         >
           <span className="hidden lg:inline">{t('shell.exitDemo')}</span>
         </Button>
-        <LanguageToggle />
+        <LanguageToggle short className="md:hidden" />
+        <LanguageToggle className="max-md:hidden" />
         <div className="hidden md:block">
           <NotificationsMenu />
         </div>

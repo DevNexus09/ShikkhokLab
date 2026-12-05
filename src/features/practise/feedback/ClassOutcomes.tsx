@@ -27,24 +27,26 @@ export function ClassOutcomes({ events }: { events: KnowledgeStateEvent[] }) {
         {cleared.map((e) => (
           <li key={`${e.personaId}-${e.misconceptionId}`} className="flex gap-3">
             <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success-600" />
-            <div className="min-w-0">
-              <p className="font-semibold text-ink">
-                {name(e.personaId)} cleared <Badge tone="success">{e.misconceptionId}</Badge> at{' '}
-                <span className="tabular-nums">{clock(e.t)}</span>
+            <div className="min-w-0 flex-1">
+              <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-semibold text-ink">
+                {name(e.personaId)} cleared <Badge tone="success">{e.misconceptionId}</Badge>
+                <span className="ml-auto text-sm font-medium text-muted-600 tabular-nums">
+                  {clock(e.t)}
+                </span>
               </p>
-              <p className="text-sm text-muted-700">{e.cause}</p>
+              <p className="mt-0.5 text-sm text-muted-700">{e.cause}</p>
             </div>
           </li>
         ))}
         {still.map((e) => (
           <li key={`${e.personaId}-${e.misconceptionId}`} className="flex gap-3">
             <CircleDot aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning-600" />
-            <div className="min-w-0">
-              <p className="font-semibold text-ink">
-                {name(e.personaId)} still {e.change === 'wavering' ? 'wavering on' : 'holds'}{' '}
+            <div className="min-w-0 flex-1">
+              <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-semibold text-ink">
+                {name(e.personaId)} still {e.change === 'wavering' ? 'wavering on' : 'holds'}
                 <Badge tone="warning">{e.misconceptionId}</Badge>
               </p>
-              <p className="text-sm text-muted-700">{e.cause}</p>
+              <p className="mt-0.5 text-sm text-muted-700">{e.cause}</p>
             </div>
           </li>
         ))}
