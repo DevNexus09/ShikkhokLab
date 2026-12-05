@@ -12,6 +12,7 @@ import { SATHI_FALLBACK, helpSnippets, sathiScripts } from '@/data/sathi'
 import { simScript } from '@/data/simScript'
 import type {
   AppNotification,
+  BankSighting,
   ClassSection,
   DiagnosticQuestion,
   DiagnosticTest,
@@ -124,6 +125,31 @@ export const getBankEntry = (id: string): Promise<Misconception> => {
   const entry = misconceptionBank.find((m) => m.id.toLowerCase() === id.toLowerCase())
   return entry ? respond(entry) : notFound('Misconception', id)
 }
+
+/** Diagnostics in the current teacher's sections where this misconception was found. */
+export const getBankSightings = (id: string): Promise<BankSighting[]> =>
+  respond(
+    diagnostics
+      .filter((t) =>
+        sections.some((s) => s.id === t.sectionId && s.teacherId === CURRENT_TEACHER_ID),
+      )
+      .map((t) => {
+        const summary = summarizeTest(t)
+        const holders = new Set(
+          t.matches.filter((m) => m.misconceptionId === id).map((m) => m.studentId),
+        )
+        return {
+          testId: t.id,
+          title: t.title,
+          sectionName: summary.sectionName,
+          date: t.date,
+          count: holders.size,
+          studentCount: summary.studentCount,
+        }
+      })
+      .filter((r) => r.count > 0)
+      .sort((a, b) => b.date.localeCompare(a.date)),
+  )
 
 // ---------------------------------------------------------------- Find
 

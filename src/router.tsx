@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
+import { BankEntryPage } from '@/pages/BankEntryPage'
+import { BankListPage } from '@/pages/BankListPage'
 import { ClassroomPage } from '@/pages/ClassroomPage'
 import { FindListPage } from '@/pages/FindListPage'
 import { FindResultsPage } from '@/pages/FindResultsPage'
@@ -42,8 +44,8 @@ const appRoutes: RouteDef[] = [
   ['/app/reteach/:testId', 'Reteach Pack', <ReteachPage />],
   ['/app/prove', 'Re-checks', <ProveListPage />],
   ['/app/prove/:testId', 'Before / After Results', <ProveResultsPage />],
-  ['/app/bank', 'Misconception Bank'],
-  ['/app/bank/:id', 'Bank Entry'],
+  ['/app/bank', 'Misconception Bank', <BankListPage />],
+  ['/app/bank/:id', 'Bank Entry', <BankEntryPage />],
   ['/app/dashboard', 'Teacher Dashboard'],
   ['/app/mentor', 'Mentor Inbox'],
   ['/app/mentor/review/:sessionId', 'Mentor Review'],

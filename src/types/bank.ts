@@ -51,3 +51,13 @@ export interface Misconception {
   /** % of Class 7 sections in the shared bank where it has been seen. */
   prevalence: number
 }
+
+/** One of the teacher's diagnostics where a bank entry turned up. */
+export interface BankSighting {
+  testId: string
+  title: string
+  sectionName: string
+  date: string
+  count: number
+  studentCount: number
+}
