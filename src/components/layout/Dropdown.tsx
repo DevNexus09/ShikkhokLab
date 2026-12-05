@@ -52,6 +52,7 @@ export function Dropdown({ label, trigger, children, triggerClassName }: Dropdow
       <div
         id={panelId}
         hidden={!open}
+        onClick={(e) => (e.target as HTMLElement).closest('a, [data-close]') && setOpen(false)}
         className="absolute top-full right-0 z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] animate-fade-in rounded-xl border border-line bg-white shadow-lift"
       >
         {children}

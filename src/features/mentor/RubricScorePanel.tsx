@@ -54,7 +54,7 @@ export function RubricScorePanel({
                     <span className="flex flex-col items-center leading-tight">
                       {n}
                       {Number(n) === item.score && (
-                        <span className="text-[0.65rem] font-medium text-muted-600">coach</span>
+                        <span className="text-xs font-medium text-muted-600">coach</span>
                       )}
                     </span>
                   ),

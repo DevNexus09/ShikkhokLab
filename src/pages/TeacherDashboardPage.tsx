@@ -1,4 +1,5 @@
 import { Lock } from 'lucide-react'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ClassTrendChart } from '@/features/dashboard/ClassTrendChart'
 import { CoachScoreChart } from '@/features/dashboard/CoachScoreChart'
@@ -19,12 +20,7 @@ export function TeacherDashboardPage() {
         Only you can see this page.
       </p>
       {error ? (
-        <p role="alert" className="text-danger-700">
-          Could not load your progress.{' '}
-          <button type="button" onClick={reload} className="font-semibold underline">
-            Try again
-          </button>
-        </p>
+        <ErrorState title="Could not load your progress" error={error} onRetry={reload} />
       ) : (
         <>
           <TeacherStats data={data} />

@@ -23,7 +23,7 @@ export function RecheckChart({ className }: { className?: string }) {
         action={
           <Link
             to={`/app/prove/${TEST_ID}`}
-            className="text-sm font-semibold text-primary-700 underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-primary-700 underline-offset-2 hover:underline"
           >
             Details
           </Link>

@@ -1,9 +1,10 @@
 import { Info, X } from 'lucide-react'
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
 import { SathiDrawer } from '@/features/sathi/SathiDrawer'
 import { MobileNav } from './MobileNav'
+import { RouteFallback } from './RootLayout'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 import type { ShellContext } from './useShell'
@@ -22,13 +23,6 @@ export function AppShell() {
       className="min-h-dvh bg-surface"
       onKeyDown={(e) => e.key === 'Escape' && railExpanded && closeRail()}
     >
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold shadow-lift focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-      >
-        {t('shell.skip')}
-      </a>
-
       <Sidebar expanded={railExpanded} onNavigate={closeRail} />
       {railExpanded && (
         <button
@@ -66,7 +60,9 @@ export function AppShell() {
           className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] outline-none sm:px-6 md:pb-10 lg:px-8"
         >
           <div key={pathname} className="animate-fade-in">
-            <Outlet context={{ openSathi: () => setSathiOpen(true) } satisfies ShellContext} />
+            <Suspense fallback={<RouteFallback />}>
+              <Outlet context={{ openSathi: () => setSathiOpen(true) } satisfies ShellContext} />
+            </Suspense>
           </div>
         </main>
       </div>

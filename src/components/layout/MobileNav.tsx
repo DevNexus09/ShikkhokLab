@@ -9,7 +9,7 @@ import { NAV } from './nav'
 
 const MAX_TABS = 5
 const tabClass =
-  'flex min-h-16 flex-1 flex-col items-center justify-center gap-1 px-1 text-[0.7rem] font-semibold leading-tight transition-colors'
+  'flex min-h-16 flex-1 flex-col items-center justify-center gap-1 px-1 text-xs font-semibold leading-tight transition-colors'
 
 /** Fixed bottom tab bar below 768px; overflow items go under "More". */
 export function MobileNav() {

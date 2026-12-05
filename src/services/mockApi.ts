@@ -58,7 +58,14 @@ import type {
 
 /** Every call waits 300–900 ms so loading states are visible in the demo. */
 function respond<T>(value: T): Promise<T> {
-  return new Promise((resolve) => setTimeout(() => resolve(value), 300 + Math.random() * 600))
+  // ?demoError=1 forces every call to fail so the error states can be shown in a demo.
+  const fail = new URLSearchParams(window.location.search).has('demoError')
+  return new Promise((resolve, reject) =>
+    setTimeout(
+      () => (fail ? reject(new Error('Sample data could not be loaded.')) : resolve(value)),
+      300 + Math.random() * 600,
+    ),
+  )
 }
 
 function notFound(what: string, id: string): Promise<never> {
@@ -306,17 +313,20 @@ export function saveLiveRun(run: LiveRun): void {
 /** The live run is scored with the most recent mock session's coach feedback. */
 function liveSession(): PracticeSession {
   const latest = practiceSessions.reduce((a, b) => (b.date > a.date ? b : a))
-  if (!liveRun) return { ...latest, id: LIVE_SESSION_ID }
+  const fresh = {
+    id: LIVE_SESSION_ID,
+    date: new Date().toISOString().slice(0, 10),
+    mentorStatus: 'not-shared' as const,
+    mentorComments: [],
+    mentorScore: undefined,
+  }
+  if (!liveRun) return { ...latest, ...fresh }
   const turnIds = new Set(liveRun.transcript.map((t) => t.id))
   return {
     ...latest,
     ...liveRun,
-    id: LIVE_SESSION_ID,
-    date: new Date().toISOString().slice(0, 10),
+    ...fresh,
     keyMoments: latest.keyMoments.filter((k) => turnIds.has(k.turnId)),
-    mentorStatus: 'not-shared',
-    mentorComments: [],
-    mentorScore: undefined,
   }
 }
 
@@ -429,6 +439,13 @@ export const getMentor = (): Promise<Teacher> => respond(teachers.find((t) => t.
 export const getMentorAgreement = (): Promise<MentorAgreement> => respond(mentorAgreement)
 
 /** Saves the mentor's scores and pinned comments (one per transcript time) in memory and marks the session reviewed. */
+/** Simulated share: marks a past session as waiting for the mentor (in memory only). */
+export function shareSessionWithMentor(sessionId: string): Promise<true> {
+  const session = practiceSessions.find((s) => s.id === sessionId)
+  if (session && session.mentorStatus === 'not-shared') session.mentorStatus = 'pending'
+  return respond(true)
+}
+
 export function submitMentorReview(
   sessionId: string,
   scores: RubricScores,

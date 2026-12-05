@@ -48,7 +48,7 @@ export function ReplayTimeline({ durationSec, moments, pins = [], onJump }: Repl
             onClick={() => onJump(p.turnId)}
             aria-label={`Your comment at ${clock(p.t)}`}
             style={at(p.t, durationSec)}
-            className="absolute top-7 flex size-9 -translate-x-1/2 items-center justify-center text-accent-700 hover:text-accent-900"
+            className="absolute top-7 flex size-11 -translate-x-1/2 sm:size-9 items-center justify-center text-accent-700 hover:text-accent-900"
           >
             <MessageSquare aria-hidden="true" className="size-4 fill-accent-200" />
           </button>

@@ -63,7 +63,11 @@ export function OnboardingPage() {
         <Logo />
       </header>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-8 sm:py-10">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl outline-none flex-1 px-4 py-6 sm:px-8 sm:py-10"
+      >
         {done ? (
           <FinishCelebration />
         ) : (

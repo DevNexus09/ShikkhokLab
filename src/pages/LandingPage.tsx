@@ -12,7 +12,7 @@ export function LandingPage() {
   return (
     <>
       <LandingHeader />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <ProblemStrip />
         <HowItWorks />

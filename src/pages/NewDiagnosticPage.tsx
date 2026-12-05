@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Card, CardBody } from '@/components/ui/Card'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Stepper } from '@/components/ui/Stepper'
 import { ChooseStep } from '@/features/find/ChooseStep'
@@ -15,7 +16,7 @@ import type { Topic } from '@/types'
 const STEPS = ['Choose', 'Print sheet', 'Upload photos']
 
 export function NewDiagnosticPage() {
-  const { data: sections } = useAsync(getClasses, 'classes')
+  const { data: sections, error, reload } = useAsync(getClasses, 'classes')
   const [step, setStep] = useState(0)
   const [topic, setTopic] = useState<Topic>('fractions')
   const [sectionId, setSectionId] = useState('7A')
@@ -23,6 +24,8 @@ export function NewDiagnosticPage() {
 
   const section = sections?.find((s) => s.id === sectionId)
   const topicLabel = topic[0].toUpperCase() + topic.slice(1)
+
+  if (error) return <ErrorState error={error} onRetry={reload} />
 
   return (
     <div className="space-y-6">

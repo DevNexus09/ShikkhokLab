@@ -19,25 +19,31 @@ export function MisconceptionHeatmap({ rates }: { rates?: SectionTopicRate[] }) 
   const max = Math.max(...values)
   const rate = (s: string, t: Topic) => rates?.find((r) => r.sectionId === s && r.topic === t)?.rate
 
-  function cell(s: string, t: Topic, label: string) {
+  // Mobile cards already label each value, so they skip the hover tooltip (it would hang off-screen).
+  function cell(s: string, t: Topic, label: string, tip = true) {
     const v = rate(s, t)
     if (v === undefined) return <span className="text-sm text-muted-500">Not assessed</span>
     const { fill, dark } = rampStep(v, min, max)
-    return (
+    const swatch = (
+      <span
+        className={cn(
+          'flex min-h-11 w-full items-center justify-center rounded-md font-semibold tabular-nums',
+          dark ? 'text-white' : 'text-ink',
+        )}
+        style={{ background: fill }}
+      >
+        {v}%
+      </span>
+    )
+    return tip ? (
       <Tooltip
         className="flex w-full"
         content={`Class ${s}, ${label}: ${v}% of students hold at least one misconception`}
       >
-        <span
-          className={cn(
-            'flex min-h-11 w-full items-center justify-center rounded-md font-semibold tabular-nums',
-            dark ? 'text-white' : 'text-ink',
-          )}
-          style={{ background: fill }}
-        >
-          {v}%
-        </span>
+        {swatch}
       </Tooltip>
+    ) : (
+      swatch
     )
   }
 
@@ -90,7 +96,7 @@ export function MisconceptionHeatmap({ rates }: { rates?: SectionTopicRate[] }) 
                     {TOPICS.map(([t, label]) => (
                       <div key={t} className="space-y-1">
                         <dt className="text-xs text-muted-600">{label}</dt>
-                        <dd>{cell(s, t, label)}</dd>
+                        <dd>{cell(s, t, label, false)}</dd>
                       </div>
                     ))}
                   </dl>

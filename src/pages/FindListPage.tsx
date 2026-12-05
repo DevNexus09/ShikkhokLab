@@ -2,6 +2,7 @@ import { ClipboardList, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Select } from '@/components/ui/Select'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -27,7 +28,9 @@ export function FindListPage() {
     (t) => (topic === 'all' || t.topic === topic) && (section === 'all' || t.sectionId === section),
   )
 
-  const list = !rows ? (
+  const list = tests.error ? (
+    <ErrorState error={tests.error} onRetry={tests.reload} />
+  ) : !rows ? (
     <div className="space-y-3" aria-busy="true" aria-label="Loading tests">
       {[0, 1, 2].map((i) => (
         <Skeleton key={i} className="h-16 w-full" />

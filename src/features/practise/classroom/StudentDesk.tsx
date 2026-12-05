@@ -99,7 +99,7 @@ export function StudentDesk({
               aria-label={`Show English translation of ${persona.name.en}'s line`}
               onClick={() => setShowEn((v) => !v)}
               className={cn(
-                'mt-1 ml-auto flex min-h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-[0.7rem] font-bold tracking-wide sm:min-h-7 sm:min-w-8',
+                'mt-1 ml-auto flex min-h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-xs font-bold tracking-wide sm:min-h-7 sm:min-w-8',
                 showEn ? 'bg-primary-600 text-white' : 'text-primary-700 hover:bg-primary-50',
               )}
             >

@@ -1,5 +1,6 @@
 import { Download, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { useToast } from '@/context/useToast'
 import { MisconceptionHeatmap } from '@/features/principal/MisconceptionHeatmap'
@@ -12,8 +13,10 @@ import { getPrincipalStats, getPrincipalSummary } from '@/services/mockApi'
 
 export function PrincipalDashboardPage() {
   const { toast } = useToast()
-  const { data: stats } = useAsync(getPrincipalStats, 'principal-stats')
-  const { data: summary } = useAsync(getPrincipalSummary, 'principal-summary')
+  const statsQ = useAsync(getPrincipalStats, 'principal-stats')
+  const summaryQ = useAsync(getPrincipalSummary, 'principal-summary')
+  const { data: stats } = statsQ
+  const { data: summary } = summaryQ
 
   return (
     <div className="space-y-6">
@@ -39,17 +42,29 @@ export function PrincipalDashboardPage() {
         <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         Principals see school-level figures, never a teacher&apos;s individual practice mistakes.
       </p>
-      <PrincipalStatCards data={summary} />
-      <MisconceptionHeatmap rates={stats?.misconceptionRates} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <ReadinessTable
-          teachers={stats?.practiceHours}
-          targetHours={summary?.targetHours ?? 3}
-          targetSessions={summary?.targetSessions ?? 8}
+      {statsQ.error || summaryQ.error ? (
+        <ErrorState
+          error={statsQ.error ?? summaryQ.error}
+          onRetry={() => {
+            statsQ.reload()
+            summaryQ.reload()
+          }}
         />
-        <SchoolTrendChart trend={stats?.monthlyTrend} />
-      </div>
-      <SdgPanel data={summary} />
+      ) : (
+        <>
+          <PrincipalStatCards data={summary} />
+          <MisconceptionHeatmap rates={stats?.misconceptionRates} />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <ReadinessTable
+              teachers={stats?.practiceHours}
+              targetHours={summary?.targetHours ?? 3}
+              targetSessions={summary?.targetSessions ?? 8}
+            />
+            <SchoolTrendChart trend={stats?.monthlyTrend} />
+          </div>
+          <SdgPanel data={summary} />
+        </>
+      )}
     </div>
   )
 }

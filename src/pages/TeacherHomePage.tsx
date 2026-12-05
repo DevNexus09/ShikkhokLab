@@ -1,3 +1,4 @@
+import { ErrorState } from '@/components/ui/ErrorState'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useRole } from '@/context/useRole'
 import { HomeGreeting } from '@/features/home/HomeGreeting'
@@ -36,9 +37,11 @@ const sideCol = 'contents lg:col-span-4 lg:flex lg:flex-col lg:gap-6'
 
 export function TeacherHomePage() {
   const { role } = useRole()
-  const { data: teachers } = useAsync(getTeachers, 'teachers')
+  const { data: teachers, error, reload } = useAsync(getTeachers, 'teachers')
   const isNew = role === 'newTeacher'
   const me = teachers?.find((t) => t.role === (isNew ? 'newTeacher' : 'teacher'))
+
+  if (error) return <ErrorState error={error} onRetry={reload} />
 
   return (
     <div className="space-y-6">

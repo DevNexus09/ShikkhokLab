@@ -53,7 +53,10 @@ export function useClassroom({ personas, script, seats, mode }: Options) {
   const [typing, setTyping] = useState<PersonaId | null>(null)
   const [speaking, setSpeaking] = useState<PersonaId | null>(null)
   const [listening, setListening] = useState<ListeningState | null>(null)
-  const [autopilot, setAutopilotState] = useState(false)
+  // ?autopilot=1 (the demo tour link) starts the scripted lesson straight away.
+  const [autopilot, setAutopilotState] = useState(() =>
+    new URLSearchParams(window.location.search).has('autopilot'),
+  )
   const [lastLine, setLastLine] = useState<TeacherLine>()
 
   const startedAt = useRef(0)

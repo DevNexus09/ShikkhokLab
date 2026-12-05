@@ -1,6 +1,8 @@
-import { Plus } from 'lucide-react'
+import { ClipboardCheck, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { CreateReCheckModal } from '@/features/prove/CreateReCheckModal'
@@ -11,7 +13,7 @@ import { getReChecks } from '@/services/mockApi'
 type ModalState = { key: number; testId?: string; step?: number }
 
 export function ProveListPage() {
-  const { data: rows } = useAsync(getReChecks, 'rechecks')
+  const { data: rows, error, reload } = useAsync(getReChecks, 'rechecks')
   const [modal, setModal] = useState<ModalState>()
 
   // A fresh key per open resets the flow's internal state.
@@ -29,7 +31,15 @@ export function ProveListPage() {
         }
       />
 
-      {rows ? (
+      {error ? (
+        <ErrorState error={error} onRetry={reload} />
+      ) : rows?.length === 0 ? (
+        <EmptyState
+          icon={<ClipboardCheck />}
+          title="No re-checks yet"
+          description="After you reteach, create a 5-question re-check to see who cleared each misconception."
+        />
+      ) : rows ? (
         <ReCheckList
           rows={rows}
           onContinue={({ recheck }) =>

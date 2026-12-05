@@ -1,6 +1,7 @@
 import { Inbox, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Tabs } from '@/components/ui/Tabs'
@@ -23,7 +24,9 @@ export function MentorInboxPage() {
   const items = inbox.data?.filter((i) => filter === 'all' || i.session.mentorStatus === filter)
   const newCount = inbox.data?.filter((i) => i.session.mentorStatus === 'pending').length
 
-  const list = !items ? (
+  const list = inbox.error ? (
+    <ErrorState error={inbox.error} onRetry={inbox.reload} />
+  ) : !items ? (
     <div className="space-y-3" aria-busy="true" aria-label="Loading shared sessions">
       {[0, 1, 2].map((i) => (
         <Skeleton key={i} className="h-28 w-full" />

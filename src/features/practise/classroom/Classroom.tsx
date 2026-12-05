@@ -74,7 +74,7 @@ export function Classroom({ personas, script, topic, seats, mode }: ClassroomPro
       </div>
 
       <div className="flex min-h-0 flex-1">
-        <main className="min-w-0 flex-1 overflow-y-auto">
+        <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto outline-none">
           <div className="on-dark bg-chalk px-3 pt-1 pb-4 lg:px-6 lg:pb-6">
             <Chalkboard
               keyPoint={room.lastLine}

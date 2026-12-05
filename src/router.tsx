@@ -1,63 +1,92 @@
-import type { ReactNode } from 'react'
+import { lazy, type ComponentType, type ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
-import { BankEntryPage } from '@/pages/BankEntryPage'
-import { BankListPage } from '@/pages/BankListPage'
-import { ClassroomPage } from '@/pages/ClassroomPage'
-import { FindListPage } from '@/pages/FindListPage'
-import { FindResultsPage } from '@/pages/FindResultsPage'
-import { LandingPage } from '@/pages/LandingPage'
-import { LoginPage } from '@/pages/LoginPage'
-import { MentorInboxPage } from '@/pages/MentorInboxPage'
-import { MentorReviewPage } from '@/pages/MentorReviewPage'
-import { NewDiagnosticPage } from '@/pages/NewDiagnosticPage'
-import { OnboardingPage } from '@/pages/OnboardingPage'
-import { PractiseHubPage } from '@/pages/PractiseHubPage'
-import { PrincipalDashboardPage } from '@/pages/PrincipalDashboardPage'
-import { PlaceholderPage } from '@/pages/PlaceholderPage'
-import { ProveListPage } from '@/pages/ProveListPage'
-import { ProveResultsPage } from '@/pages/ProveResultsPage'
-import { ReteachPage } from '@/pages/ReteachPage'
-import { SettingsPage } from '@/pages/SettingsPage'
-import { TeacherDashboardPage } from '@/pages/TeacherDashboardPage'
-import { TeacherHomePage } from '@/pages/TeacherHomePage'
+import { RootLayout } from '@/components/layout/RootLayout'
 
-type RouteDef = [path: string, title: string, element?: ReactNode]
+/** Code-split each page; pages use named exports. */
+function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
+  const Page = lazy(() => load().then((m) => ({ default: m[name] as ComponentType })))
+  return <Page />
+}
+
+type RouteDef = [path: string, title: string, element: ReactNode]
 
 const toRoute = ([path, title, element]: RouteDef) => ({
   path,
-  element: element ?? <PlaceholderPage title={title} />,
+  handle: { title },
+  element,
 })
 
 const publicRoutes: RouteDef[] = [
-  ['/', 'Landing', <LandingPage />],
-  ['/login', 'Login', <LoginPage />],
-  ['/onboarding', 'Onboarding', <OnboardingPage />],
+  ['/', 'Find, Practise, Prove', page(() => import('@/pages/LandingPage'), 'LandingPage')],
+  ['/login', 'Log in', page(() => import('@/pages/LoginPage'), 'LoginPage')],
+  ['/onboarding', 'Set up', page(() => import('@/pages/OnboardingPage'), 'OnboardingPage')],
   // Full-screen, outside the app shell
-  ['/app/practise/session/:id', 'Classroom Simulator', <ClassroomPage />],
-  ['*', '404 Not Found'],
+  [
+    '/app/practise/session/:id',
+    'Classroom simulator',
+    page(() => import('@/pages/ClassroomPage'), 'ClassroomPage'),
+  ],
+  ['*', 'Page not found', page(() => import('@/pages/NotFoundPage'), 'NotFoundPage')],
 ]
 
 const appRoutes: RouteDef[] = [
-  ['/app', 'Teacher Home', <TeacherHomePage />],
-  ['/app/find', 'Class Tests', <FindListPage />],
-  ['/app/find/new', 'New Diagnostic', <NewDiagnosticPage />],
-  ['/app/find/:testId', 'Find Results', <FindResultsPage />],
-  ['/app/practise', 'Practice Hub', <PractiseHubPage />],
-  ['/app/practise/feedback/:id', 'Coach Feedback'],
-  ['/app/reteach/:testId', 'Reteach Pack', <ReteachPage />],
-  ['/app/prove', 'Re-checks', <ProveListPage />],
-  ['/app/prove/:testId', 'Before / After Results', <ProveResultsPage />],
-  ['/app/bank', 'Misconception Bank', <BankListPage />],
-  ['/app/bank/:id', 'Bank Entry', <BankEntryPage />],
-  ['/app/dashboard', 'Teacher Dashboard', <TeacherDashboardPage />],
-  ['/app/mentor', 'Mentor Inbox', <MentorInboxPage />],
-  ['/app/mentor/review/:sessionId', 'Mentor Review', <MentorReviewPage />],
-  ['/app/principal', 'Principal Dashboard', <PrincipalDashboardPage />],
-  ['/app/settings', 'Settings', <SettingsPage />],
+  ['/app', 'Home', page(() => import('@/pages/TeacherHomePage'), 'TeacherHomePage')],
+  ['/app/find', 'Class tests', page(() => import('@/pages/FindListPage'), 'FindListPage')],
+  [
+    '/app/find/new',
+    'New diagnostic',
+    page(() => import('@/pages/NewDiagnosticPage'), 'NewDiagnosticPage'),
+  ],
+  [
+    '/app/find/:testId',
+    'Find results',
+    page(() => import('@/pages/FindResultsPage'), 'FindResultsPage'),
+  ],
+  ['/app/practise', 'Practise', page(() => import('@/pages/PractiseHubPage'), 'PractiseHubPage')],
+  [
+    '/app/practise/feedback/:id',
+    'Coach feedback',
+    page(() => import('@/pages/CoachFeedbackPage'), 'CoachFeedbackPage'),
+  ],
+  [
+    '/app/reteach/:testId',
+    'Reteach pack',
+    page(() => import('@/pages/ReteachPage'), 'ReteachPage'),
+  ],
+  ['/app/prove', 'Re-checks', page(() => import('@/pages/ProveListPage'), 'ProveListPage')],
+  [
+    '/app/prove/:testId',
+    'Before and after',
+    page(() => import('@/pages/ProveResultsPage'), 'ProveResultsPage'),
+  ],
+  ['/app/bank', 'Misconception bank', page(() => import('@/pages/BankListPage'), 'BankListPage')],
+  ['/app/bank/:id', 'Bank entry', page(() => import('@/pages/BankEntryPage'), 'BankEntryPage')],
+  [
+    '/app/dashboard',
+    'My progress',
+    page(() => import('@/pages/TeacherDashboardPage'), 'TeacherDashboardPage'),
+  ],
+  ['/app/mentor', 'Mentor inbox', page(() => import('@/pages/MentorInboxPage'), 'MentorInboxPage')],
+  [
+    '/app/mentor/review/:sessionId',
+    'Mentor review',
+    page(() => import('@/pages/MentorReviewPage'), 'MentorReviewPage'),
+  ],
+  [
+    '/app/principal',
+    'School overview',
+    page(() => import('@/pages/PrincipalDashboardPage'), 'PrincipalDashboardPage'),
+  ],
+  ['/app/settings', 'Settings', page(() => import('@/pages/SettingsPage'), 'SettingsPage')],
 ]
 
 export const router = createBrowserRouter([
-  { element: <AppShell />, children: appRoutes.map(toRoute) },
-  ...publicRoutes.map(toRoute),
+  {
+    element: <RootLayout />,
+    children: [
+      { element: <AppShell />, children: appRoutes.map(toRoute) },
+      ...publicRoutes.map(toRoute),
+    ],
+  },
 ])

@@ -1,6 +1,7 @@
 import { Library, SearchX } from 'lucide-react'
 import { useState } from 'react'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { Input } from '@/components/ui/Input'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Select } from '@/components/ui/Select'
@@ -12,7 +13,7 @@ import { getBank } from '@/services/mockApi'
 type Sort = 'most' | 'least'
 
 export function BankListPage() {
-  const { data } = useAsync(getBank, 'bank')
+  const { data, error, reload } = useAsync(getBank, 'bank')
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('all')
   const [chapter, setChapter] = useState('all')
@@ -68,7 +69,9 @@ export function BankListPage() {
         </Select>
       </div>
 
-      {!rows ? (
+      {error ? (
+        <ErrorState error={error} onRetry={reload} />
+      ) : !rows ? (
         <div
           className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
           aria-busy="true"

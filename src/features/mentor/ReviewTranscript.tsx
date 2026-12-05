@@ -1,5 +1,5 @@
 import { Clock } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useImperativeHandle, useState, type Ref } from 'react'
 import { Card } from '@/components/ui/Card'
 import { Switch } from '@/components/ui/Switch'
 import { turnDomId } from '@/features/practise/replay/moments'
@@ -12,12 +12,20 @@ import { keyMomentWindow } from './keyMomentWindow'
 type ReviewTranscriptProps = {
   session: PracticeSession
   teacherName: string
-  /** Comment text by transcript turn id. */
-  pins: Record<string, string>
-  onPin: (turnId: string, text: string | null) => void
+  /** Comment text by transcript turn id. Without `onPin` the replay is read-only. */
+  pins?: Record<string, string>
+  onPin?: (turnId: string, text: string | null) => void
+  /** Lets the parent jump the replay to a turn, e.g. from a rubric quote. */
+  jumpRef?: Ref<(turnId: string) => void>
 }
 
-export function ReviewTranscript({ session, teacherName, pins, onPin }: ReviewTranscriptProps) {
+export function ReviewTranscript({
+  session,
+  teacherName,
+  pins = {},
+  onPin,
+  jumpRef,
+}: ReviewTranscriptProps) {
   const [keyOnly, setKeyOnly] = useState(true)
   const [editing, setEditing] = useState<string | null>(null)
   const [jumpTo, setJumpTo] = useState<{ id: string } | null>(null)
@@ -35,6 +43,7 @@ export function ReviewTranscript({ session, teacherName, pins, onPin }: ReviewTr
     if (!turns.some((t) => t.id === turnId)) setKeyOnly(false)
     setJumpTo({ id: turnId })
   }
+  useImperativeHandle(jumpRef, () => jump)
 
   const timelinePins = Object.keys(pins).flatMap((turnId) => {
     const turn = session.transcript.find((t) => t.id === turnId)
@@ -66,23 +75,25 @@ export function ReviewTranscript({ session, teacherName, pins, onPin }: ReviewTr
             }
             className="flex-1"
           />
-          {keyOnly && (
+          {keyOnly && onPin && (
             <p className="flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-primary-800">
               <Clock aria-hidden="true" className="size-4" /> About a 5-minute review
             </p>
           )}
         </div>
-        <p className="mb-4 text-sm text-muted-600">
-          Tap any line to pin a comment for the teacher.
-        </p>
+        {onPin && (
+          <p className="mb-4 text-sm text-muted-600">
+            Tap any line to pin a comment for the teacher.
+          </p>
+        )}
         <ReplayTranscript
           turns={turns}
           moments={session.keyMoments}
           teacherName={teacherName}
           gapsBefore={slice?.gapsBefore}
-          onTurnClick={(turn) => setEditing(turn.id)}
+          onTurnClick={onPin && ((turn) => setEditing(turn.id))}
           renderAfter={(turn) =>
-            editing === turn.id ? (
+            !onPin ? null : editing === turn.id ? (
               <CommentBox
                 initial={pins[turn.id] ?? ''}
                 onCancel={() => setEditing(null)}

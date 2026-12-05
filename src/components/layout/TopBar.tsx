@@ -9,6 +9,7 @@ import { useRole } from '@/context/useRole'
 import { cn } from '@/lib/cn'
 import { useAsync } from '@/lib/useAsync'
 import { getNotifications } from '@/services/mockApi'
+import { DemoTour } from './DemoTour'
 import { Dropdown } from './Dropdown'
 import { LogoMark } from './Logo'
 import { NAV, crumbsFor } from './nav'
@@ -43,6 +44,7 @@ export function TopBar({ railExpanded, onToggleRail, onOpenSathi }: TopBarProps)
       </div>
 
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
+        <DemoTour onOpenSathi={onOpenSathi} />
         <LanguageToggle />
         <div className="hidden md:block">
           <NotificationsMenu />

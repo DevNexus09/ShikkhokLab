@@ -35,7 +35,7 @@ export function Stepper({ steps, current, label = 'Progress', className }: Stepp
             <li
               key={step}
               aria-current={isCurrent ? 'step' : undefined}
-              className="flex flex-1 items-center gap-2 last:flex-none"
+              className="flex min-w-0 flex-1 items-center gap-2 last:flex-none"
             >
               <span
                 className={cn(
@@ -49,7 +49,7 @@ export function Stepper({ steps, current, label = 'Progress', className }: Stepp
               </span>
               <span
                 className={cn(
-                  'text-sm font-medium whitespace-nowrap',
+                  'text-sm leading-tight font-medium',
                   isCurrent ? 'text-ink' : 'text-muted-600',
                 )}
               >

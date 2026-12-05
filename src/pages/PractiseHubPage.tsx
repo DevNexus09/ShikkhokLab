@@ -1,5 +1,6 @@
 import { Sparkles } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { NewSessionCard, type Seed } from '@/features/practise/NewSessionCard'
@@ -60,26 +61,33 @@ export function PractiseHubPage() {
         </p>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
-          {seeding.loading || !personas.data || !bank.data ? (
-            <Skeleton className="h-[40rem] w-full" />
-          ) : (
-            <NewSessionCard
-              key={seeding.seed?.ids.join(',') ?? 'blank'}
-              bank={bank.data}
-              personas={personas.data}
-              seed={seeding.seed}
-            />
-          )}
-          {sessions.data ? (
-            <PastSessions sessions={sessions.data} />
-          ) : (
-            <Skeleton className="h-64 w-full" />
-          )}
+      {bank.error || personas.error || sessions.error ? (
+        <ErrorState
+          error={bank.error ?? personas.error ?? sessions.error}
+          onRetry={() => [bank, personas, sessions].forEach((q) => q.reload())}
+        />
+      ) : (
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-8">
+            {seeding.loading || !personas.data || !bank.data ? (
+              <Skeleton className="h-[40rem] w-full" />
+            ) : (
+              <NewSessionCard
+                key={seeding.seed?.ids.join(',') ?? 'blank'}
+                bank={bank.data}
+                personas={personas.data}
+                seed={seeding.seed}
+              />
+            )}
+            {sessions.data ? (
+              <PastSessions sessions={sessions.data} />
+            ) : (
+              <Skeleton className="h-64 w-full" />
+            )}
+          </div>
+          <ProgressCard className="lg:col-span-4 lg:self-start" />
         </div>
-        <ProgressCard className="lg:col-span-4 lg:self-start" />
-      </div>
+      )}
     </div>
   )
 }
