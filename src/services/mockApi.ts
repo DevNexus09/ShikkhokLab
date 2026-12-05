@@ -1,5 +1,6 @@
 import { CURRENT_TEACHER_ID, sections, teachers } from '@/data/classes'
 import { diagnostics } from '@/data/diagnostics'
+import { mentorAgreement } from '@/data/mentor'
 import { misconceptionBank } from '@/data/misconceptionBank'
 import { notifications } from '@/data/notifications'
 import { personas } from '@/data/personas'
@@ -19,6 +20,8 @@ import type {
   FindResults,
   HelpSnippet,
   LiveRun,
+  MentorAgreement,
+  MentorComment,
   MentorInboxItem,
   Misconception,
   Persona,
@@ -32,6 +35,7 @@ import type {
   ReCheckRow,
   ReteachPack,
   ReteachText,
+  RubricScores,
   SathiMessage,
   SessionSummary,
   SimScript,
@@ -407,6 +411,47 @@ export const getMentorInbox = (): Promise<MentorInboxItem[]> =>
       }))
       .sort((a, b) => b.sharedAt.localeCompare(a.sharedAt)),
   )
+
+export const getMentor = (): Promise<Teacher> => respond(teachers.find((t) => t.role === 'mentor')!)
+
+export const getMentorAgreement = (): Promise<MentorAgreement> => respond(mentorAgreement)
+
+/** Saves the mentor's scores and pinned comments (one per transcript time) in memory and marks the session reviewed. */
+export function submitMentorReview(
+  sessionId: string,
+  scores: RubricScores,
+  pins: { t: number; text: string }[],
+): Promise<void> {
+  const session = practiceSessions.find((s) => s.id === sessionId)
+  if (!session) return notFound('Practice session', sessionId)
+  const mentorId = teachers.find((t) => t.role === 'mentor')!.id
+  const comments: MentorComment[] = [
+    // Comments not tied to a moment are kept as they were.
+    ...session.mentorComments.filter((c) => c.t === undefined),
+    ...pins.map((p) => ({
+      id: `mc-${sessionId}-${p.t}`,
+      sessionId,
+      keyMomentId: session.keyMoments.find((m) => m.t === p.t)?.id,
+      t: p.t,
+      mentorId,
+      text: p.text,
+      createdAt: new Date().toISOString(),
+    })),
+  ]
+  const adjustments = session.coachScore.items
+    .filter((i) => scores[i.key] !== i.score)
+    .map((i) => ({ key: i.key, score: scores[i.key], reason: '' }))
+  session.mentorStatus = 'reviewed'
+  session.mentorComments = comments
+  session.mentorScore = {
+    sessionId,
+    mentorId,
+    agreesWithCoach: adjustments.length === 0,
+    adjustments,
+    overallNote: session.mentorScore?.overallNote ?? '',
+  }
+  return respond(undefined)
+}
 
 export const getPrincipalStats = (): Promise<PrincipalStats> => respond(principalStats)
 

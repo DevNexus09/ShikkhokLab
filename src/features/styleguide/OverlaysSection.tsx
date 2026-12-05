@@ -51,7 +51,7 @@ export function OverlaysSection() {
             <Button
               onClick={() => {
                 setModalOpen(false)
-                toast({ tone: 'success', title: 'Shared with Mrs. Sultana' })
+                toast({ tone: 'success', title: 'Shared with Mrs. Shirin' })
               }}
             >
               {t('action.shareMentor')}
@@ -60,7 +60,7 @@ export function OverlaysSection() {
         }
       >
         <div className="space-y-4">
-          <Input label="Mentor" defaultValue="Mrs. Sultana Begum" />
+          <Input label="Mentor" defaultValue="Mrs. Shirin Akter" />
           <Textarea
             label="What should they look at?"
             placeholder="e.g. My explanation at 2:10 confused Tomal."

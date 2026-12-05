@@ -128,6 +128,16 @@ export interface MentorInboxItem {
   commentCount: number
 }
 
+/** How closely a mentor's rubric scores match the AI coach's. */
+export interface MentorAgreement {
+  percent: number
+  reviews: number
+  /** Agreement % by month, oldest first. */
+  trend: { month: string; percent: number }[]
+}
+
+export type RubricScores = Record<RubricKey, RubricItem['score']>
+
 /** New teacher's rehearsal progress toward their first real class. */
 export interface ReadinessProgress {
   practiceMinutesThisMonth: number

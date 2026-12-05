@@ -84,8 +84,8 @@ export const principalStats: PrincipalStats = {
       sessions: 4,
     },
     {
-      teacherId: 'tch-sultana',
-      teacherName: 'Sultana Begum',
+      teacherId: 'tch-shirin',
+      teacherName: 'Shirin Akter',
       isNewTeacher: false,
       hours: 0.2,
       sessions: 2,

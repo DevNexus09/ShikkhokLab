@@ -10,6 +10,8 @@ export interface Teacher {
   yearsTeaching: number
   sectionIds: string[]
   mentorId?: string
+  /** Job title shown under the name, e.g. for mentors. */
+  designation?: string
 }
 
 export interface Student {

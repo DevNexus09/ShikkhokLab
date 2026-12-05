@@ -3,7 +3,7 @@ import type { AppNotification } from '@/types'
 export const notifications: AppNotification[] = [
   {
     id: 'n1',
-    title: 'Sultana Begum reviewed your practice session 3',
+    title: 'Shirin Akter reviewed your practice session 3',
     time: '2h ago',
     unread: true,
   },

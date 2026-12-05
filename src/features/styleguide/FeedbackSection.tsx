@@ -149,7 +149,7 @@ export function FeedbackSection() {
           variant="outline"
           onClick={() =>
             toast({
-              title: 'Shared with Mrs. Sultana',
+              title: 'Shared with Mrs. Shirin',
               description: 'She will see your replay in her inbox.',
             })
           }

@@ -70,7 +70,7 @@ export const sathiScripts: SathiScript[] = [
     question: 'What did my mentor say?',
     keywords: ['mentor', 'sultana', 'comment', 'feedback', 'মেন্টর'],
     answer:
-      'Mrs. Sultana Begum reviewed sessions 2 and 3. Her main points: start with the concrete model instead of rules, use Nusrat-style "why" questions as openings, and plan a question for Mitu by name. She called session 3 "your best yet". Session 4 is waiting for her review.',
+      'Mrs. Shirin Akter reviewed sessions 2 and 3. Her main points: start with the concrete model instead of rules, use Nusrat-style "why" questions as openings, and plan a question for Mitu by name. She called session 3 "your best yet". Session 4 is waiting for her review.',
     citations: [
       { label: 'Mentor review · Session 2', to: '/app/practise/feedback/ps-02' },
       { label: 'Mentor review · Session 3', to: '/app/practise/feedback/ps-03' },

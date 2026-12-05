@@ -8,6 +8,8 @@ import { FindListPage } from '@/pages/FindListPage'
 import { FindResultsPage } from '@/pages/FindResultsPage'
 import { LandingPage } from '@/pages/LandingPage'
 import { LoginPage } from '@/pages/LoginPage'
+import { MentorInboxPage } from '@/pages/MentorInboxPage'
+import { MentorReviewPage } from '@/pages/MentorReviewPage'
 import { NewDiagnosticPage } from '@/pages/NewDiagnosticPage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { PractiseHubPage } from '@/pages/PractiseHubPage'
@@ -47,8 +49,8 @@ const appRoutes: RouteDef[] = [
   ['/app/bank', 'Misconception Bank', <BankListPage />],
   ['/app/bank/:id', 'Bank Entry', <BankEntryPage />],
   ['/app/dashboard', 'Teacher Dashboard'],
-  ['/app/mentor', 'Mentor Inbox'],
-  ['/app/mentor/review/:sessionId', 'Mentor Review'],
+  ['/app/mentor', 'Mentor Inbox', <MentorInboxPage />],
+  ['/app/mentor/review/:sessionId', 'Mentor Review', <MentorReviewPage />],
   ['/app/principal', 'Principal Dashboard'],
   ['/app/settings', 'Settings', <SettingsPage />],
 ]
