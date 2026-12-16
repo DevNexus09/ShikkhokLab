@@ -24,7 +24,7 @@ jobs:
         env: { POSTGRES_PASSWORD: drill }
         options: --health-cmd "pg_isready" --health-interval 2s --health-retries 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: apt-get update && apt-get install -y --no-install-recommends awscli ca-certificates
       - name: Copy the database
         run: pg_dump --format=custom --no-owner --no-privileges --file=backup.dump "$URL"

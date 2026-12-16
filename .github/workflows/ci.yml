@@ -16,7 +16,7 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 26, cache: npm }
       - run: npm ci
@@ -51,7 +51,7 @@ jobs:
       TEST_DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
       LLM_MODE: fake
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
         with: { enable-cache: true }
       - run: uv sync --locked
@@ -72,7 +72,7 @@ jobs:
     name: API types match the frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 26, cache: npm }
       - uses: astral-sh/setup-uv@v6
@@ -88,7 +88,7 @@ jobs:
   api-image:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: docker build -t shikkhok-api:ci backend
 
   e2e:
@@ -104,7 +104,7 @@ jobs:
       ENV: ci
       LLM_MODE: fake
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 26, cache: npm }
       - uses: astral-sh/setup-uv@v6
@@ -134,7 +134,7 @@ jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
