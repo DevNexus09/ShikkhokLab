@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { ref: '${{ github.event.workflow_run.head_sha }}' }
       - uses: superfly/flyctl-actions/setup-flyctl@master
       - run: flyctl deploy --remote-only --config fly.staging.toml --image-label ${{ github.event.workflow_run.head_sha }} --env APP_VERSION=${{ github.event.workflow_run.head_sha }}
