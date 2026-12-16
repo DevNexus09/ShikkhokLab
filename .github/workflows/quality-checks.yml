@@ -27,7 +27,7 @@ jobs:
       ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}'
     steps:
       - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked
       - name: Fetch the answer boxes
         run: uv run python -m app.jobs.quality "$RUNNER_TEMP/boxes"
