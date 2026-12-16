@@ -20,7 +20,7 @@ jobs:
           - https://shikkhok-lab-staging.vercel.app
           - https://shikkhok-api-staging.fly.dev/api/v1/health
     steps:
-      - uses: zaproxy/action-baseline@v0.14.0
+      - uses: zaproxy/action-baseline@v0.15.0
         with:
           target: ${{ matrix.target }}
           allow_issue_writing: false
