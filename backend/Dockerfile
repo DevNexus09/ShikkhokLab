@@ -9,7 +9,7 @@ COPY migrations ./migrations
 COPY alembic.ini ./
 COPY fixtures/seed ./fixtures/seed
 
-FROM python:3.13-slim-bookworm
+FROM python:3.15-slim-bookworm
 WORKDIR /app
 RUN useradd --create-home --uid 10001 api
 COPY --from=build --chown=api:api /app /app
