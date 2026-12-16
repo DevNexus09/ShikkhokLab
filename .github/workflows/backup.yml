@@ -1,0 +1,41 @@
+# Every night: a copy of the database in a bucket of its own, after proving that it can be restored.
+# On top of Neon's own 7 days of history, which would go if the Neon account did.
+# Turned off until these exist (docs/RUNBOOK.md): variable BACKUP_ENABLED=true, and in the "backup"
+# environment the secrets BACKUP_DATABASE_URL (Neon's direct address, a read-only user), BACKUP_BUCKET,
+# R2_ENDPOINT, and BACKUP_KEY_ID and BACKUP_KEY_SECRET (may write to that bucket and nothing else).
+name: Backup
+
+on:
+  schedule: [{ cron: '0 21 * * *' }] # 03:00 in Bangladesh, after the nightly clean-up
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  backup:
+    if: vars.BACKUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: backup
+    permissions: { contents: read }
+    container: postgres:17
+    services:
+      drill:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: drill }
+        options: --health-cmd "pg_isready" --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: apt-get update && apt-get install -y --no-install-recommends awscli ca-certificates
+      - name: Copy the database
+        run: pg_dump --format=custom --no-owner --no-privileges --file=backup.dump "$URL"
+        env: { URL: '${{ secrets.BACKUP_DATABASE_URL }}' }
+      - name: Restore it, and time it
+        run: scripts/restore-drill.sh backup.dump postgresql://postgres:drill@drill/postgres
+      - name: Keep it
+        run: aws s3 cp backup.dump "s3://$BUCKET/$(date -u +%F).dump" --endpoint-url "$ENDPOINT"
+        env:
+          BUCKET: '${{ secrets.BACKUP_BUCKET }}'
+          ENDPOINT: '${{ secrets.R2_ENDPOINT }}'
+          AWS_ACCESS_KEY_ID: '${{ secrets.BACKUP_KEY_ID }}'
+          AWS_SECRET_ACCESS_KEY: '${{ secrets.BACKUP_KEY_SECRET }}'
+          AWS_DEFAULT_REGION: auto

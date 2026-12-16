@@ -17,6 +17,7 @@ export function MisconceptionHeatmap({ rates }: { rates?: SectionTopicRate[] }) 
   const values = rates?.map((r) => r.rate) ?? [0]
   const min = Math.min(...values)
   const max = Math.max(...values)
+  const nameOf = (s: string) => rates?.find((r) => r.sectionId === s)?.sectionName ?? s
   const rate = (s: string, t: Topic) => rates?.find((r) => r.sectionId === s && r.topic === t)?.rate
 
   // Mobile cards already label each value, so they skip the hover tooltip (it would hang off-screen).
@@ -38,7 +39,7 @@ export function MisconceptionHeatmap({ rates }: { rates?: SectionTopicRate[] }) 
     return tip ? (
       <Tooltip
         className="flex w-full"
-        content={`Class ${s}, ${label}: ${v}% of students hold at least one misconception`}
+        content={`Class ${nameOf(s)}, ${label}: ${v}% of students hold at least one misconception`}
       >
         {swatch}
       </Tooltip>
@@ -76,7 +77,7 @@ export function MisconceptionHeatmap({ rates }: { rates?: SectionTopicRate[] }) 
                 {sections.map((s) => (
                   <tr key={s}>
                     <th scope="row" className="text-left font-semibold">
-                      {s}
+                      {nameOf(s)}
                     </th>
                     {TOPICS.map(([t, label]) => (
                       <td key={t} className="text-center">
@@ -91,7 +92,7 @@ export function MisconceptionHeatmap({ rates }: { rates?: SectionTopicRate[] }) 
             <ul className="space-y-3 md:hidden">
               {sections.map((s) => (
                 <li key={s} className="rounded-lg border border-line p-3">
-                  <h3 className="font-semibold">Class {s}</h3>
+                  <h3 className="font-semibold">Class {nameOf(s)}</h3>
                   <dl className="mt-2 grid grid-cols-3 gap-2">
                     {TOPICS.map(([t, label]) => (
                       <div key={t} className="space-y-1">

@@ -25,6 +25,8 @@ export function BeforeAfterChart({ results }: { results: ReCheckResult[] }) {
         <div className={horizontal ? 'h-80' : 'h-72'} aria-hidden="true">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
+              // The figcaption carries the data; a focusable chart inside aria-hidden traps keyboard users.
+              accessibilityLayer={false}
               data={rows}
               layout={horizontal ? 'vertical' : 'horizontal'}
               margin={{ top: 4, right: 8, left: horizontal ? -8 : -20, bottom: 0 }}

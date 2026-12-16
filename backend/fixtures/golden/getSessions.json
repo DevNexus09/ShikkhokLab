@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ps-04",
+    "title": "Reteach rehearsal: all three fraction misconceptions",
+    "topic": "fractions",
+    "date": "2026-11-28",
+    "durationSec": 345,
+    "mode": "voice",
+    "overall": 4.4,
+    "misconceptionIds": [
+      "FR-01",
+      "FR-02",
+      "FR-03"
+    ],
+    "clearedCount": 3,
+    "mentorStatus": "pending"
+  },
+  {
+    "id": "ps-03",
+    "title": "Adding fractions and equal parts",
+    "topic": "fractions",
+    "date": "2026-11-24",
+    "durationSec": 236,
+    "mode": "voice",
+    "overall": 3.6,
+    "misconceptionIds": [
+      "FR-02",
+      "FR-03"
+    ],
+    "clearedCount": 2,
+    "mentorStatus": "reviewed"
+  },
+  {
+    "id": "ps-02",
+    "title": "Comparing and adding fractions",
+    "topic": "fractions",
+    "date": "2026-11-18",
+    "durationSec": 300,
+    "mode": "voice",
+    "overall": 2.8,
+    "misconceptionIds": [
+      "FR-01",
+      "FR-02"
+    ],
+    "clearedCount": 1,
+    "mentorStatus": "reviewed"
+  },
+  {
+    "id": "ps-01",
+    "title": "Comparing unit fractions",
+    "topic": "fractions",
+    "date": "2026-11-13",
+    "durationSec": 215,
+    "mode": "text",
+    "overall": 2,
+    "misconceptionIds": [
+      "FR-01"
+    ],
+    "clearedCount": 0,
+    "mentorStatus": "not-shared"
+  }
+]

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { BrandPanel } from '@/features/login/BrandPanel'
 import { DemoLoginChips } from '@/features/login/DemoLoginChips'
 import { LoginForm } from '@/features/login/LoginForm'
+import { DEMO_LOGIN } from '@/services/api'
 
 export function LoginPage() {
   return (
@@ -27,7 +28,7 @@ export function LoginPage() {
               Create an account
             </Link>
           </p>
-          <DemoLoginChips />
+          {DEMO_LOGIN && <DemoLoginChips />}
         </div>
       </main>
     </div>

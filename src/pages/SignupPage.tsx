@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { BrandPanel } from '@/features/login/BrandPanel'
 import { SignupForm } from '@/features/login/SignupForm'
+import { DEMO_CODE } from '@/services/api'
 
 export function SignupPage() {
   return (
@@ -15,7 +16,8 @@ export function SignupPage() {
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Create your account</h1>
             <p className="mt-2 text-muted-600">
-              Set up your teaching lab in a minute. This is a demo, so nothing is saved.
+              Set up your teaching lab in a minute.
+              {DEMO_CODE && ' This is a demo, so nothing is saved.'}
             </p>
           </div>
           <SignupForm />

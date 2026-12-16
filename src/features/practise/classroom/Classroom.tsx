@@ -4,12 +4,15 @@ import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { Drawer } from '@/components/ui/Drawer'
 import { Modal } from '@/components/ui/Modal'
-import { LIVE_SESSION_ID, saveLiveRun } from '@/services/mockApi'
-import type { Persona, PersonaId, SimScript, TeacherLine, ClassMove } from '@/types'
+import { useRole } from '@/context/useRole'
+import { useToast } from '@/context/useToast'
+import { endLesson, REAL_LESSONS } from '@/services/api'
+import type { ClassMove, Lesson, Persona, SimScript, TeacherLine } from '@/types'
 import { fillName } from '../simulation'
 import { useClassroom } from '../useClassroom'
 import { Chalkboard } from './Chalkboard'
 import { CoachReviewing } from './CoachReviewing'
+import { ConnectionBanner } from './ConnectionBanner'
 import { ControlBar } from './ControlBar'
 import { DeskRow } from './DeskRow'
 import { SessionTopBar } from './SessionTopBar'
@@ -19,13 +22,16 @@ type ClassroomProps = {
   personas: Persona[]
   script: SimScript
   topic: string
-  seats?: Partial<Record<PersonaId, string>>
-  mode: 'voice' | 'text'
+  lesson: Lesson
+  /** False when the teacher types, and no microphone is offered. */
+  microphone: boolean
 }
 
-export function Classroom({ personas, script, topic, seats, mode }: ClassroomProps) {
+export function Classroom({ personas, script, topic, lesson, microphone }: ClassroomProps) {
   const navigate = useNavigate()
-  const room = useClassroom({ personas, script, seats, mode })
+  const { toast } = useToast()
+  const { account } = useRole()
+  const room = useClassroom({ lesson, script })
   const [drawing, setDrawing] = useState(false)
   const [transcriptOpen, setTranscriptOpen] = useState(false)
   const [confirmEnd, setConfirmEnd] = useState(false)
@@ -37,11 +43,12 @@ export function Classroom({ personas, script, topic, seats, mode }: ClassroomPro
     setSeenLine(room.lastLine)
     if (room.lastLine?.move === 'model') setDrawing(true)
   }
-  const ids = [...new Set(Object.values(room.sim.students).flatMap((s) => s.misconceptionId ?? []))]
+  const ids = [...new Set(Object.values(lesson.seats))]
+  const saidSomething = room.turns.some((t) => t.speaker === 'teacher')
 
   const say = room.send
   const move = (m: ClassMove) => {
-    const target = room.sim.students.sabbir.knowledge === 'cleared' ? 'nusrat' : 'sabbir'
+    const target = room.knowledge.sabbir === 'cleared' ? 'nusrat' : 'sabbir'
     const who = personas.find((p) => p.id === target)?.name
     const line = script.moves[m]
     say({
@@ -50,11 +57,21 @@ export function Classroom({ personas, script, topic, seats, mode }: ClassroomPro
       en: fillName(line.en, who?.en ?? ''),
     })
   }
-  const end = () => {
+  const end = async () => {
     setConfirmEnd(false)
+    if (REAL_LESSONS && !saidSomething) return navigate('/app/practise')
     setReviewing(true)
-    saveLiveRun(room.getRun())
-    window.setTimeout(() => navigate(`/app/practise/feedback/${LIVE_SESSION_ID}`), 2000)
+    try {
+      const sessionId = await endLesson(lesson.id, room.getRun())
+      navigate(`/app/practise/feedback/${sessionId}`, { replace: true })
+    } catch (error) {
+      setReviewing(false)
+      toast({
+        tone: 'error',
+        title: 'The lesson could not be ended',
+        description: error instanceof Error ? error.message : undefined,
+      })
+    }
   }
 
   return (
@@ -64,14 +81,15 @@ export function Classroom({ personas, script, topic, seats, mode }: ClassroomPro
           topic={topic}
           misconceptionIds={ids}
           elapsed={room.elapsed}
-          mode={mode}
+          mode={microphone ? 'voice' : 'text'}
           autopilot={room.autopilot}
-          onAutopilot={room.setAutopilot}
+          onAutopilot={account?.isDemo ? room.setAutopilot : undefined}
           transcriptCount={room.turns.length}
           onOpenTranscript={() => setTranscriptOpen(true)}
           onEnd={() => setConfirmEnd(true)}
         />
       </div>
+      <ConnectionBanner connection={room.connection} started={room.turns.length > 0} />
 
       <div className="flex min-h-0 flex-1">
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto outline-none">
@@ -86,7 +104,7 @@ export function Classroom({ personas, script, topic, seats, mode }: ClassroomPro
           <div className="px-3 py-4 lg:px-6">
             <DeskRow
               personas={personas}
-              sim={room.sim}
+              seats={lesson.seats}
               knowledge={room.knowledge}
               bubbles={room.bubbles}
               typing={room.typing}
@@ -110,7 +128,10 @@ export function Classroom({ personas, script, topic, seats, mode }: ClassroomPro
 
       <ControlBar
         listening={room.listening}
-        onMic={room.toggleMic}
+        thinking={room.thinking}
+        disabled={room.connection.state === 'closed'}
+        connected={room.connection.state === 'open'}
+        onMic={microphone ? room.toggleMic : undefined}
         onSend={(text) => say({ bn: text, en: text })}
         onMove={move}
         extra={
@@ -144,22 +165,28 @@ export function Classroom({ personas, script, topic, seats, mode }: ClassroomPro
         open={confirmEnd}
         onClose={() => setConfirmEnd(false)}
         title="End this lesson?"
-        description="The coach will score your lesson against the rubric, quoting what was said."
+        description={
+          REAL_LESSONS && !saidSomething
+            ? 'You have not said anything yet, so there is nothing for the coach to score.'
+            : 'The coach will score your lesson against the rubric, quoting what was said.'
+        }
         footer={
           <>
             <Button variant="outline" onClick={() => setConfirmEnd(false)}>
               Keep teaching
             </Button>
-            <Button variant="danger" onClick={end}>
-              End and get feedback
+            <Button variant="danger" loading={room.thinking} onClick={() => void end()}>
+              {REAL_LESSONS && !saidSomething ? 'Leave' : 'End and get feedback'}
             </Button>
           </>
         }
       >
         <p className="text-sm text-muted-700">
           You taught for {Math.floor(room.elapsed / 60)} min {room.elapsed % 60} s and said{' '}
-          {room.turns.filter((t) => t.speaker === 'teacher').length} things to the class. Nothing
-          leaves this device.
+          {room.turns.filter((t) => t.speaker === 'teacher').length} things to the class.{' '}
+          {REAL_LESSONS
+            ? 'What was said is saved as text. Only you see it, unless you share it.'
+            : 'Nothing leaves this device.'}
         </p>
       </Modal>
 

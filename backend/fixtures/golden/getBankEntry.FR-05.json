@@ -1,0 +1,41 @@
+{
+  "id": "FR-05",
+  "title": {
+    "en": "Compare fractions by the gap",
+    "bn": "লব-হরের পার্থক্য দেখে তুলনা"
+  },
+  "topic": "fractions",
+  "description": "The student looks at how far the numerator is from the denominator. 3/4 and 5/6 are both \"one away\", so they must be equal.",
+  "detectionRule": "Says two fractions with the same numerator-denominator gap are equal, e.g. 3/4 = 5/6 or 2/5 = 4/7.",
+  "exampleItem": "Which is bigger, 3/4 or 5/6?",
+  "exampleWrongAnswer": "They are the same",
+  "exampleCorrectAnswer": "5/6",
+  "aiBehaviour": {
+    "says": {
+      "bn": "দুটোতেই একটা করে টুকরো কম, তাই সমান।",
+      "en": "Both are missing one piece, so they are equal."
+    },
+    "insistsWhen": "The teacher compares only by converting to common denominators without discussing the missing piece size.",
+    "convincedBy": "Seeing that the missing 1/6 is smaller than the missing 1/4, so 5/6 is closer to a whole."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "How big is the missing piece?",
+      "description": "Line up strips for 3/4 and 5/6 and compare the gaps to the end of the whole.",
+      "example": "\"Both are one piece short. Whose missing piece is smaller?\""
+    },
+    {
+      "kind": "number-line",
+      "title": "Distance to 1",
+      "description": "Place both fractions on a number line from 0 to 1 and compare distance to 1.",
+      "example": "\"Which one is closer to a full roti?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 2: Fractions",
+    "learningOutcome": "Compare and order fractions using models and equivalent fractions."
+  },
+  "prevalence": 24
+}

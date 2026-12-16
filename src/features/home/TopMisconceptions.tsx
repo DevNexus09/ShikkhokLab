@@ -1,13 +1,16 @@
 import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useAsync } from '@/lib/useAsync'
-import { getCheckResults } from '@/services/mockApi'
+import { getCheckResults } from '@/services/api'
 import { MisconceptionCard } from './MisconceptionCard'
 
-const TEST_ID = 't-7a-fractions'
+type TopMisconceptionsProps = {
+  testId: string
+  className?: string
+}
 
-export function TopMisconceptions({ className }: { className?: string }) {
-  const { data } = useAsync(() => getCheckResults(TEST_ID), `check:${TEST_ID}`)
+export function TopMisconceptions({ testId, className }: TopMisconceptionsProps) {
+  const { data } = useAsync(() => getCheckResults(testId), `check:${testId}`)
   const total = data?.section.students.length ?? 0
 
   return (
@@ -28,7 +31,7 @@ export function TopMisconceptions({ className }: { className?: string }) {
                   value={row.count}
                   max={total}
                   barLabel={`${row.count} of ${total} students hold this`}
-                  reteachTo={`/app/reteach/${TEST_ID}`}
+                  reteachTo={`/app/reteach/${testId}`}
                 />
               ))
           : [0, 1, 2].map((i) => (

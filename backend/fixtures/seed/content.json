@@ -1,0 +1,841 @@
+{
+  "simScript": {
+    "lines": {
+      "rafi": {
+        "holds": [
+          {
+            "bn": "আরে স্যার, সহজ! ৩ তো ২-এর চেয়ে বড়, তাই ১/৩ বড়!",
+            "en": "Oh Sir, easy! 3 is bigger than 2, so 1/3 is bigger!"
+          },
+          {
+            "bn": "স্যার, যোগ করলেই হয়: ১ যোগ ১ = ২, ২ যোগ ৩ = ৫। দুই-পঞ্চমাংশ!",
+            "en": "Sir, just add them: 1 plus 1 is 2, 2 plus 3 is 5. Two-fifths!"
+          }
+        ],
+        "wavering": [
+          {
+            "bn": "হুম... রুটিটা তো ছোট ছোট টুকরো হয়ে গেল, তাই না?",
+            "en": "Hmm... the roti got cut into smaller pieces, didn’t it?"
+          }
+        ],
+        "breakthrough": [
+          {
+            "bn": "হা হা, ধরা খেয়ে গেলাম! ২ জনে ভাগ করলে টুকরো বড়!",
+            "en": "Ha ha, you caught me! Sharing between 2 gives bigger pieces!"
+          }
+        ],
+        "correct": [
+          {
+            "bn": "১/২ বড়, স্যার! এবার আর ভুল করব না।",
+            "en": "1/2 is bigger, Sir! I won’t get it wrong this time."
+          }
+        ],
+        "joke": [
+          {
+            "bn": "স্যার, রুটির কথা বললে তো খিদে লেগে যায়!",
+            "en": "Sir, talking about roti makes me hungry!"
+          },
+          {
+            "bn": "স্যার, আমি তিন ভাগের সবগুলো টুকরোই নিয়ে নেব!",
+            "en": "Sir, I’ll just take all three pieces!"
+          }
+        ]
+      },
+      "mitu": {
+        "holds": [
+          {
+            "bn": "জি... আমার মনে হয় ভাগগুলো সমান না।",
+            "en": "Yes... I think the parts are not equal."
+          },
+          {
+            "bn": "আমি ঠিক জানি না, স্যার।",
+            "en": "I’m not really sure, Sir."
+          }
+        ],
+        "wavering": [
+          {
+            "bn": "তাহলে ছোট টুকরোটা আসলে এক-তৃতীয়াংশ না, তাই না?",
+            "en": "So the small piece isn’t really one-third, is it?"
+          }
+        ],
+        "breakthrough": [
+          {
+            "bn": "জি স্যার... টুকরোগুলো সমান হলে তবেই এক-তৃতীয়াংশ বলা যায়।",
+            "en": "Yes Sir... only when the pieces are equal can we call it one-third."
+          }
+        ],
+        "correct": [
+          {
+            "bn": "১/২ বড়, স্যার।",
+            "en": "1/2 is bigger, Sir."
+          }
+        ]
+      },
+      "sabbir": {
+        "holds": [
+          {
+            "bn": "৩ বড় সংখ্যা, স্যার। তাই ১/৩ বড়। আমি নিশ্চিত।",
+            "en": "3 is the bigger number, Sir. So 1/3 is bigger. I’m sure."
+          },
+          {
+            "bn": "আমি আবার বলছি, ৩ বড়, তাই ১/৩ বড়।",
+            "en": "I’ll say it again: 3 is bigger, so 1/3 is bigger."
+          }
+        ],
+        "stubborn": [
+          {
+            "bn": "আপনি বলছেন, কিন্তু কেন? আমি তো দেখতে পাচ্ছি না।",
+            "en": "You’re saying so, but why? I can’t see it."
+          }
+        ],
+        "wavering": [
+          {
+            "bn": "হুম... তিন ভাগের টুকরোগুলো ছোট দেখাচ্ছে। কিন্তু ৩ তো বড় সংখ্যা...",
+            "en": "Hmm... the pieces in three do look smaller. But 3 is the bigger number..."
+          }
+        ],
+        "breakthrough": [
+          {
+            "bn": "ওহ! ১/২ আসলে বড়! তিনজনে ভাগ করলে টুকরো ছোট হয়!",
+            "en": "Oh! 1/2 is actually bigger! When three share, the pieces get smaller!"
+          }
+        ],
+        "correct": [
+          {
+            "bn": "নিচের সংখ্যা বড় মানে টুকরো ছোট। তাই ১/২ বড়, ১/৩ ছোট।",
+            "en": "A bigger bottom number means smaller pieces. So 1/2 is bigger than 1/3."
+          }
+        ]
+      },
+      "nusrat": {
+        "holds": [
+          {
+            "bn": "৩/৪ আর ৫/৬ দুটোতেই একটা টুকরো কম, তাই সমান না?",
+            "en": "3/4 and 5/6 are both one piece short, so aren’t they equal?"
+          }
+        ],
+        "why": [
+          {
+            "bn": "কেন, স্যার?",
+            "en": "Why, Sir?"
+          },
+          {
+            "bn": "স্যার, নিয়মটা বুঝলাম, কিন্তু কেন এমন হয়?",
+            "en": "Sir, I understand the rule, but why does it work?"
+          },
+          {
+            "bn": "কিন্তু টুকরো ছোট হলে ভগ্নাংশ ছোট হবে কেন?",
+            "en": "But why does the fraction get smaller when the pieces do?"
+          }
+        ],
+        "wavering": [
+          {
+            "bn": "তাহলে টুকরোর মাপও দেখতে হবে?",
+            "en": "So we have to look at the piece size too?"
+          }
+        ],
+        "breakthrough": [
+          {
+            "bn": "তাহলে আগে টুকরোগুলো একই মাপের করতে হবে, ঠিক? এখন বুঝলাম!",
+            "en": "So first we need the pieces to be the same size, right? Now I get it!"
+          }
+        ],
+        "correct": [
+          {
+            "bn": "১/২ বড়, কারণ ২ ভাগের প্রতিটা টুকরো বড়।",
+            "en": "1/2 is bigger, because each piece of 2 parts is bigger."
+          }
+        ]
+      },
+      "tanvir": {
+        "guess": [
+          {
+            "bn": "উম... ১/৩? না না, ১/২! না...",
+            "en": "Um... 1/3? No no, 1/2! No..."
+          },
+          {
+            "bn": "৩ বড়, তাই ১/৩ মনে হয়...",
+            "en": "3 is bigger, so 1/3 I think..."
+          }
+        ],
+        "repeat": [
+          {
+            "bn": "সরি স্যার, প্রশ্নটা আবার বলবেন?",
+            "en": "Sorry Sir, could you say the question again?"
+          }
+        ],
+        "wavering": [
+          {
+            "bn": "ক্রিকেটে ৬ বলের ৩ বল হলে অর্ধেক ওভার... তাহলে অর্ধেক বেশি?",
+            "en": "In cricket, 3 of 6 balls is half an over... so half is more?"
+          }
+        ],
+        "breakthrough": [
+          {
+            "bn": "ওহ! অর্ধেক ওভার মানে ৩ বল, তৃতীয়াংশ মানে মাত্র ২ বল! ১/২ বড়!",
+            "en": "Oh! Half an over is 3 balls, a third is only 2! 1/2 is bigger!"
+          }
+        ],
+        "correct": [
+          {
+            "bn": "১/২, স্যার। এবার নিশ্চিত।",
+            "en": "1/2, Sir. Sure this time."
+          }
+        ]
+      }
+    },
+    "moves": {
+      "ask-mitu": {
+        "bn": "মিতু, তুমি কী মনে করো? কোনটা বড়?",
+        "en": "Mitu, what do you think? Which is bigger?"
+      },
+      "model": {
+        "bn": "দেখো, একই মাপের দুটো রুটি। একটা ২ ভাগ, আরেকটা ৩ ভাগ।",
+        "en": "Look, two rotis of the same size. One cut into 2, the other into 3."
+      },
+      "counter": {
+        "bn": "যদি একটা রুটি ৩ জনে ভাগ করে, আর একটা ২ জনে, কে বেশি পাবে?",
+        "en": "If 3 people share one roti and 2 share another, who gets more?"
+      },
+      "explain": {
+        "bn": "{name}, তুমি কীভাবে ভাবলে, বুঝিয়ে বলো।",
+        "en": "{name}, explain how you thought about it."
+      },
+      "check": {
+        "bn": "সবাই খাতায় লেখো: ১/২ আর ১/৩, কোনটা বড়?",
+        "en": "Everyone, write in your notebooks: 1/2 or 1/3, which is bigger?"
+      }
+    },
+    "spoken": [
+      {
+        "bn": "আজ আমরা দেখব, ১/২ আর ১/৩ এর মধ্যে কোনটা বড়?",
+        "en": "Today we’ll see: which is bigger, 1/2 or 1/3?"
+      },
+      {
+        "bn": "সাব্বির, তুমি কেন ১/৩ বললে?",
+        "en": "Sabbir, why did you say 1/3?"
+      },
+      {
+        "bn": "তানভীর, তুমি কী বলো?",
+        "en": "Tanvir, what do you say?"
+      },
+      {
+        "bn": "নুসরাত, ভালো প্রশ্ন। চলো ছবি এঁকে দেখি।",
+        "en": "Nusrat, good question. Let’s draw it."
+      }
+    ],
+    "autopilot": [
+      {
+        "at": 1,
+        "bn": "আজ আমরা দেখব, ১/২ আর ১/৩ এর মধ্যে কোনটা বড়?",
+        "en": "Today we’ll see: which is bigger, 1/2 or 1/3?"
+      },
+      {
+        "at": 13,
+        "bn": "সাব্বির, তুমি কী মনে করো?",
+        "en": "Sabbir, what do you think?"
+      },
+      {
+        "at": 24,
+        "move": "model",
+        "bn": "দেখো, একই মাপের দুটো রুটি। একটা ২ ভাগ, আরেকটা ৩ ভাগ।",
+        "en": "Look, two rotis of the same size. One cut into 2, the other into 3."
+      },
+      {
+        "at": 37,
+        "move": "ask-mitu",
+        "bn": "মিতু, তুমি কী মনে করো? কোনটা বড়?",
+        "en": "Mitu, what do you think? Which is bigger?"
+      },
+      {
+        "at": 49,
+        "move": "counter",
+        "bn": "যদি একটা রুটি ৩ জনে ভাগ করে, আর একটা ২ জনে, কে বেশি পাবে?",
+        "en": "If 3 people share one roti and 2 share another, who gets more?"
+      },
+      {
+        "at": 62,
+        "move": "explain",
+        "bn": "সাব্বির, তুমি কীভাবে ভাবলে, বুঝিয়ে বলো।",
+        "en": "Sabbir, explain how you thought about it."
+      },
+      {
+        "at": 74,
+        "move": "model",
+        "bn": "মিতু, এবার রুটির টুকরোগুলো দেখো। সমান তো?",
+        "en": "Mitu, look at the pieces now. Equal, aren’t they?"
+      },
+      {
+        "at": 84,
+        "move": "check",
+        "bn": "সবাই খাতায় লেখো: ১/২ আর ১/৩, কোনটা বড়?",
+        "en": "Everyone, write in your notebooks: 1/2 or 1/3, which is bigger?"
+      }
+    ]
+  },
+  "sathiScripts": [
+    {
+      "id": "still-fr01",
+      "question": "Which students still think 1/3 > 1/2?",
+      "keywords": [
+        "still",
+        "1/3",
+        "1/2",
+        "fr-01",
+        "bigger denominator",
+        "এখনো"
+      ],
+      "teacherOnly": true,
+      "answer": "After the re-check on 1 Dec, 4 of 40 students in 7A still show FR-01 (bigger denominator means bigger fraction). That is down from 14 on the 10 Nov diagnostic.",
+      "students": [
+        "Tomal Hossain",
+        "Lamia Sultana",
+        "Ridoy Sarker",
+        "Rumana Parvin"
+      ],
+      "citations": [
+        {
+          "label": "Re-check, 7A Fractions, 1 Dec",
+          "to": "/app/prove/t-7a-fractions"
+        },
+        {
+          "label": "Check results, 7A Fractions, 10 Nov",
+          "to": "/app/check/t-7a-fractions"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open the re-check",
+          "to": "/app/prove/t-7a-fractions"
+        }
+      ]
+    },
+    {
+      "id": "recheck-7b",
+      "question": "How did Section B do on the re-check?",
+      "keywords": [
+        "section b",
+        "7b",
+        "re-check",
+        "recheck",
+        "পুনঃযাচাই"
+      ],
+      "answer": "7B has not taken the re-check yet (it is marked \"not printed\"), so there is no \"after\" to show. This is where 7B started on the 12 Nov diagnostic:",
+      "table": {
+        "columns": [
+          "Misconception",
+          "Students (of 40)"
+        ],
+        "rows": [
+          [
+            "FR-02 Add numerators and add denominators",
+            "12"
+          ],
+          [
+            "FR-01 Bigger denominator means bigger fraction",
+            "11"
+          ],
+          [
+            "FR-04 Equivalent fractions by adding the same number",
+            "7"
+          ],
+          [
+            "FR-06 Whole number times fraction multiplies top and bottom",
+            "5"
+          ],
+          [
+            "FR-03 Parts do not need to be equal",
+            "4"
+          ],
+          [
+            "FR-05 Compare fractions by the gap",
+            "2"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "label": "Check results, 7B Fractions, 12 Nov",
+          "to": "/app/check/t-7b-fractions"
+        },
+        {
+          "label": "Re-checks",
+          "to": "/app/prove"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Go to re-checks",
+          "to": "/app/prove"
+        }
+      ]
+    },
+    {
+      "id": "why-add-denominators",
+      "question": "Why do students add the denominators, and how do I fix it?",
+      "keywords": [
+        "denominator",
+        "add the",
+        "fix",
+        "হর"
+      ],
+      "answer": "They read a fraction as two separate whole numbers, so they use the rule they already trust: add the tops, add the bottoms. 1/2 + 1/3 = 2/5 looks fine to them because they are not thinking about the size of the pieces.\n\nTo fix it, let the rule break itself first: by their method 1/2 + 1/2 = 2/4, which is still a half, and two halves can't make a half. Then use strips: halves and thirds are different-sized pieces, so cut both into sixths (3/6 + 2/6 = 5/6). Only then name the rule: make the pieces the same size before adding.\n\nIn your classes, 9 students in 7A and 12 in 7B hold FR-02.",
+      "citations": [
+        {
+          "label": "Misconception Bank FR-02",
+          "to": "/app/bank/FR-02"
+        },
+        {
+          "label": "NCTB Class 7, Chapter 2: Fractions"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Practise FR-02",
+          "to": "/app/practise"
+        }
+      ]
+    },
+    {
+      "id": "make-reteach-7b",
+      "question": "Make a Reteach pack for Section B",
+      "keywords": [
+        "make",
+        "create",
+        "reteach pack",
+        "section b",
+        "7b",
+        "বানাও"
+      ],
+      "teacherOnly": true,
+      "answer": "7B's diagnostic on 12 Nov found 4 misconceptions worth grouping: FR-01, FR-02, FR-03 and FR-04.",
+      "confirm": {
+        "prompt": "I will create a Reteach pack for 7B Fractions with 4 groups. Confirm?",
+        "working": "Grouping students and writing the lesson plan…",
+        "done": "Your Reteach pack for 7B Fractions is ready.",
+        "action": {
+          "label": "Open the 7B pack",
+          "to": "/app/reteach/t-7b-fractions"
+        }
+      },
+      "citations": [
+        {
+          "label": "Check results, 7B Fractions, 12 Nov",
+          "to": "/app/check/t-7b-fractions"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "start-practice-decimals",
+      "question": "Start a practice on decimals with a difficult class",
+      "keywords": [
+        "start a practice",
+        "practice on",
+        "difficult",
+        "decimals"
+      ],
+      "teacherOnly": true,
+      "answer": "In 7A the most common decimals misconception is DE-04, \"Multiplying always makes bigger\", so the class will include students who hold it.",
+      "confirm": {
+        "prompt": "I will open a practice on Decimals with a Difficult class: students defend wrong ideas and talk over each other. Confirm?",
+        "working": "Seating five students…",
+        "done": "Your classroom is ready.",
+        "action": {
+          "label": "Enter classroom",
+          "to": "/app/practise/session/new",
+          "state": {
+            "topic": "decimals",
+            "difficulty": "difficult"
+          }
+        }
+      },
+      "citations": [
+        {
+          "label": "Check results, 7A Decimals, 24 Nov",
+          "to": "/app/check/t-7a-decimals"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "school-overview",
+      "question": "How is the school doing on misconceptions?",
+      "keywords": [
+        "school",
+        "overall",
+        "all sections",
+        "principal",
+        "স্কুল"
+      ],
+      "answer": "Green Valley School, Dhaka: 6 teachers, 8 sections and 320 students ran 14 diagnostics this term. On average 68% of misconceptions cleared by the re-check. The most widespread:",
+      "table": {
+        "columns": [
+          "Misconception",
+          "Sections"
+        ],
+        "rows": [
+          [
+            "FR-01 Bigger denominator means bigger fraction",
+            "7"
+          ],
+          [
+            "FR-02 Add numerators and add denominators",
+            "6"
+          ],
+          [
+            "DE-04 Multiplying always makes bigger",
+            "6"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "label": "School overview",
+          "to": "/app/principal"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "reteach-first",
+      "teacherOnly": true,
+      "question": "What should I reteach first in 7A?",
+      "keywords": [
+        "reteach",
+        "first",
+        "priority",
+        "start",
+        "আগে",
+        "কী পড়াব"
+      ],
+      "answer": "Start with FR-01: 14 of 40 students hold it, and it feeds into the others. Then FR-02 (9 students) and FR-03 (6). Your reteach pack already groups them, with a 40-minute plan.",
+      "citations": [
+        {
+          "label": "Check results · 7A Fractions · 10 Nov",
+          "to": "/app/check/t-7a-fractions"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open reteach pack",
+          "to": "/app/reteach/t-7a-fractions"
+        }
+      ]
+    },
+    {
+      "id": "practice-progress",
+      "teacherOnly": true,
+      "question": "How have my practice sessions improved?",
+      "keywords": [
+        "practice",
+        "practise",
+        "score",
+        "improve",
+        "progress",
+        "coach",
+        "অনুশীলন"
+      ],
+      "answer": "Your coach score went 2 → 2.8 → 3.6 → 4.4 over 4 sessions. The biggest gain is inclusion of all students (1 → 4). Your next step from the coach: Give Mitu a chance to explain, not only answer: ask her \"why?\" after a right answer, as you did with Nusrat.",
+      "citations": [
+        {
+          "label": "Session 1 · 2026-11-13",
+          "to": "/app/practise/feedback/ps-01"
+        },
+        {
+          "label": "Session 2 · 2026-11-18",
+          "to": "/app/practise/feedback/ps-02"
+        },
+        {
+          "label": "Session 3 · 2026-11-24",
+          "to": "/app/practise/feedback/ps-03"
+        },
+        {
+          "label": "Session 4 · 2026-11-28",
+          "to": "/app/practise/feedback/ps-04"
+        }
+      ],
+      "actions": [
+        {
+          "label": "See my dashboard",
+          "to": "/app/dashboard"
+        }
+      ]
+    },
+    {
+      "id": "mentor-said",
+      "teacherOnly": true,
+      "question": "What did my mentor say?",
+      "keywords": [
+        "mentor",
+        "sultana",
+        "comment",
+        "feedback",
+        "মেন্টর"
+      ],
+      "answer": "Mrs. Shirin Akter reviewed sessions 2 and 3. Her main points: start with the concrete model instead of rules, use Nusrat-style \"why\" questions as openings, and plan a question for Mitu by name. She called session 3 \"your best yet\". Session 4 is waiting for her review.",
+      "citations": [
+        {
+          "label": "Mentor review · Session 2",
+          "to": "/app/practise/feedback/ps-02"
+        },
+        {
+          "label": "Mentor review · Session 3",
+          "to": "/app/practise/feedback/ps-03"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open session 3 feedback",
+          "to": "/app/practise/feedback/ps-03"
+        }
+      ]
+    },
+    {
+      "id": "explain-fr02",
+      "question": "How do I explain why 1/2 + 1/3 isn't 2/5?",
+      "keywords": [
+        "2/5",
+        "add across",
+        "adding",
+        "addition",
+        "fr-02",
+        "যোগ"
+      ],
+      "answer": "Don't start with the LCM. Ask a student to use their method on 1/2 + 1/2: they get 2/4, which is still a half. Two halves can't make a half. Then ask what size of piece can make both a half and a third (sixths). This worked for Rafi in your session 3 at 00:44.",
+      "citations": [
+        {
+          "label": "FR-02 clearing moves",
+          "to": "/app/bank/FR-02"
+        },
+        {
+          "label": "Session 3 · 00:44",
+          "to": "/app/practise/feedback/ps-03"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Practise FR-02",
+          "to": "/app/practise"
+        }
+      ]
+    },
+    {
+      "id": "quiet-students",
+      "teacherOnly": true,
+      "question": "How do I get quiet students to speak?",
+      "keywords": [
+        "quiet",
+        "shy",
+        "mitu",
+        "silent",
+        "speak",
+        "include",
+        "চুপ"
+      ],
+      "answer": "In your practice, Mitu spoke 0, 0, 4, 1 times across sessions 1 to 4. The change came when you asked her by name with a question she could answer (\"Mitu, is this 1/3?\"). Plan one named question per quiet student before class, and follow a right answer with \"why?\".",
+      "citations": [
+        {
+          "label": "Session 3 · Mitu, by name",
+          "to": "/app/practise/feedback/ps-03"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Start a practice",
+          "to": "/app/practise"
+        }
+      ]
+    },
+    {
+      "id": "decimals-7a",
+      "question": "What is the most common decimals misconception in 7A?",
+      "keywords": [
+        "decimal",
+        "decimals",
+        "দশমিক",
+        "de-"
+      ],
+      "answer": "DE-04, \"Multiplying always makes bigger\": 12 of 40 students. Close behind is DE-01, \"Longer decimal is bigger\" (11). Both come from carrying whole-number habits into decimals.",
+      "citations": [
+        {
+          "label": "Check results · 7A Decimals · 24 Nov",
+          "to": "/app/check/t-7a-decimals"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open decimals results",
+          "to": "/app/check/t-7a-decimals"
+        }
+      ]
+    },
+    {
+      "id": "compare-7b",
+      "question": "How does 7B compare with 7A on fractions?",
+      "keywords": [
+        "7b",
+        "compare",
+        "section b",
+        "difference",
+        "তুলনা"
+      ],
+      "answer": "7B shows less FR-01 (11 vs 14) but more FR-02 (12 vs 9) and FR-04 (7 vs 5). So in 7B, start with \"add across\" rather than comparing.",
+      "citations": [
+        {
+          "label": "Check results · 7A Fractions",
+          "to": "/app/check/t-7a-fractions"
+        },
+        {
+          "label": "Check results · 7B Fractions",
+          "to": "/app/check/t-7b-fractions"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open 7B results",
+          "to": "/app/check/t-7b-fractions"
+        }
+      ]
+    },
+    {
+      "id": "unmatched",
+      "teacherOnly": true,
+      "question": "What are the unnamed answer clusters?",
+      "keywords": [
+        "unmatched",
+        "cluster",
+        "unnamed",
+        "new pattern",
+        "1/6",
+        "2/15"
+      ],
+      "answer": "Two patterns in 7A Fractions do not match anything in the bank yet: 4 students wrote \"1/6\" for Q2 (multiplied instead of adding: 1×1 over 2×3); 3 students wrote \"2/15\" for Q9 (multiplied only the denominator by 3). Naming them adds them to your school's bank.",
+      "citations": [
+        {
+          "label": "Check results · 7A Fractions",
+          "to": "/app/check/t-7a-fractions"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Review clusters",
+          "to": "/app/check/t-7a-fractions"
+        }
+      ]
+    },
+    {
+      "id": "photos",
+      "question": "How do I take good photos of answer sheets?",
+      "keywords": [
+        "photo",
+        "camera",
+        "picture",
+        "upload",
+        "blurry",
+        "ছবি"
+      ],
+      "answer": "Lay the sheets flat on a desk near a window, hold the phone straight above, and fit the whole sheet including the QR corner. One sheet per photo. Blurry or tilted sheets are flagged as \"low confidence\" for you to check.",
+      "citations": [
+        {
+          "label": "Help: photographing sheets"
+        }
+      ],
+      "actions": [
+        {
+          "label": "New diagnostic",
+          "to": "/app/check/new"
+        }
+      ]
+    },
+    {
+      "id": "share-mentor",
+      "question": "How do I share a session with my mentor?",
+      "keywords": [
+        "share",
+        "send",
+        "with my mentor",
+        "শেয়ার"
+      ],
+      "answer": "Open the session feedback and choose \"Share with mentor\". Your mentor sees the replay, the coach scores and the key moments, and can comment at any timestamp. Nothing is shared with the principal.",
+      "citations": [
+        {
+          "label": "Help: mentor review"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open latest feedback",
+          "to": "/app/practise/feedback/ps-04"
+        }
+      ]
+    }
+  ],
+  "sathiFallback": "I don't know. This isn't in your class data, the bank or the help pages.",
+  "sathiPrincipalOnly": "Principals see school-level figures only.",
+  "sathiSuggested": [
+    "still-fr01",
+    "recheck-7b",
+    "why-add-denominators",
+    "make-reteach-7b",
+    "start-practice-decimals",
+    "share-mentor"
+  ],
+  "sathiSuggestedPrincipal": [
+    "school-overview",
+    "recheck-7b",
+    "why-add-denominators"
+  ],
+  "helpSnippets": [
+    {
+      "id": "help-photos",
+      "title": "Photographing answer sheets",
+      "body": "Flat, well lit, phone straight above, one sheet per photo. Low-confidence reads are flagged for you to confirm.",
+      "keywords": [
+        "photo",
+        "camera",
+        "upload"
+      ]
+    },
+    {
+      "id": "help-print",
+      "title": "Printing the diagnostic",
+      "body": "Each diagnostic is one A4 page with 10 questions and a roll-number box. Print one per student.",
+      "keywords": [
+        "print",
+        "sheet",
+        "a4"
+      ]
+    },
+    {
+      "id": "help-recheck",
+      "title": "Running a re-check",
+      "body": "A re-check is 5 questions targeting the misconceptions you retaught. Run it a few days after your reteach lesson.",
+      "keywords": [
+        "recheck",
+        "re-check",
+        "prove"
+      ]
+    },
+    {
+      "id": "help-mentor",
+      "title": "Mentor review",
+      "body": "Share a practice replay with your mentor. They can comment at timestamps and adjust the coach score.",
+      "keywords": [
+        "mentor",
+        "share",
+        "review"
+      ]
+    },
+    {
+      "id": "help-privacy",
+      "title": "Who sees what",
+      "body": "Your principal sees school-wide numbers only. Practice sessions are private unless you share them with your mentor.",
+      "keywords": [
+        "privacy",
+        "principal",
+        "private"
+      ]
+    }
+  ]
+}

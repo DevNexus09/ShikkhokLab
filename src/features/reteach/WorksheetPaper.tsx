@@ -30,6 +30,7 @@ function Question({
         {showAnswers ? (
           <p className="rounded bg-success-50 px-2 py-1 text-sm font-semibold text-success-700">
             Answer: <MathText text={item.answer} variant="inline" />
+            {item.needsReview && ' (not checked yet)'}
           </p>
         ) : (
           <div aria-hidden="true" className="h-10 border-b border-dashed border-muted-400" />

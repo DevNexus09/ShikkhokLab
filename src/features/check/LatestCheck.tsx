@@ -73,7 +73,7 @@ export function LatestCheck({ test }: { test: TestSummary }) {
               text="Groups, activities and worksheets"
             />
             <NextStep
-              to={test.hasRecheck ? `/app/prove/${test.id}` : '/app/prove'}
+              to={test.hasRecheck ? `/app/prove/${test.id}` : `/app/prove?test=${test.id}`}
               icon={<TrendingUp />}
               title={test.hasRecheck ? 'See the re-check' : 'Plan a re-check'}
               text={

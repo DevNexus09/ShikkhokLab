@@ -1,16 +1,12 @@
-import { useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Navigate, useParams } from 'react-router-dom'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Classroom } from '@/features/practise/classroom/Classroom'
+import { MicrophoneGate } from '@/features/practise/classroom/MicrophoneGate'
+import { releaseMicrophone } from '@/lib/microphone'
 import { useAsync } from '@/lib/useAsync'
-import { getPersonas, getSimScript } from '@/services/mockApi'
-import type { PersonaId, Topic } from '@/types'
-
-/** Router state sent by "Enter classroom" on the practice hub; all optional for deep links. */
-type Launch = {
-  topic?: Topic
-  seats?: Partial<Record<PersonaId, string>>
-  mode?: 'voice' | 'text'
-}
+import { getLesson, getPersonas, getSimScript, REAL_LESSONS } from '@/services/api'
+import type { Topic } from '@/types'
 
 const TOPIC: Record<Topic, string> = {
   fractions: 'Fractions: which is bigger, 1/2 or 1/3?',
@@ -19,10 +15,12 @@ const TOPIC: Record<Topic, string> = {
 }
 
 export function ClassroomPage() {
-  const launch = (useLocation().state ?? {}) as Launch
+  const { id = '' } = useParams()
+  const [speaks, setSpeaks] = useState<boolean>()
+  useEffect(() => releaseMicrophone, [])
   const { data, error, reload } = useAsync(
-    () => Promise.all([getPersonas(), getSimScript()]),
-    'classroom',
+    () => Promise.all([getPersonas(), getSimScript(), getLesson(id)]),
+    `classroom:${id}`,
   )
 
   if (error)
@@ -52,14 +50,18 @@ export function ClassroomPage() {
       </div>
     )
 
-  const [personas, script] = data
+  const [personas, script, lesson] = data
+  if (lesson.coachStatus !== 'live')
+    return <Navigate to={`/app/practise/feedback/${lesson.id}`} replace />
+  if (REAL_LESSONS && lesson.mode === 'voice' && speaks === undefined)
+    return <MicrophoneGate onVoice={() => setSpeaks(true)} onType={() => setSpeaks(false)} />
   return (
     <Classroom
       personas={personas}
       script={script}
-      topic={TOPIC[launch.topic ?? 'fractions']}
-      seats={launch.seats}
-      mode={launch.mode ?? 'voice'}
+      topic={TOPIC[lesson.topic]}
+      lesson={lesson}
+      microphone={speaks ?? (!REAL_LESSONS || lesson.mode === 'voice')}
     />
   )
 }

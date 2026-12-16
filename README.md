@@ -12,16 +12,31 @@ on student misconceptions:
 Supporting screens: Reteach pack, Mentor review, Shikkhok Sathi assistant, Teacher and Principal
 dashboards, and a shared Misconception Bank.
 
-> **This is a frontend-only clickable mockup with sample data.** There is no backend, no database
-> and no network calls. Every name, class, score and answer sheet is made up.
+> **The app still runs on sample data.** Every name, class, score and answer sheet is made up. A real
+> backend is being built phase by phase (see [docs/PRODUCTION_PLAN.md](docs/PRODUCTION_PLAN.md)). It
+> now serves every screen from a database, with real accounts, roles and school setup (run the
+> frontend with `VITE_API_MODE=http`). Running the pilot: [docs/pilot](docs/pilot/README.md).
 
-## AI behaviour is simulated
+## What is simulated
 
-Reading answer sheets, the AI students' replies, the coach's scores and Shikkhok Sathi's answers
-are all **scripted, deterministic mock responses** played back on timers. Nothing is computed by
-an AI model, no AI, speech or vision API is called, and no SDK for one is installed. Uploads and
-camera captures stay on the device as local previews (`URL.createObjectURL`). The microphone
-button is an animation only and never asks for microphone permission.
+In the offline demo everything is: reading answer sheets, the AI students' replies, the coach's scores
+and Shikkhok Sathi's answers are **scripted mock responses**, and photos stay on the device.
+
+With the backend, answer sheets are printed, photographed and read for real: code straightens the
+photo and cuts out the answer boxes, Claude copies what is written in them, and code grades the
+answers and finds the misconceptions. With `LLM_MODE=fake` (the default on a developer's machine)
+Claude is replaced by made-up answers.
+
+Rehearsals are live too: the teacher speaks Bangla (Google turns it into text) or types, Claude plays
+the five students within rules that plain code enforces, and a coach marks the lesson with quotes that
+are checked against the transcript. With `LLM_MODE=fake` the scripted class and a sample coach answer;
+without `GOOGLE_APPLICATION_CREDENTIALS_JSON` every spoken line is "heard" as the same sentence and the
+students are silent.
+
+Reteach packs are written by Claude and checked by code, which also decides the groups. Re-checks are
+read like any other test and compared with it. In a real school, Sathi answers from that school's data;
+in the sample school it stays scripted, and the sample school's principal figures are made up. Claude
+never gets a student's name.
 
 ## Tech stack
 
@@ -38,8 +53,39 @@ npm run dev        # http://localhost:5173
 npm run build      # type-check and production build into dist/
 npm run preview    # serve the production build
 npm run lint
+npm test           # unit tests (Vitest)
+npm run test:e2e   # end-to-end tests of the demo path (Playwright; run `npx playwright install chromium` once)
+npm run golden     # re-export the golden fixtures the backend must match
 npm run screenshots  # after a build: responsive screenshots + overflow check into ./screenshots
 ```
+
+### Backend (in progress)
+
+Python 3.13 + FastAPI in `backend/`, managed with [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd backend
+cp .env.example .env   # then set DATABASE_URL to a local Postgres
+uv sync
+uv run pytest          # tests; set TEST_DATABASE_URL to also run the database tests
+uv run ruff check . && uv run mypy
+uv run alembic upgrade head
+uv run python -m app.db.seed --reset   # load the demo school (local and CI only)
+uv run python -m app.jobs.schools daily   # erase closed schools and expired codes; refresh dashboard figures
+uv run python -m app.jobs.schools add-admin USER_ID   # let a person open /app/admin
+uv run uvicorn --factory app.main:create_app --reload   # http://localhost:8000/api/v1/health
+```
+
+Then, from the project root, `VITE_API_MODE=http npm run dev` runs the app against this API (the dev
+server forwards `/api` to port 8000, or to `API_PORT`). Without `VITE_API_MODE` the app uses the offline mock.
+API documentation: http://localhost:8000/docs. After changing a response schema, run
+`npm run api:types` to regenerate the frontend's API types.
+
+Or run Postgres and the API together with `docker compose up --build`. AI calls replay recorded
+responses by default (`LLM_MODE=fake`), so tests never spend money. To check the live Claude
+connection once, set `ANTHROPIC_API_KEY` and run `LLM_MODE=record uv run python -m app.ai.smoke`.
+`LLM_MODE=real uv run python -m app.ai.eval_classroom` measures the AI students (about 120 paid calls);
+`app.ai.eval_reteach FOLDER` and `app.ai.eval_sathi` do the same for reteach packs and Sathi.
 
 Deploys as a static site. `vercel.json` rewrites every path to `/index.html` so deep links work.
 
@@ -65,6 +111,10 @@ src/
   context/              Role, Language and Toast providers
 public/                 Favicon and Open Graph image
 scripts/screenshots.mjs Responsive audit script (Playwright)
+scripts/export-golden.ts Writes mockApi outputs to backend/fixtures/golden/
+e2e/                    Playwright end-to-end specs
+backend/                FastAPI app, Alembic migrations, tests, golden fixtures
+.github/workflows/      CI (web, api, docker image, e2e, security) and staging deploy
 ```
 
 ## Routes and screens
@@ -128,6 +178,15 @@ Development dependencies:
 | `globals`                     | Browser global names for ESLint                      |
 | `prettier`                    | Code formatting                                      |
 | `playwright`                  | Headless browser for the responsive screenshot audit |
+| `@playwright/test`            | End-to-end test runner                               |
+| `@axe-core/playwright`        | Accessibility checks inside the end-to-end tests     |
+| `vitest`                      | Unit test runner                                     |
+| `@vitest/coverage-v8`         | Unit test coverage                                   |
+| `jsdom`                       | Browser-like environment for unit tests              |
+| `@testing-library/react`      | Renders components and hooks in unit tests           |
+| `@testing-library/jest-dom`   | DOM matchers for unit tests                          |
+| `@testing-library/user-event` | Simulates typing and clicks in unit tests            |
+| `tsx`                         | Runs the golden export script                        |
 
 Other resources: fonts (Bricolage Grotesque, Hind Siliguri, Kalam) are loaded from Google Fonts.
 The app was built with help from Claude Code (Anthropic) as a coding assistant.

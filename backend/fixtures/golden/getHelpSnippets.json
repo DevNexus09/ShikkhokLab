@@ -1,0 +1,52 @@
+[
+  {
+    "id": "help-photos",
+    "title": "Photographing answer sheets",
+    "body": "Flat, well lit, phone straight above, one sheet per photo. Low-confidence reads are flagged for you to confirm.",
+    "keywords": [
+      "photo",
+      "camera",
+      "upload"
+    ]
+  },
+  {
+    "id": "help-print",
+    "title": "Printing the diagnostic",
+    "body": "Each diagnostic is one A4 page with 10 questions and a roll-number box. Print one per student.",
+    "keywords": [
+      "print",
+      "sheet",
+      "a4"
+    ]
+  },
+  {
+    "id": "help-recheck",
+    "title": "Running a re-check",
+    "body": "A re-check is 5 questions targeting the misconceptions you retaught. Run it a few days after your reteach lesson.",
+    "keywords": [
+      "recheck",
+      "re-check",
+      "prove"
+    ]
+  },
+  {
+    "id": "help-mentor",
+    "title": "Mentor review",
+    "body": "Share a practice replay with your mentor. They can comment at timestamps and adjust the coach score.",
+    "keywords": [
+      "mentor",
+      "share",
+      "review"
+    ]
+  },
+  {
+    "id": "help-privacy",
+    "title": "Who sees what",
+    "body": "Your principal sees school-wide numbers only. Practice sessions are private unless you share them with your mentor.",
+    "keywords": [
+      "privacy",
+      "principal",
+      "private"
+    ]
+  }
+]

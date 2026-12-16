@@ -2,12 +2,19 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Logo } from '@/components/layout/Logo'
 import { Button } from '@/components/ui/Button'
+import { ErrorState } from '@/components/ui/ErrorState'
+import { Skeleton } from '@/components/ui/Skeleton'
 import { Stepper } from '@/components/ui/Stepper'
 import { useRole } from '@/context/useRole'
+import { FormError } from '@/features/login/FormError'
+import { useSubmit } from '@/features/login/useSubmit'
 import { AboutStep } from '@/features/onboarding/AboutStep'
 import { ClassesStep } from '@/features/onboarding/ClassesStep'
+import { InvitationChoice } from '@/features/onboarding/InvitationChoice'
 import { FinishCelebration } from '@/features/onboarding/FinishCelebration'
 import { TopicsStep } from '@/features/onboarding/TopicsStep'
+import { useAsync } from '@/lib/useAsync'
+import { completeOnboarding, getMyInvites } from '@/services/api'
 import type { OnboardingDraft } from '@/types'
 
 const STEPS = ['About you', 'Your classes', 'Topics']
@@ -20,27 +27,32 @@ const INTROS = [
 function stepError(step: number, d: OnboardingDraft): string | undefined {
   if (step === 0 && !d.school.trim()) return 'Enter your school name.'
   if (step === 1 && d.classes.length === 0 && !d.noClassYet)
-    return d.role === 'newTeacher'
+    return d.role !== 'teacher'
       ? 'Add a class, or tick "I don\'t have a class yet".'
       : 'Add at least one class.'
   if (step === 2 && d.topics.length === 0) return 'Choose at least one topic.'
 }
 
 export function OnboardingPage() {
-  const { role, setRole } = useRole()
+  const { account, role, setAccount } = useRole()
   const [step, setStep] = useState(0)
   const [done, setDone] = useState(false)
+  const [ownSchool, setOwnSchool] = useState(Boolean(account?.onboarded))
+  const invites = useAsync(getMyInvites, 'my-invites')
+  const choosing = !ownSchool && !done && (invites.loading || Boolean(invites.data?.length))
   const [showError, setShowError] = useState(false)
   const [draft, setDraft] = useState<OnboardingDraft>({
     role,
-    school: '',
+    school: account?.onboarded ? '' : (account?.school ?? ''),
     years: role === 'newTeacher' ? '0' : '3-5',
     classes: [],
     noClassYet: false,
     topics: ['fractions'],
+    consentSignedBy: '',
   })
   const headingRef = useRef<HTMLHeadingElement>(null)
 
+  const { busy, error: saveError, run } = useSubmit()
   const error = showError ? stepError(step, draft) : undefined
   const update = (patch: Partial<OnboardingDraft>) => setDraft((d) => ({ ...d, ...patch }))
 
@@ -53,8 +65,10 @@ export function OnboardingPage() {
   function onNext() {
     if (stepError(step, draft)) return setShowError(true)
     if (step < STEPS.length - 1) return go(step + 1)
-    setRole(draft.role)
-    setDone(true)
+    void run(async () => {
+      setAccount(await completeOnboarding(draft))
+      setDone(true)
+    })
   }
 
   return (
@@ -70,6 +84,18 @@ export function OnboardingPage() {
       >
         {done ? (
           <FinishCelebration />
+        ) : invites.error && !ownSchool ? (
+          <ErrorState error={invites.error} onRetry={invites.reload} />
+        ) : choosing ? (
+          invites.data ? (
+            <InvitationChoice
+              invites={invites.data}
+              onJoined={() => setDone(true)}
+              onOwnSchool={() => setOwnSchool(true)}
+            />
+          ) : (
+            <Skeleton className="h-64" />
+          )
         ) : (
           <>
             <Stepper steps={STEPS} current={step} label="Onboarding progress" />
@@ -84,11 +110,14 @@ export function OnboardingPage() {
             {step === 0 && <AboutStep draft={draft} update={update} error={error} />}
             {step === 1 && <ClassesStep draft={draft} update={update} error={error} />}
             {step === 2 && <TopicsStep draft={draft} update={update} error={error} />}
+            <div className="mt-6">
+              <FormError>{saveError}</FormError>
+            </div>
           </>
         )}
       </main>
 
-      {!done && (
+      {!done && !choosing && (ownSchool || !invites.error) && (
         <footer className="sticky bottom-0 border-t border-line bg-white/95 px-4 py-3 backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:pb-10">
           <div className="mx-auto flex max-w-3xl justify-between gap-3 sm:px-8">
             <Button
@@ -101,6 +130,7 @@ export function OnboardingPage() {
             </Button>
             <Button
               onClick={onNext}
+              loading={busy}
               iconRight={
                 step === STEPS.length - 1 ? (
                   <Check aria-hidden="true" />

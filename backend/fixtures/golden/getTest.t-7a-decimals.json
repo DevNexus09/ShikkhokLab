@@ -1,0 +1,3715 @@
+{
+  "id": "t-7a-decimals",
+  "title": "Decimals diagnostic",
+  "topic": "decimals",
+  "sectionId": "7A",
+  "date": "2026-11-24",
+  "status": "completed",
+  "sheetsUploaded": 40,
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "Which is bigger, 0.25 or 0.5?",
+      "promptBn": "০.২৫ আর ০.৫-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "0.5",
+      "predicted": [
+        {
+          "misconceptionId": "DE-01",
+          "answer": "0.25"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "prompt": "Which is bigger, 0.4 or 0.45?",
+      "promptBn": "০.৪ আর ০.৪৫-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "0.45",
+      "predicted": [
+        {
+          "misconceptionId": "DE-02",
+          "answer": "0.4"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "prompt": "0.3 × 10 = ?",
+      "promptBn": "০.৩ × ১০ = ?",
+      "correctAnswer": "3",
+      "predicted": [
+        {
+          "misconceptionId": "DE-03",
+          "answer": "0.30"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "prompt": "Is 12 × 0.5 more or less than 12?",
+      "promptBn": "১২ × ০.৫ কি ১২-এর চেয়ে বেশি না কম?",
+      "correctAnswer": "Less",
+      "predicted": [
+        {
+          "misconceptionId": "DE-04",
+          "answer": "More"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "prompt": "0.9 + 0.3 = ?",
+      "promptBn": "০.৯ + ০.৩ = ?",
+      "correctAnswer": "1.2",
+      "predicted": [
+        {
+          "misconceptionId": "DE-05",
+          "answer": "0.12"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "prompt": "Write in order, smallest first: 0.7, 0.65, 0.072",
+      "promptBn": "ছোট থেকে বড় ক্রমে লেখো: ০.৭, ০.৬৫, ০.০৭২",
+      "correctAnswer": "0.072, 0.65, 0.7",
+      "predicted": [
+        {
+          "misconceptionId": "DE-01",
+          "answer": "0.7, 0.65, 0.072"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "prompt": "2.5 × 10 = ?",
+      "promptBn": "২.৫ × ১০ = ?",
+      "correctAnswer": "25",
+      "predicted": [
+        {
+          "misconceptionId": "DE-03",
+          "answer": "2.50"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "prompt": "20 ÷ 0.5 = ?",
+      "promptBn": "২০ ÷ ০.৫ = ?",
+      "correctAnswer": "40",
+      "predicted": [
+        {
+          "misconceptionId": "DE-04",
+          "answer": "10"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "prompt": "2.5 + 1.7 = ?",
+      "promptBn": "২.৫ + ১.৭ = ?",
+      "correctAnswer": "4.2",
+      "predicted": [
+        {
+          "misconceptionId": "DE-05",
+          "answer": "3.12"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "prompt": "Which is bigger, 0.8 or 0.75?",
+      "promptBn": "০.৮ আর ০.৭৫-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "0.8",
+      "predicted": [
+        {
+          "misconceptionId": "DE-01",
+          "answer": "0.75"
+        }
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "studentId": "7A-01",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 3,
+      "answer": "0.30",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 6,
+      "answer": "0.65, 0.072, 0.7",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 7,
+      "answer": "2.50",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 5,
+      "answer": "0.12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 9,
+      "answer": "3.12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 2,
+      "answer": "0.4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 3,
+      "answer": "0.30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 7,
+      "answer": "2.50",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 8,
+      "answer": "400",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 3,
+      "answer": "0.03",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 3,
+      "answer": "0.30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 7,
+      "answer": "2.50",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 3,
+      "answer": "0.03",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 3,
+      "answer": "30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 5,
+      "answer": "0.12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 9,
+      "answer": "3.12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 7,
+      "answer": "250",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 3,
+      "answer": "0.30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 7,
+      "answer": "2.50",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 2,
+      "answer": "0.4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 9,
+      "answer": "4.12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 3,
+      "answer": "30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 5,
+      "answer": "0.12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 9,
+      "answer": "3.12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 3,
+      "answer": "0.03",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 2,
+      "answer": "0.4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 3,
+      "answer": "0.30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 7,
+      "answer": "2.50",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 5,
+      "answer": "0.13",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 3,
+      "answer": "0.30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 7,
+      "answer": "2.50",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 2,
+      "answer": "0.4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 3,
+      "answer": "0.30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 7,
+      "answer": "2.50",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 8,
+      "answer": "400",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 1,
+      "answer": "0.25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 6,
+      "answer": "0.7, 0.65, 0.072",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 8,
+      "answer": "400",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 10,
+      "answer": "0.75",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 3,
+      "answer": "0.30",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 7,
+      "answer": "2.50",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 8,
+      "answer": "40",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 4,
+      "answer": "More",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 8,
+      "answer": "10",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 2,
+      "answer": "0.4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 5,
+      "answer": "1.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 8,
+      "answer": "400",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 9,
+      "answer": "4.2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 1,
+      "answer": "0.5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 2,
+      "answer": "0.45",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 3,
+      "answer": "3",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 4,
+      "answer": "Less",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 5,
+      "answer": "0.12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 6,
+      "answer": "0.072, 0.65, 0.7",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 7,
+      "answer": "25",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 8,
+      "answer": "400",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 9,
+      "answer": "3.12",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 10,
+      "answer": "0.8",
+      "correct": true,
+      "confidence": "high"
+    }
+  ],
+  "matches": [
+    {
+      "studentId": "7A-01",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-02",
+      "misconceptionId": "DE-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 3,
+          "studentAnswer": "0.30",
+          "predictedAnswer": "0.30"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "2.50",
+          "predictedAnswer": "2.50"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-02",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-04",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-05",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-05",
+      "misconceptionId": "DE-05",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "0.12",
+          "predictedAnswer": "0.12"
+        },
+        {
+          "questionNumber": 9,
+          "studentAnswer": "3.12",
+          "predictedAnswer": "3.12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-07",
+      "misconceptionId": "DE-02",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "0.4",
+          "predictedAnswer": "0.4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-08",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-09",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-09",
+      "misconceptionId": "DE-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 3,
+          "studentAnswer": "0.30",
+          "predictedAnswer": "0.30"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "2.50",
+          "predictedAnswer": "2.50"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-12",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-13",
+      "misconceptionId": "DE-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 3,
+          "studentAnswer": "0.30",
+          "predictedAnswer": "0.30"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "2.50",
+          "predictedAnswer": "2.50"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-13",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-15",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-16",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-16",
+      "misconceptionId": "DE-05",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "0.12",
+          "predictedAnswer": "0.12"
+        },
+        {
+          "questionNumber": 9,
+          "studentAnswer": "3.12",
+          "predictedAnswer": "3.12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-17",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-18",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-18",
+      "misconceptionId": "DE-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 3,
+          "studentAnswer": "0.30",
+          "predictedAnswer": "0.30"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "2.50",
+          "predictedAnswer": "2.50"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-20",
+      "misconceptionId": "DE-02",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "0.4",
+          "predictedAnswer": "0.4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-21",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-22",
+      "misconceptionId": "DE-05",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "0.12",
+          "predictedAnswer": "0.12"
+        },
+        {
+          "questionNumber": 9,
+          "studentAnswer": "3.12",
+          "predictedAnswer": "3.12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-24",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-25",
+      "misconceptionId": "DE-02",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "0.4",
+          "predictedAnswer": "0.4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-26",
+      "misconceptionId": "DE-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 3,
+          "studentAnswer": "0.30",
+          "predictedAnswer": "0.30"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "2.50",
+          "predictedAnswer": "2.50"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-26",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-27",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-29",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-30",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-30",
+      "misconceptionId": "DE-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 3,
+          "studentAnswer": "0.30",
+          "predictedAnswer": "0.30"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "2.50",
+          "predictedAnswer": "2.50"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-31",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-32",
+      "misconceptionId": "DE-02",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "0.4",
+          "predictedAnswer": "0.4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-33",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-34",
+      "misconceptionId": "DE-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 3,
+          "studentAnswer": "0.30",
+          "predictedAnswer": "0.30"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "2.50",
+          "predictedAnswer": "2.50"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-35",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-36",
+      "misconceptionId": "DE-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "0.25",
+          "predictedAnswer": "0.25"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "0.7, 0.65, 0.072",
+          "predictedAnswer": "0.7, 0.65, 0.072"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "0.75",
+          "predictedAnswer": "0.75"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-37",
+      "misconceptionId": "DE-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 3,
+          "studentAnswer": "0.30",
+          "predictedAnswer": "0.30"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "2.50",
+          "predictedAnswer": "2.50"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-38",
+      "misconceptionId": "DE-04",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "More",
+          "predictedAnswer": "More"
+        },
+        {
+          "questionNumber": 8,
+          "studentAnswer": "10",
+          "predictedAnswer": "10"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-39",
+      "misconceptionId": "DE-02",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "0.4",
+          "predictedAnswer": "0.4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-40",
+      "misconceptionId": "DE-05",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "0.12",
+          "predictedAnswer": "0.12"
+        },
+        {
+          "questionNumber": 9,
+          "studentAnswer": "3.12",
+          "predictedAnswer": "3.12"
+        }
+      ]
+    }
+  ],
+  "lowConfidence": [
+    {
+      "studentId": "7A-02",
+      "questionNumber": 3,
+      "readAs": "0.30",
+      "alternatives": [
+        "3.0"
+      ],
+      "reason": "Decimal point is very faint."
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 10,
+      "readAs": "0.75",
+      "alternatives": [
+        "0.78"
+      ],
+      "reason": "Last digit unclear."
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 1,
+      "readAs": "0.25",
+      "alternatives": [
+        "0.5"
+      ],
+      "reason": "Both options circled."
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 4,
+      "readAs": "More",
+      "alternatives": [
+        "Less"
+      ],
+      "reason": "Word partly erased and rewritten."
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 6,
+      "readAs": "0.7, 0.65, 0.072",
+      "alternatives": [
+        "0.072, 0.65, 0.7"
+      ],
+      "reason": "Numbers written across two lines."
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 9,
+      "readAs": "3.12",
+      "alternatives": [
+        "4.2"
+      ],
+      "reason": "Answer written over the working."
+    }
+  ],
+  "unmatchedClusters": [
+    {
+      "id": "uc-7a-de-1",
+      "questionNumber": 3,
+      "answer": "0.03",
+      "studentIds": [
+        "7A-11",
+        "7A-14",
+        "7A-24"
+      ],
+      "note": "Moved the decimal point left instead of right for × 10.",
+      "suggestedName": "Moves the decimal point the wrong way"
+    }
+  ]
+}

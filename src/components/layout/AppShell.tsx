@@ -2,6 +2,7 @@ import { Info, X } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
+import { useRole } from '@/context/useRole'
 import { SathiPopup } from '@/features/sathi/SathiPopup'
 import { MobileNav } from './MobileNav'
 import { RouteFallback } from './RootLayout'
@@ -12,6 +13,7 @@ import type { ShellContext } from './useShell'
 /** Layout for every /app/* route. */
 export function AppShell() {
   const { t } = useLanguage()
+  const { account } = useRole()
   const { pathname } = useLocation()
   const [railExpanded, setRailExpanded] = useState(false)
   const [sathiOpen, setSathiOpen] = useState(false)
@@ -35,7 +37,7 @@ export function AppShell() {
       )}
 
       <div className="flex min-h-dvh flex-col md:pl-18">
-        {bannerOpen && (
+        {bannerOpen && account?.isDemo && (
           <div className="flex items-center gap-2 border-b border-accent-200 bg-accent-50 py-0.5 pr-1 pl-4 text-xs text-accent-900 sm:pl-6 lg:pl-8">
             <Info aria-hidden="true" className="size-3.5 shrink-0" />
             <p className="min-w-0 flex-1">{t('shell.banner')}</p>
@@ -57,7 +59,7 @@ export function AppShell() {
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] outline-none sm:px-6 md:pb-24 lg:px-8"
+          className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-[calc(9.5rem+env(safe-area-inset-bottom))] outline-none sm:px-6 md:pb-24 lg:px-8"
         >
           <div key={pathname} className="animate-fade-in">
             <Suspense fallback={<RouteFallback />}>

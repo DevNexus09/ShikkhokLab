@@ -1,7 +1,7 @@
 import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useAsync } from '@/lib/useAsync'
-import { getBank } from '@/services/mockApi'
+import { getBank } from '@/services/api'
 import { MisconceptionCard } from './MisconceptionCard'
 
 export function PracticeScenarios({ className }: { className?: string }) {

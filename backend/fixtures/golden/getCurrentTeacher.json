@@ -1,0 +1,14 @@
+{
+  "id": "tch-ashish",
+  "name": "Ashish Roy",
+  "nameBn": "আশীষ রায়",
+  "role": "teacher",
+  "school": "Green Valley School, Dhaka",
+  "subject": "Mathematics",
+  "yearsTeaching": 2,
+  "sectionIds": [
+    "7A",
+    "7B"
+  ],
+  "mentorId": "tch-shirin"
+}

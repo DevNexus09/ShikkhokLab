@@ -1,18 +1,15 @@
 import { Keyboard, Mic } from 'lucide-react'
-import { useState } from 'react'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { Select } from '@/components/ui/Select'
 import { Switch } from '@/components/ui/Switch'
 import { useLanguage } from '@/context/useLanguage'
-import type { Lang } from '@/types'
+import type { Lang, Preferences } from '@/types'
+import { usePreferences } from './useSaveAccount'
 
-// shortcut: preferences other than language live in local state and reset on reload; fine for the demo
 export function PreferencesSection() {
   const { lang, setLang } = useLanguage()
-  const [mode, setMode] = useState<'voice' | 'text'>('voice')
-  const [classSize, setClassSize] = useState('5')
-  const [captions, setCaptions] = useState(true)
+  const { preferences, set } = usePreferences()
+  if (!preferences) return null
 
   return (
     <Card id="preferences">
@@ -29,47 +26,34 @@ export function PreferencesSection() {
         />
         <SegmentedControl
           label="Default practice mode"
-          value={mode}
-          onChange={setMode}
+          value={preferences.practiceMode}
+          onChange={(practiceMode) => void set({ practiceMode })}
           options={[
             { value: 'voice', label: 'Voice', icon: <Mic aria-hidden="true" /> },
             { value: 'text', label: 'Text', icon: <Keyboard aria-hidden="true" /> },
           ]}
-        />
-        <Select
-          label="Simulated students per session"
-          value={classSize}
-          onChange={(e) => setClassSize(e.target.value)}
-          hint="Simulated students always speak Bangla."
-        >
-          <option value="3">3 students</option>
-          <option value="5">5 students</option>
-        </Select>
-        <Switch
-          checked={captions}
-          onCheckedChange={setCaptions}
-          label="Show captions in practice"
-          description="Display what each student says as text under their seat."
         />
       </CardBody>
     </Card>
   )
 }
 
-const NOTIFICATIONS = [
-  ['mentor', 'Mentor comments', 'When a mentor reviews a session you shared.'],
-  ['recheck', 'Re-check reminders', 'Two weeks after a reteach, remind me to run the re-check.'],
-  ['weekly', 'Weekly summary', 'A short Sunday-morning report on your classes.'],
-  ['sms', 'SMS as well as in-app', 'Send the alerts above to my phone too.'],
-] as const
+type NotificationKey = Extract<keyof Preferences, `notify${string}`>
+
+const NOTIFICATIONS: [NotificationKey, string, string][] = [
+  ['notifyMentor', 'Mentor comments', 'When a mentor reviews a session you shared.'],
+  [
+    'notifyRecheck',
+    'Re-check reminders',
+    'Two weeks after a reteach, remind me to run the re-check.',
+  ],
+  ['notifyWeekly', 'Weekly summary', 'A short Sunday-morning report on your classes.'],
+  ['notifySms', 'SMS as well as in-app', 'Send the alerts above to my phone too.'],
+]
 
 export function NotificationsSection() {
-  const [on, setOn] = useState<Record<string, boolean>>({
-    mentor: true,
-    recheck: true,
-    weekly: false,
-    sms: false,
-  })
+  const { preferences, set } = usePreferences()
+  if (!preferences) return null
   return (
     <Card id="notifications">
       <CardHeader title="Notifications" description="Choose what we tell you about." />
@@ -78,8 +62,8 @@ export function NotificationsSection() {
           <Switch
             key={key}
             className="py-3"
-            checked={on[key]}
-            onCheckedChange={(v) => setOn((s) => ({ ...s, [key]: v }))}
+            checked={preferences[key]}
+            onCheckedChange={(on) => void set({ [key]: on })}
             label={label}
             description={description}
           />

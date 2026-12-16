@@ -27,3 +27,20 @@ dist-ssr
 .env
 .env.*
 screenshots
+!.env.example
+
+# Python (backend/)
+.venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.local-files
+.hypothesis
+.coverage
+
+# Test output
+coverage
+test-results
+.lighthouseci
+playwright-report

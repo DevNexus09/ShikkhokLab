@@ -1,0 +1,27 @@
+# Deploys the API to Fly.io staging after CI passes on main.
+# Turned off until the Fly app exists: set repo variable FLY_STAGING_ENABLED=true and secret FLY_API_TOKEN.
+name: Deploy staging
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    if: vars.FLY_STAGING_ENABLED == 'true' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: '${{ github.event.workflow_run.head_sha }}' }
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --remote-only --config fly.staging.toml --image-label ${{ github.event.workflow_run.head_sha }} --env APP_VERSION=${{ github.event.workflow_run.head_sha }}
+        working-directory: backend
+        env: { FLY_API_TOKEN: '${{ secrets.FLY_API_TOKEN }}' }
+      - name: Smoke test
+        run: curl --fail --retry 5 --retry-delay 5 https://shikkhok-api-staging.fly.dev/api/v1/ready

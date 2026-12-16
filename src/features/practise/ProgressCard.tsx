@@ -11,7 +11,7 @@ import {
 import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useAsync } from '@/lib/useAsync'
-import { getPracticeProgress } from '@/services/mockApi'
+import { getPracticeProgress } from '@/services/api'
 
 const shortDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
@@ -22,8 +22,17 @@ export function ProgressCard({ className }: { className?: string }) {
   const { data } = useAsync(getPracticeProgress, 'practice-progress')
 
   if (!data) return <Skeleton className={`h-96 w-full ${className ?? ''}`} />
-  const first = data.trend[0]?.overall ?? 0
-  const last = data.trend.at(-1)?.overall ?? 0
+  if (data.trend.length === 0)
+    return (
+      <Card className={className}>
+        <CardHeader title="Your progress" />
+        <p className="p-4 text-muted-600 sm:p-5">
+          Your coach scores will appear here after your first practice session.
+        </p>
+      </Card>
+    )
+  const first = data.trend[0].overall
+  const last = data.trend.at(-1)?.overall ?? first
   const best = data.rubric[0]
   const weakest = data.rubric.at(-1)
 
@@ -72,41 +81,48 @@ export function ProgressCard({ className }: { className?: string }) {
         </figure>
 
         <dl className="grid gap-3">
-          <div className="flex items-center gap-3 rounded-lg bg-muted-50 p-3">
-            <Clock aria-hidden="true" className="size-5 shrink-0 text-primary-700" />
-            <div>
-              <dt className="text-sm text-muted-600">Practice in {monthName(data.month)}</dt>
-              <dd className="font-semibold">
-                {Math.floor(data.minutesThisMonth / 60)}h {data.minutesThisMonth % 60}m
-              </dd>
-            </div>
+          <div className="relative rounded-lg bg-muted-50 p-3 pl-11">
+            <dt className="text-sm text-muted-600">
+              <Clock
+                aria-hidden="true"
+                className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-primary-700"
+              />
+              Practice in {monthName(data.month)}
+            </dt>
+            <dd className="font-semibold">
+              {Math.floor(data.minutesThisMonth / 60)}h {data.minutesThisMonth % 60}m
+            </dd>
           </div>
           {best && (
-            <div className="flex items-center gap-3 rounded-lg bg-success-50 p-3">
-              <TrendingUp aria-hidden="true" className="size-5 shrink-0 text-success-700" />
-              <div>
-                <dt className="text-sm text-muted-600">Strongest area</dt>
-                <dd className="font-semibold">
-                  {best.label}{' '}
-                  <span className="font-normal text-muted-600">
-                    · {best.average.toFixed(1)} avg
-                  </span>
-                </dd>
-              </div>
+            <div className="relative rounded-lg bg-success-50 p-3 pl-11">
+              <dt className="text-sm text-muted-600">
+                <TrendingUp
+                  aria-hidden="true"
+                  className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-success-700"
+                />
+                Strongest area
+              </dt>
+              <dd className="font-semibold">
+                {best.label}{' '}
+                <span className="font-normal text-muted-600">· {best.average.toFixed(1)} avg</span>
+              </dd>
             </div>
           )}
           {weakest && weakest !== best && (
-            <div className="flex items-center gap-3 rounded-lg bg-warning-50 p-3">
-              <TrendingDown aria-hidden="true" className="size-5 shrink-0 text-warning-700" />
-              <div>
-                <dt className="text-sm text-muted-600">Work on next</dt>
-                <dd className="font-semibold">
-                  {weakest.label}{' '}
-                  <span className="font-normal text-muted-600">
-                    · {weakest.average.toFixed(1)} avg
-                  </span>
-                </dd>
-              </div>
+            <div className="relative rounded-lg bg-warning-50 p-3 pl-11">
+              <dt className="text-sm text-muted-600">
+                <TrendingDown
+                  aria-hidden="true"
+                  className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-warning-700"
+                />
+                Work on next
+              </dt>
+              <dd className="font-semibold">
+                {weakest.label}{' '}
+                <span className="font-normal text-muted-600">
+                  · {weakest.average.toFixed(1)} avg
+                </span>
+              </dd>
             </div>
           )}
         </dl>

@@ -1,10 +1,8 @@
-import { useNavigate } from 'react-router-dom'
-import { useRole } from '@/context/useRole'
+import { useSession } from '@/components/layout/useSession'
 import { DEMOS } from './demos'
 
 export function DemoLoginChips() {
-  const navigate = useNavigate()
-  const { setRole } = useRole()
+  const { signInDemo } = useSession()
   return (
     <section
       aria-labelledby="demo-login"
@@ -19,10 +17,7 @@ export function DemoLoginChips() {
           <button
             key={d.role}
             type="button"
-            onClick={() => {
-              setRole(d.role)
-              navigate(d.to)
-            }}
+            onClick={() => void signInDemo(d.role, d.to)}
             className="min-h-11 rounded-full border border-primary-200 bg-primary-50 px-4 text-sm font-medium text-primary-800 transition-colors hover:bg-primary-100"
           >
             {d.label}

@@ -1,4 +1,6 @@
-import { Lock } from 'lucide-react'
+import { ChartLine, Lock } from 'lucide-react'
+import { ButtonLink } from '@/components/ui/ButtonLink'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ClassTrendChart } from '@/features/dashboard/ClassTrendChart'
@@ -7,7 +9,7 @@ import { MovesThatWorked } from '@/features/dashboard/MovesThatWorked'
 import { QuietShareCard } from '@/features/dashboard/QuietShareCard'
 import { TeacherStats } from '@/features/dashboard/TeacherStats'
 import { useAsync } from '@/lib/useAsync'
-import { getTeacherDashboard } from '@/services/mockApi'
+import { getTeacherDashboard } from '@/services/api'
 
 export function TeacherDashboardPage() {
   const { data, error, reload } = useAsync(getTeacherDashboard, 'teacher-dashboard')
@@ -21,6 +23,13 @@ export function TeacherDashboardPage() {
       </p>
       {error ? (
         <ErrorState title="Could not load your progress" error={error} onRetry={reload} />
+      ) : data?.sessionCount === 0 ? (
+        <EmptyState
+          icon={<ChartLine />}
+          title="Nothing to show yet"
+          description="Your scores and what worked appear here after your first practice session."
+          action={<ButtonLink to="/app/practise">Start a practice</ButtonLink>}
+        />
       ) : (
         <>
           <TeacherStats data={data} />

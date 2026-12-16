@@ -96,7 +96,7 @@ export function StudentDesk({
             <button
               type="button"
               aria-pressed={showEn}
-              aria-label={`Show English translation of ${persona.name.en}'s line`}
+              aria-label={`EN: show the English translation of ${persona.name.en}'s line`}
               onClick={() => setShowEn((v) => !v)}
               className={cn(
                 'mt-1 ml-auto flex min-h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-xs font-bold tracking-wide sm:min-h-7 sm:min-w-8',

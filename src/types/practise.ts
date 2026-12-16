@@ -82,7 +82,8 @@ export interface PracticeSession {
   title: string
   topic: Topic
   misconceptionIds: string[]
-  basedOnTestId: string
+  /** Absent for a lesson that was not started from a test. */
+  basedOnTestId?: string
   teacherId: string
   date: string
   durationSec: number

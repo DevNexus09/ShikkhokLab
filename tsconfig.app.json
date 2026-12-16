@@ -19,6 +19,7 @@
     "noFallthroughCasesInSwitch": true,
     "strict": true,
     "paths": {
+      "@/services/api": ["./src/services/mockApi.ts"],
       "@/*": ["./src/*"]
     }
   },

@@ -4,12 +4,12 @@ import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { cn } from '@/lib/cn'
 import { useAsync } from '@/lib/useAsync'
-import { getReCheck } from '@/services/mockApi'
+import { getReCheck } from '@/services/api'
 
-const TEST_ID = 't-7a-fractions'
+type RecheckChartProps = { testId: string; subject: string; className?: string }
 
-export function RecheckChart({ className }: { className?: string }) {
-  const { data } = useAsync(() => getReCheck(TEST_ID), `recheck:${TEST_ID}`)
+export function RecheckChart({ testId, subject, className }: RecheckChartProps) {
+  const { data } = useAsync(() => getReCheck(testId), `recheck:${testId}`)
   const rows = data?.results.map((r) => ({
     id: r.misconceptionId,
     Before: r.before,
@@ -20,10 +20,10 @@ export function RecheckChart({ className }: { className?: string }) {
     <Card className={cn('flex flex-col', className)}>
       <CardHeader
         title="Re-check results"
-        description="7A · Fractions, students holding each misconception"
+        description={`${subject}, students holding each misconception`}
         action={
           <Link
-            to={`/app/prove/${TEST_ID}`}
+            to={`/app/prove/${testId}`}
             className="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-primary-700 underline-offset-2 hover:underline"
           >
             Details
@@ -35,7 +35,11 @@ export function RecheckChart({ className }: { className?: string }) {
           <figure className="flex flex-1 flex-col">
             <div className="min-h-56 flex-1" aria-hidden="true">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={rows} margin={{ top: 4, right: 4, left: -24, bottom: 0 }}>
+                <BarChart
+                  accessibilityLayer={false}
+                  data={rows}
+                  margin={{ top: 4, right: 4, left: -24, bottom: 0 }}
+                >
                   <CartesianGrid vertical={false} stroke="var(--color-line)" />
                   <XAxis dataKey="id" tick={{ fontSize: 12 }} tickLine={false} />
                   <YAxis

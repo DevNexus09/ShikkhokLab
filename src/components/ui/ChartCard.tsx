@@ -15,7 +15,10 @@ type ChartCardProps = {
   children: ReactNode
 }
 
-/** A chart in a card: the drawing is hidden from screen readers; a summary and a table view carry it. */
+/**
+ * A chart in a card: the drawing is hidden from screen readers; a summary and a table view carry it.
+ * Give the Recharts chart `accessibilityLayer={false}`, or keyboard focus lands inside the hidden part.
+ */
 export function ChartCard({
   title,
   description,

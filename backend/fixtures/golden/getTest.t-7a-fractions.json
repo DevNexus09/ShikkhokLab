@@ -1,0 +1,3717 @@
+{
+  "id": "t-7a-fractions",
+  "title": "Fractions diagnostic",
+  "topic": "fractions",
+  "sectionId": "7A",
+  "date": "2026-11-10",
+  "status": "completed",
+  "sheetsUploaded": 40,
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "Which is bigger, 1/3 or 1/2?",
+      "promptBn": "১/৩ আর ১/২-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "1/2",
+      "predicted": [
+        {
+          "misconceptionId": "FR-01",
+          "answer": "1/3"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "prompt": "1/2 + 1/3 = ?",
+      "promptBn": "১/২ + ১/৩ = ?",
+      "correctAnswer": "5/6",
+      "predicted": [
+        {
+          "misconceptionId": "FR-02",
+          "answer": "2/5"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "prompt": "Which is bigger, 1/5 or 1/4?",
+      "promptBn": "১/৫ আর ১/৪-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "1/4",
+      "predicted": [
+        {
+          "misconceptionId": "FR-01",
+          "answer": "1/5"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "prompt": "A rectangle is cut into 3 pieces of different sizes. One piece is shaded. Is 1/3 of the rectangle shaded?",
+      "promptBn": "একটি আয়তক্ষেত্রকে ৩টি অসমান টুকরো করা হলো। একটি টুকরো রং করা। আয়তক্ষেত্রের ১/৩ কি রং করা?",
+      "correctAnswer": "No",
+      "predicted": [
+        {
+          "misconceptionId": "FR-03",
+          "answer": "Yes"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "prompt": "2/3 = ?/6",
+      "promptBn": "২/৩ = ?/৬",
+      "correctAnswer": "4",
+      "predicted": [
+        {
+          "misconceptionId": "FR-04",
+          "answer": "5"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "prompt": "3/4 + 1/8 = ?",
+      "promptBn": "৩/৪ + ১/৮ = ?",
+      "correctAnswer": "7/8",
+      "predicted": [
+        {
+          "misconceptionId": "FR-02",
+          "answer": "4/12"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "prompt": "Write in order, smallest first: 1/2, 1/8, 1/4",
+      "promptBn": "ছোট থেকে বড় ক্রমে লেখো: ১/২, ১/৮, ১/৪",
+      "correctAnswer": "1/8, 1/4, 1/2",
+      "predicted": [
+        {
+          "misconceptionId": "FR-01",
+          "answer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "prompt": "Which is bigger, 3/4 or 5/6?",
+      "promptBn": "৩/৪ আর ৫/৬-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "5/6",
+      "predicted": [
+        {
+          "misconceptionId": "FR-05",
+          "answer": "Same"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "prompt": "3 × 2/5 = ?",
+      "promptBn": "৩ × ২/৫ = ?",
+      "correctAnswer": "6/5",
+      "predicted": [
+        {
+          "misconceptionId": "FR-06",
+          "answer": "6/15"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "prompt": "A roti is torn into 4 pieces of different sizes. Tomal eats 1 piece. Did he eat 1/4 of the roti?",
+      "promptBn": "একটি রুটি ৪টি অসমান টুকরো করা হলো। তমাল ১টি টুকরো খেল। সে কি রুটির ১/৪ খেয়েছে?",
+      "correctAnswer": "Not necessarily",
+      "predicted": [
+        {
+          "misconceptionId": "FR-03",
+          "answer": "Yes, 1/4"
+        }
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "studentId": "7A-01",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 6,
+      "answer": "7/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-01",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-02",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 4,
+      "answer": "Yes",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 7,
+      "answer": "1/4, 1/8, 1/2",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-03",
+      "questionNumber": 10,
+      "answer": "Yes, 1/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 5,
+      "answer": "3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 6,
+      "answer": "7/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-04",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 5,
+      "answer": "5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-05",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 9,
+      "answer": "6/15",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-06",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-07",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 8,
+      "answer": "Same",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-08",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 4,
+      "answer": "Yes",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-09",
+      "questionNumber": 10,
+      "answer": "Yes, 1/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 2,
+      "answer": "1/6",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 5,
+      "answer": "6",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 8,
+      "answer": "3/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-10",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 5,
+      "answer": "5",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-12",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 9,
+      "answer": "6/15",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-13",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 4,
+      "answer": "Yes",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 9,
+      "answer": "2/15",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-14",
+      "questionNumber": 10,
+      "answer": "Yes, 1/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 8,
+      "answer": "3/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-15",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 8,
+      "answer": "Same",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-16",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-17",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 5,
+      "answer": "3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-18",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 5,
+      "answer": "5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-19",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 2,
+      "answer": "1/6",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 5,
+      "answer": "3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-21",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 4,
+      "answer": "Yes",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 9,
+      "answer": "6/25",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-22",
+      "questionNumber": 10,
+      "answer": "Yes, 1/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 9,
+      "answer": "6/15",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-23",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-24",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 2,
+      "answer": "1/6",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 8,
+      "answer": "3/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 9,
+      "answer": "5/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-25",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 5,
+      "answer": "5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-26",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 6,
+      "answer": "7/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 8,
+      "answer": "Same",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-28",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 4,
+      "answer": "Yes",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-29",
+      "questionNumber": 10,
+      "answer": "Yes, 1/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-30",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-31",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 2,
+      "answer": "1/6",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-32",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "low"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 5,
+      "answer": "5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 6,
+      "answer": "4/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-34",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 4,
+      "answer": "Yes",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-35",
+      "questionNumber": 10,
+      "answer": "Yes, 1/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 1,
+      "answer": "1/3",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 3,
+      "answer": "1/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 7,
+      "answer": "1/2, 1/4, 1/8",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-36",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 8,
+      "answer": "3/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 9,
+      "answer": "6/15",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-37",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 2,
+      "answer": "2/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 6,
+      "answer": "4/12",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 9,
+      "answer": "6/5",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-38",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 2,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 8,
+      "answer": "5/6",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 9,
+      "answer": "2/15",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-39",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 1,
+      "answer": "1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 2,
+      "answer": "5/5",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 3,
+      "answer": "1/4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 4,
+      "answer": "No",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 5,
+      "answer": "4",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 6,
+      "answer": "7/8",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 7,
+      "answer": "1/8, 1/4, 1/2",
+      "correct": true,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 8,
+      "answer": "3/4",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 9,
+      "answer": "2/15",
+      "correct": false,
+      "confidence": "high"
+    },
+    {
+      "studentId": "7A-40",
+      "questionNumber": 10,
+      "answer": "Not necessarily",
+      "correct": true,
+      "confidence": "high"
+    }
+  ],
+  "matches": [
+    {
+      "studentId": "7A-01",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-02",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-02",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-03",
+      "misconceptionId": "FR-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "Yes",
+          "predictedAnswer": "Yes"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "Yes, 1/4",
+          "predictedAnswer": "Yes, 1/4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-04",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-05",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-05",
+      "misconceptionId": "FR-04",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "5",
+          "predictedAnswer": "5"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-06",
+      "misconceptionId": "FR-06",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 9,
+          "studentAnswer": "6/15",
+          "predictedAnswer": "6/15"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-07",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-08",
+      "misconceptionId": "FR-05",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 8,
+          "studentAnswer": "Same",
+          "predictedAnswer": "Same"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-09",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-09",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-09",
+      "misconceptionId": "FR-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "Yes",
+          "predictedAnswer": "Yes"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "Yes, 1/4",
+          "predictedAnswer": "Yes, 1/4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-11",
+      "misconceptionId": "FR-04",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "5",
+          "predictedAnswer": "5"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-12",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-13",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-13",
+      "misconceptionId": "FR-06",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 9,
+          "studentAnswer": "6/15",
+          "predictedAnswer": "6/15"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-14",
+      "misconceptionId": "FR-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "Yes",
+          "predictedAnswer": "Yes"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "Yes, 1/4",
+          "predictedAnswer": "Yes, 1/4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-15",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-16",
+      "misconceptionId": "FR-05",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 8,
+          "studentAnswer": "Same",
+          "predictedAnswer": "Same"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-17",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-18",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-19",
+      "misconceptionId": "FR-04",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "5",
+          "predictedAnswer": "5"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-21",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-21",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-22",
+      "misconceptionId": "FR-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "Yes",
+          "predictedAnswer": "Yes"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "Yes, 1/4",
+          "predictedAnswer": "Yes, 1/4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-23",
+      "misconceptionId": "FR-06",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 9,
+          "studentAnswer": "6/15",
+          "predictedAnswer": "6/15"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-24",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-26",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-26",
+      "misconceptionId": "FR-04",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "5",
+          "predictedAnswer": "5"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-27",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-28",
+      "misconceptionId": "FR-05",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 8,
+          "studentAnswer": "Same",
+          "predictedAnswer": "Same"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-29",
+      "misconceptionId": "FR-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "Yes",
+          "predictedAnswer": "Yes"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "Yes, 1/4",
+          "predictedAnswer": "Yes, 1/4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-30",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-31",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-33",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-34",
+      "misconceptionId": "FR-04",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 5,
+          "studentAnswer": "5",
+          "predictedAnswer": "5"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-35",
+      "misconceptionId": "FR-03",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 4,
+          "studentAnswer": "Yes",
+          "predictedAnswer": "Yes"
+        },
+        {
+          "questionNumber": 10,
+          "studentAnswer": "Yes, 1/4",
+          "predictedAnswer": "Yes, 1/4"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-36",
+      "misconceptionId": "FR-01",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 1,
+          "studentAnswer": "1/3",
+          "predictedAnswer": "1/3"
+        },
+        {
+          "questionNumber": 3,
+          "studentAnswer": "1/5",
+          "predictedAnswer": "1/5"
+        },
+        {
+          "questionNumber": 7,
+          "studentAnswer": "1/2, 1/4, 1/8",
+          "predictedAnswer": "1/2, 1/4, 1/8"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-37",
+      "misconceptionId": "FR-06",
+      "strength": "possible",
+      "evidence": [
+        {
+          "questionNumber": 9,
+          "studentAnswer": "6/15",
+          "predictedAnswer": "6/15"
+        }
+      ]
+    },
+    {
+      "studentId": "7A-38",
+      "misconceptionId": "FR-02",
+      "strength": "strong",
+      "evidence": [
+        {
+          "questionNumber": 2,
+          "studentAnswer": "2/5",
+          "predictedAnswer": "2/5"
+        },
+        {
+          "questionNumber": 6,
+          "studentAnswer": "4/12",
+          "predictedAnswer": "4/12"
+        }
+      ]
+    }
+  ],
+  "lowConfidence": [
+    {
+      "studentId": "7A-01",
+      "questionNumber": 3,
+      "readAs": "1/5",
+      "alternatives": [
+        "1/3",
+        "1/8"
+      ],
+      "reason": "Smudged digit in the denominator."
+    },
+    {
+      "studentId": "7A-11",
+      "questionNumber": 5,
+      "readAs": "5",
+      "alternatives": [
+        "3"
+      ],
+      "reason": "\"5\" looks written over an earlier \"3\"."
+    },
+    {
+      "studentId": "7A-20",
+      "questionNumber": 2,
+      "readAs": "1/6",
+      "alternatives": [
+        "1/5"
+      ],
+      "reason": "Faint pencil: the 6 could be a 5."
+    },
+    {
+      "studentId": "7A-27",
+      "questionNumber": 7,
+      "readAs": "1/2, 1/4, 1/8",
+      "alternatives": [
+        "1/8, 1/4, 1/2"
+      ],
+      "reason": "Arrows drawn between the numbers; order unclear."
+    },
+    {
+      "studentId": "7A-33",
+      "questionNumber": 1,
+      "readAs": "1/3",
+      "alternatives": [
+        "1/2"
+      ],
+      "reason": "Both options circled; one lightly crossed out."
+    }
+  ],
+  "unmatchedClusters": [
+    {
+      "id": "uc-7a-fr-1",
+      "questionNumber": 2,
+      "answer": "1/6",
+      "studentIds": [
+        "7A-10",
+        "7A-20",
+        "7A-25",
+        "7A-32"
+      ],
+      "note": "Multiplied instead of adding: 1×1 over 2×3.",
+      "suggestedName": "Multiplies when asked to add fractions"
+    },
+    {
+      "id": "uc-7a-fr-2",
+      "questionNumber": 9,
+      "answer": "2/15",
+      "studentIds": [
+        "7A-14",
+        "7A-39",
+        "7A-40"
+      ],
+      "note": "Multiplied only the denominator by 3."
+    }
+  ],
+  "recheckId": "rc-7a-fractions"
+}

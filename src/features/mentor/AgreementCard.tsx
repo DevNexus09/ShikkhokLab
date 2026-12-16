@@ -2,7 +2,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, XAxis, YAxis } fro
 import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useAsync } from '@/lib/useAsync'
-import { getMentorAgreement } from '@/services/mockApi'
+import { getMentorAgreement } from '@/services/api'
 
 export function AgreementCard({ className }: { className?: string }) {
   const { data } = useAsync(getMentorAgreement, 'mentor-agreement')
@@ -24,7 +24,11 @@ export function AgreementCard({ className }: { className?: string }) {
             <figure>
               <div className="h-24" aria-hidden="true">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={data.trend} margin={{ top: 4, right: 8, left: -28, bottom: 0 }}>
+                  <LineChart
+                    accessibilityLayer={false}
+                    data={data.trend}
+                    margin={{ top: 4, right: 8, left: -28, bottom: 0 }}
+                  >
                     <CartesianGrid vertical={false} stroke="var(--color-line)" />
                     <XAxis dataKey="month" tick={{ fontSize: 11 }} tickLine={false} />
                     <YAxis

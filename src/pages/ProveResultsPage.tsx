@@ -10,7 +10,7 @@ import { MovementList } from '@/features/prove/MovementList'
 import { ProveHero } from '@/features/prove/ProveHero'
 import { StillStruggling } from '@/features/prove/StillStruggling'
 import { useAsync } from '@/lib/useAsync'
-import { getProveResults } from '@/services/mockApi'
+import { getProveResults } from '@/services/api'
 
 export function ProveResultsPage() {
   const { testId = '' } = useParams()
@@ -28,7 +28,7 @@ export function ProveResultsPage() {
 
   if (!data)
     return (
-      <div className="space-y-6" aria-busy="true" aria-label="Loading results">
+      <div className="space-y-6" role="status" aria-busy="true" aria-label="Loading results">
         <Skeleton className="h-12 w-2/3" />
         <Skeleton className="h-64 w-full" />
         <Skeleton className="h-72 w-full" />
@@ -57,6 +57,17 @@ export function ProveResultsPage() {
             >
               Original test ({formatDate(test.date)})
             </Link>
+            {recheck.sheetsId && (
+              <>
+                {' · '}
+                <Link
+                  to={`/app/check/${recheck.sheetsId}`}
+                  className="font-medium text-primary-700 underline underline-offset-2"
+                >
+                  Re-check answers
+                </Link>
+              </>
+            )}
           </>
         }
       />

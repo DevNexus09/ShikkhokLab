@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { useLanguage } from '@/context/useLanguage'
 import { useRole } from '@/context/useRole'
 import { useAsync } from '@/lib/useAsync'
-import { getSathiSuggestions } from '@/services/mockApi'
+import { getSathiSuggestions } from '@/services/api'
 
 export function SathiAvatar() {
   return (
@@ -29,7 +29,7 @@ export function SathiEmpty({ onPick }: { onPick: (question: string) => void }) {
           {t('sathi.greeting')}
         </p>
       </div>
-      <section aria-labelledby="sathi-try">
+      <section aria-labelledby="sathi-try" hidden={data?.length === 0}>
         <h3 id="sathi-try" className="text-sm font-semibold text-muted-700">
           {t('sathi.try')}
         </h3>

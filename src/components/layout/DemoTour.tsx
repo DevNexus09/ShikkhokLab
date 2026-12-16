@@ -1,7 +1,9 @@
 import { CheckCircle2, Circle, Map as MapIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useRole } from '@/context/useRole'
 import { Dropdown } from './Dropdown'
+import { useSession } from './useSession'
 
 const TEST = 't-7a-fractions'
 
@@ -14,7 +16,7 @@ const STEPS = [
   { label: 'Reteach pack', to: `/app/reteach/${TEST}` },
   { label: 'Prove', to: `/app/prove/${TEST}` },
   { label: 'Ask Sathi', sathi: true },
-  { label: 'Principal dashboard', to: '/app/principal' },
+  { label: 'Principal dashboard', to: '/app/principal', role: 'principal' },
 ] as const
 
 const rowClass =
@@ -22,6 +24,8 @@ const rowClass =
 
 export function DemoTour({ onOpenSathi }: { onOpenSathi: () => void }) {
   const [done, setDone] = useState<ReadonlySet<number>>(new Set())
+  const { role } = useRole()
+  const { signInDemo } = useSession()
   const mark = (i: number) => setDone((d) => new Set(d).add(i))
 
   return (
@@ -56,6 +60,7 @@ export function DemoTour({ onOpenSathi }: { onOpenSathi: () => void }) {
               </span>
             </>
           )
+          const stepRole = 'role' in s ? s.role : 'teacher'
           return (
             <li key={s.label}>
               {'sathi' in s ? (
@@ -71,7 +76,16 @@ export function DemoTour({ onOpenSathi }: { onOpenSathi: () => void }) {
                   {body}
                 </button>
               ) : (
-                <Link to={s.to} className={rowClass} onClick={() => mark(i)}>
+                <Link
+                  to={s.to}
+                  className={rowClass}
+                  onClick={(e) => {
+                    mark(i)
+                    if (role === stepRole) return
+                    e.preventDefault()
+                    void signInDemo(stepRole, s.to)
+                  }}
+                >
                   {body}
                 </Link>
               )}

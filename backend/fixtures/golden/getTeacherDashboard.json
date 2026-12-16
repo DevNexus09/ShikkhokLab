@@ -1,0 +1,203 @@
+{
+  "sessionCount": 4,
+  "practiceMinutes": 18,
+  "averageScore": 3.2,
+  "scoreDelta": 0.8,
+  "clearedThisMonth": 24,
+  "rubric": [
+    {
+      "key": "questions",
+      "label": "Questions asked"
+    },
+    {
+      "key": "inclusion",
+      "label": "Inclusion of all students"
+    },
+    {
+      "key": "cleared",
+      "label": "Misconceptions cleared"
+    },
+    {
+      "key": "checking",
+      "label": "Checking for understanding"
+    },
+    {
+      "key": "clarity",
+      "label": "Clarity"
+    }
+  ],
+  "rubricBySession": [
+    {
+      "session": "S1",
+      "date": "2026-11-13",
+      "scores": {
+        "questions": 2,
+        "inclusion": 1,
+        "cleared": 2,
+        "checking": 2,
+        "clarity": 3
+      }
+    },
+    {
+      "session": "S2",
+      "date": "2026-11-18",
+      "scores": {
+        "questions": 3,
+        "inclusion": 2,
+        "cleared": 3,
+        "checking": 3,
+        "clarity": 3
+      }
+    },
+    {
+      "session": "S3",
+      "date": "2026-11-24",
+      "scores": {
+        "questions": 4,
+        "inclusion": 3,
+        "cleared": 4,
+        "checking": 3,
+        "clarity": 4
+      }
+    },
+    {
+      "session": "S4",
+      "date": "2026-11-28",
+      "scores": {
+        "questions": 5,
+        "inclusion": 4,
+        "cleared": 5,
+        "checking": 4,
+        "clarity": 4
+      }
+    }
+  ],
+  "classTrend": [
+    {
+      "week": "2026-10-27",
+      "section": "7A",
+      "rate": 88,
+      "source": "exit slips"
+    },
+    {
+      "week": "2026-11-03",
+      "section": "7A",
+      "rate": 86,
+      "source": "exit slips"
+    },
+    {
+      "week": "2026-11-10",
+      "section": "7A",
+      "rate": 85,
+      "source": "diagnostic"
+    },
+    {
+      "week": "2026-11-17",
+      "section": "7A",
+      "rate": 69,
+      "source": "exit slips"
+    },
+    {
+      "week": "2026-11-24",
+      "section": "7A",
+      "rate": 51,
+      "source": "exit slips"
+    },
+    {
+      "week": "2026-12-01",
+      "section": "7A",
+      "rate": 33,
+      "source": "re-check"
+    },
+    {
+      "week": "2026-10-27",
+      "section": "7B",
+      "rate": 70,
+      "source": "exit slips"
+    },
+    {
+      "week": "2026-11-03",
+      "section": "7B",
+      "rate": 69,
+      "source": "exit slips"
+    },
+    {
+      "week": "2026-11-10",
+      "section": "7B",
+      "rate": 68,
+      "source": "diagnostic"
+    },
+    {
+      "week": "2026-11-17",
+      "section": "7B",
+      "rate": 68,
+      "source": "exit slips"
+    },
+    {
+      "week": "2026-11-24",
+      "section": "7B",
+      "rate": 66,
+      "source": "exit slips"
+    },
+    {
+      "week": "2026-12-01",
+      "section": "7B",
+      "rate": 65,
+      "source": "exit slips"
+    }
+  ],
+  "moves": [
+    {
+      "id": "counter",
+      "label": "Let the wrong rule break on a counter-example",
+      "tried": 5,
+      "worked": 4
+    },
+    {
+      "id": "model",
+      "label": "Show it with a roti or fraction strips",
+      "tried": 7,
+      "worked": 5
+    },
+    {
+      "id": "by-name",
+      "label": "Ask a quiet student by name",
+      "tried": 6,
+      "worked": 4
+    },
+    {
+      "id": "why",
+      "label": "Follow a right answer with \"why?\"",
+      "tried": 8,
+      "worked": 5
+    },
+    {
+      "id": "rule",
+      "label": "State the rule and repeat it",
+      "tried": 6,
+      "worked": 1
+    }
+  ],
+  "quietShare": [
+    {
+      "session": "S1",
+      "questions": 5,
+      "toQuiet": 0
+    },
+    {
+      "session": "S2",
+      "questions": 6,
+      "toQuiet": 0
+    },
+    {
+      "session": "S3",
+      "questions": 10,
+      "toQuiet": 3
+    },
+    {
+      "session": "S4",
+      "questions": 12,
+      "toQuiet": 2
+    }
+  ]
+}

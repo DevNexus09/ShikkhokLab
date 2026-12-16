@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom'
-import { getStudentName } from '@/services/mockApi'
+import { getStudent } from '@/services/api'
 import type { LessonPlanStep, StudentGroup, Worksheet } from '@/types'
 import { groupLabel } from './groupLabel'
 import { WorksheetPaper } from './WorksheetPaper'
@@ -59,7 +59,7 @@ export function PrintPack({
               <b>Clearing move:</b> {g.activity}
             </p>
             <p className="mt-1 text-sm">
-              {g.studentIds.map((id) => getStudentName(id) ?? id).join(', ')}
+              {g.studentIds.map((id) => getStudent(id)?.name ?? id).join(', ')}
             </p>
           </div>
         ))}

@@ -1,0 +1,246 @@
+{
+  "schoolName": "Green Valley School, Dhaka",
+  "teacherCount": 6,
+  "sectionCount": 8,
+  "studentCount": 320,
+  "testsThisTerm": 14,
+  "averageClearRate": 68,
+  "misconceptionRates": [
+    {
+      "sectionId": "6A",
+      "classLevel": 6,
+      "topic": "fractions",
+      "rate": 58
+    },
+    {
+      "sectionId": "6A",
+      "classLevel": 6,
+      "topic": "decimals",
+      "rate": 49
+    },
+    {
+      "sectionId": "6B",
+      "classLevel": 6,
+      "topic": "fractions",
+      "rate": 63
+    },
+    {
+      "sectionId": "6B",
+      "classLevel": 6,
+      "topic": "decimals",
+      "rate": 52
+    },
+    {
+      "sectionId": "7A",
+      "classLevel": 7,
+      "topic": "fractions",
+      "rate": 85
+    },
+    {
+      "sectionId": "7A",
+      "classLevel": 7,
+      "topic": "decimals",
+      "rate": 80
+    },
+    {
+      "sectionId": "7A",
+      "classLevel": 7,
+      "topic": "ratio",
+      "rate": 44
+    },
+    {
+      "sectionId": "7B",
+      "classLevel": 7,
+      "topic": "fractions",
+      "rate": 68
+    },
+    {
+      "sectionId": "7B",
+      "classLevel": 7,
+      "topic": "decimals",
+      "rate": 61
+    },
+    {
+      "sectionId": "7B",
+      "classLevel": 7,
+      "topic": "ratio",
+      "rate": 47
+    },
+    {
+      "sectionId": "7C",
+      "classLevel": 7,
+      "topic": "fractions",
+      "rate": 72
+    },
+    {
+      "sectionId": "7C",
+      "classLevel": 7,
+      "topic": "decimals",
+      "rate": 66
+    },
+    {
+      "sectionId": "7C",
+      "classLevel": 7,
+      "topic": "ratio",
+      "rate": 53
+    },
+    {
+      "sectionId": "8A",
+      "classLevel": 8,
+      "topic": "fractions",
+      "rate": 34
+    },
+    {
+      "sectionId": "8A",
+      "classLevel": 8,
+      "topic": "decimals",
+      "rate": 31
+    },
+    {
+      "sectionId": "8A",
+      "classLevel": 8,
+      "topic": "ratio",
+      "rate": 38
+    },
+    {
+      "sectionId": "8B",
+      "classLevel": 8,
+      "topic": "fractions",
+      "rate": 29
+    },
+    {
+      "sectionId": "8B",
+      "classLevel": 8,
+      "topic": "decimals",
+      "rate": 35
+    },
+    {
+      "sectionId": "8B",
+      "classLevel": 8,
+      "topic": "ratio",
+      "rate": 41
+    },
+    {
+      "sectionId": "8C",
+      "classLevel": 8,
+      "topic": "fractions",
+      "rate": 41
+    },
+    {
+      "sectionId": "8C",
+      "classLevel": 8,
+      "topic": "decimals",
+      "rate": 39
+    },
+    {
+      "sectionId": "8C",
+      "classLevel": 8,
+      "topic": "ratio",
+      "rate": 45
+    }
+  ],
+  "practiceHours": [
+    {
+      "teacherId": "tch-ashish",
+      "teacherName": "Ashish Roy",
+      "isNewTeacher": true,
+      "hours": 0.3,
+      "sessions": 4
+    },
+    {
+      "teacherId": "tch-tanzila",
+      "teacherName": "Tanzila Rahman",
+      "isNewTeacher": true,
+      "hours": 1.4,
+      "sessions": 11
+    },
+    {
+      "teacherId": "tch-farhana",
+      "teacherName": "Farhana Akter",
+      "isNewTeacher": true,
+      "hours": 0.9,
+      "sessions": 7
+    },
+    {
+      "teacherId": "tch-habib",
+      "teacherName": "Habibur Rahman",
+      "isNewTeacher": true,
+      "hours": 0.5,
+      "sessions": 4
+    },
+    {
+      "teacherId": "tch-shirin",
+      "teacherName": "Shirin Akter",
+      "isNewTeacher": false,
+      "hours": 0.2,
+      "sessions": 2
+    },
+    {
+      "teacherId": "tch-rezaul",
+      "teacherName": "Rezaul Karim",
+      "isNewTeacher": false,
+      "hours": 0,
+      "sessions": 0
+    }
+  ],
+  "monthlyTrend": [
+    {
+      "month": "2026-07",
+      "misconceptionRate": 46,
+      "practiceHours": 0,
+      "rechecksRun": 0
+    },
+    {
+      "month": "2026-08",
+      "misconceptionRate": 45,
+      "practiceHours": 0,
+      "rechecksRun": 0
+    },
+    {
+      "month": "2026-09",
+      "misconceptionRate": 43,
+      "practiceHours": 0.4,
+      "rechecksRun": 1
+    },
+    {
+      "month": "2026-10",
+      "misconceptionRate": 39,
+      "practiceHours": 1.1,
+      "rechecksRun": 2
+    },
+    {
+      "month": "2026-11",
+      "misconceptionRate": 34,
+      "practiceHours": 1.6,
+      "rechecksRun": 4
+    },
+    {
+      "month": "2026-12",
+      "misconceptionRate": 31,
+      "practiceHours": 0.2,
+      "rechecksRun": 1
+    }
+  ],
+  "topMisconceptions": [
+    {
+      "misconceptionId": "FR-01",
+      "sectionsSeen": 7
+    },
+    {
+      "misconceptionId": "FR-02",
+      "sectionsSeen": 6
+    },
+    {
+      "misconceptionId": "DE-04",
+      "sectionsSeen": 6
+    },
+    {
+      "misconceptionId": "DE-01",
+      "sectionsSeen": 5
+    },
+    {
+      "misconceptionId": "RA-01",
+      "sectionsSeen": 4
+    }
+  ]
+}

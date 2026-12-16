@@ -7,10 +7,17 @@ import type { SathiCitation, SathiMessage, SathiTable } from '@/types'
 import { ConfirmCard } from './ConfirmCard'
 import { SathiAvatar } from './SathiEmpty'
 
-type BubbleProps = { message: SathiMessage; onGrow: () => void; onNavigate: () => void }
+type BubbleProps = {
+  message: SathiMessage
+  /** Reveal the text bit by bit, unless it was shown while it was being written. */
+  typeIn: boolean
+  onGrow: () => void
+  onNavigate: () => void
+}
 
-export function SathiBubble({ message, onGrow, onNavigate }: BubbleProps) {
+export function SathiBubble(props: BubbleProps) {
   const { t } = useLanguage()
+  const { message } = props
   if (message.role === 'user')
     return (
       <div className="flex justify-end">
@@ -20,13 +27,28 @@ export function SathiBubble({ message, onGrow, onNavigate }: BubbleProps) {
         </p>
       </div>
     )
-  return <SathiReply message={message} onGrow={onGrow} onNavigate={onNavigate} />
+  return <SathiReply {...props} />
+}
+
+/** An answer that is still being written. */
+export function SathiWriting({ text }: { text: string }) {
+  return (
+    <div className="flex gap-3">
+      <SathiAvatar />
+      <p
+        aria-hidden="true"
+        className="min-w-0 flex-1 rounded-2xl rounded-tl-sm bg-muted-50 px-4 py-3 leading-relaxed whitespace-pre-line"
+      >
+        {text}
+      </p>
+    </div>
+  )
 }
 
 /** Reveals the text a few characters at a time ("types in"); instant with reduced motion. */
-function useTypewriter(text: string, onTick: () => void): string {
+function useTypewriter(text: string, typeIn: boolean, onTick: () => void): string {
   const [n, setN] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? text.length : 0,
+    typeIn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : text.length,
   )
   useEffect(() => {
     if (n >= text.length) return
@@ -39,8 +61,8 @@ function useTypewriter(text: string, onTick: () => void): string {
   return text.slice(0, n)
 }
 
-function SathiReply({ message, onGrow, onNavigate }: BubbleProps) {
-  const shown = useTypewriter(message.text, onGrow)
+function SathiReply({ message, typeIn, onGrow, onNavigate }: BubbleProps) {
+  const shown = useTypewriter(message.text, typeIn, onGrow)
   const done = shown.length === message.text.length
   const { students, table, confirm, citations, actions } = message
 
@@ -70,7 +92,7 @@ function SathiReply({ message, onGrow, onNavigate }: BubbleProps) {
             {citations && citations.length > 0 && (
               <ul className="flex flex-wrap gap-1.5">
                 {citations.map((c) => (
-                  <li key={c.label}>
+                  <li key={c.to ?? c.label}>
                     <Citation citation={c} onNavigate={onNavigate} />
                   </li>
                 ))}

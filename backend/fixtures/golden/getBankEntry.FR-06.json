@@ -1,0 +1,41 @@
+{
+  "id": "FR-06",
+  "title": {
+    "en": "Whole number times fraction multiplies top and bottom",
+    "bn": "পূর্ণসংখ্যা দিয়ে গুণে লব ও হর দুটোই গুণ"
+  },
+  "topic": "fractions",
+  "description": "When multiplying a fraction by a whole number, the student multiplies both numerator and denominator, producing an equivalent fraction instead of a larger amount.",
+  "detectionRule": "For n × a/b, writes (n×a)/(n×b). For example 3 × 2/5 = 6/15.",
+  "exampleItem": "3 × 2/5 = ?",
+  "exampleWrongAnswer": "6/15",
+  "exampleCorrectAnswer": "6/5 (1 1/5)",
+  "aiBehaviour": {
+    "says": {
+      "bn": "৩ দিয়ে গুণ, তাই উপরে ৩ নিচে ৩। ৬/১৫।",
+      "en": "Times 3, so 3 on top and 3 on the bottom. 6/15."
+    },
+    "insistsWhen": "They have just practised equivalent fractions and the two procedures blur together.",
+    "convincedBy": "Repeated addition: 2/5 + 2/5 + 2/5 counted on a strip gives 6 fifths."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Three plates of 2/5",
+      "description": "Show three plates, each with 2/5 of a roti. Count the fifths altogether.",
+      "example": "\"How many fifths are on all three plates?\""
+    },
+    {
+      "kind": "estimation",
+      "title": "Should it get bigger?",
+      "description": "6/15 equals 2/5, so three lots of something stayed the same. Ask if that makes sense.",
+      "example": "\"You had three times as much roti. Why is the amount the same?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 2: Fractions",
+    "learningOutcome": "Multiply a fraction by a whole number and by a fraction."
+  },
+  "prevalence": 33
+}

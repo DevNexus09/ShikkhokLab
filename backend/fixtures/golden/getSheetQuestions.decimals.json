@@ -1,0 +1,122 @@
+[
+  {
+    "number": 1,
+    "prompt": "Which is bigger, 0.25 or 0.5?",
+    "promptBn": "০.২৫ আর ০.৫-এর মধ্যে কোনটি বড়?",
+    "correctAnswer": "0.5",
+    "predicted": [
+      {
+        "misconceptionId": "DE-01",
+        "answer": "0.25"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "prompt": "Which is bigger, 0.4 or 0.45?",
+    "promptBn": "০.৪ আর ০.৪৫-এর মধ্যে কোনটি বড়?",
+    "correctAnswer": "0.45",
+    "predicted": [
+      {
+        "misconceptionId": "DE-02",
+        "answer": "0.4"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "prompt": "0.3 × 10 = ?",
+    "promptBn": "০.৩ × ১০ = ?",
+    "correctAnswer": "3",
+    "predicted": [
+      {
+        "misconceptionId": "DE-03",
+        "answer": "0.30"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "prompt": "Is 12 × 0.5 more or less than 12?",
+    "promptBn": "১২ × ০.৫ কি ১২-এর চেয়ে বেশি না কম?",
+    "correctAnswer": "Less",
+    "predicted": [
+      {
+        "misconceptionId": "DE-04",
+        "answer": "More"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "prompt": "0.9 + 0.3 = ?",
+    "promptBn": "০.৯ + ০.৩ = ?",
+    "correctAnswer": "1.2",
+    "predicted": [
+      {
+        "misconceptionId": "DE-05",
+        "answer": "0.12"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "prompt": "Write in order, smallest first: 0.7, 0.65, 0.072",
+    "promptBn": "ছোট থেকে বড় ক্রমে লেখো: ০.৭, ০.৬৫, ০.০৭২",
+    "correctAnswer": "0.072, 0.65, 0.7",
+    "predicted": [
+      {
+        "misconceptionId": "DE-01",
+        "answer": "0.7, 0.65, 0.072"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "prompt": "2.5 × 10 = ?",
+    "promptBn": "২.৫ × ১০ = ?",
+    "correctAnswer": "25",
+    "predicted": [
+      {
+        "misconceptionId": "DE-03",
+        "answer": "2.50"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "prompt": "20 ÷ 0.5 = ?",
+    "promptBn": "২০ ÷ ০.৫ = ?",
+    "correctAnswer": "40",
+    "predicted": [
+      {
+        "misconceptionId": "DE-04",
+        "answer": "10"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "prompt": "2.5 + 1.7 = ?",
+    "promptBn": "২.৫ + ১.৭ = ?",
+    "correctAnswer": "4.2",
+    "predicted": [
+      {
+        "misconceptionId": "DE-05",
+        "answer": "3.12"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "prompt": "Which is bigger, 0.8 or 0.75?",
+    "promptBn": "০.৮ আর ০.৭৫-এর মধ্যে কোনটি বড়?",
+    "correctAnswer": "0.8",
+    "predicted": [
+      {
+        "misconceptionId": "DE-01",
+        "answer": "0.75"
+      }
+    ]
+  }
+]

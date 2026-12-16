@@ -30,6 +30,8 @@ export interface LessonPlanStep {
 export interface WorksheetItem {
   prompt: string
   answer: string
+  /** The answer could not be checked by code: the teacher has to. */
+  needsReview?: boolean
 }
 
 export interface Worksheet {
@@ -57,4 +59,14 @@ export interface ReteachPack {
   groups: StudentGroup[]
   lessonPlan: LessonPlanStep[]
   worksheets: Worksheet[]
+}
+
+export interface PackStatus {
+  status: 'none' | 'generating' | 'ready' | 'failed'
+}
+
+/** What a teacher can change in a pack by hand. */
+export interface PackEdit {
+  lessonPlan?: LessonPlanStep[]
+  worksheets?: Worksheet[]
 }

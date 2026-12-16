@@ -1,4 +1,6 @@
-import { ErrorState } from '@/components/ui/ErrorState'
+import { lazy, Suspense } from 'react'
+import { Navigate } from 'react-router-dom'
+import { NAV } from '@/components/layout/nav'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useRole } from '@/context/useRole'
 import { HomeGreeting } from '@/features/home/HomeGreeting'
@@ -6,17 +8,27 @@ import { LoopTracker } from '@/features/home/LoopTracker'
 import { PracticeScenarios } from '@/features/home/PracticeScenarios'
 import { QuickActions } from '@/features/home/QuickActions'
 import { PracticeHours, ReadinessCard } from '@/features/home/Readiness'
-import { RecentPractice } from '@/features/home/RecentPractice'
-import { RecheckChart } from '@/features/home/RecheckChart'
 import { TopMisconceptions } from '@/features/home/TopMisconceptions'
+import { DEMO_LOOP, subjectOf, useLoop } from '@/features/home/useLoop'
+import { cn } from '@/lib/cn'
 import { useAsync } from '@/lib/useAsync'
-import { getReCheck, getTeachers } from '@/services/mockApi'
+import { getReCheck, getTests } from '@/services/api'
+
+// The chart library is as big as the rest of the page: the page shows first, then its charts.
+const RecheckChart = lazy(() =>
+  import('@/features/home/RecheckChart').then((m) => ({ default: m.RecheckChart })),
+)
+const RecentPractice = lazy(() =>
+  import('@/features/home/RecentPractice').then((m) => ({ default: m.RecentPractice })),
+)
 
 // shortcut: "active" = still held by 3+ students after the re-check; move to mockApi if other screens need it.
 const ACTIVE_MIN = 3
+const DEMO_TEST = 't-7a-fractions'
+const WIDE = 'md:col-span-2 lg:col-span-8'
 
 function ActiveLine() {
-  const { data } = useAsync(() => getReCheck('t-7a-fractions'), 'recheck:t-7a-fractions')
+  const { data } = useAsync(() => getReCheck(DEMO_TEST), `recheck:${DEMO_TEST}`)
   if (!data) return <Skeleton className="h-5 w-64" />
   const active = data.results.filter((r) => r.after >= ACTIVE_MIN).length
   return (
@@ -32,22 +44,29 @@ function ActiveLine() {
  * Tablet: 2 columns. Mobile: 1 column. `order-*` fixes the reading order below lg.
  */
 export function TeacherHomePage() {
-  const { role } = useRole()
-  const { data: teachers, error, reload } = useAsync(getTeachers, 'teachers')
+  const { account, role } = useRole()
   const isNew = role === 'newTeacher'
-  const me = teachers?.find((t) => t.role === (isNew ? 'newTeacher' : 'teacher'))
+  // The demo tells one class's story; a real teacher sees their own newest check.
+  const isDemo = Boolean(account?.isDemo)
+  const { data: tests } = useAsync(getTests, 'tests')
+  const newest = tests?.find((t) => t.status === 'completed')
+  const loop = useLoop(isDemo || isNew ? undefined : newest)
 
-  if (error) return <ErrorState error={error} onRetry={reload} />
+  if (role === 'mentor' || role === 'principal') return <Navigate to={NAV[role][0].to} replace />
 
   return (
     <div className="space-y-6">
       <HomeGreeting
-        name={me?.name}
+        name={account?.name}
         line={
           isNew ? (
             'Your first class is coming up. Rehearse the common mix-ups first.'
-          ) : (
+          ) : isDemo ? (
             <ActiveLine />
+          ) : newest ? (
+            'Here is what your last check found.'
+          ) : (
+            'Your lab is ready. Print your first check to see what your class holds.'
           )
         }
       />
@@ -64,11 +83,52 @@ export function TeacherHomePage() {
           </>
         ) : (
           <>
-            <LoopTracker className="md:col-span-2 lg:col-span-8" />
-            <QuickActions className="md:col-span-2 lg:col-span-4" />
-            <TopMisconceptions className="md:col-span-2 lg:col-span-8" />
-            <RecheckChart className="lg:col-span-4" />
-            <RecentPractice className="lg:col-span-12" />
+            {isDemo ? (
+              <LoopTracker steps={DEMO_LOOP} subject="7A · Fractions" className={WIDE} />
+            ) : (
+              newest &&
+              (loop ? (
+                <LoopTracker steps={loop.steps} subject={subjectOf(newest)} className={WIDE} />
+              ) : (
+                <Skeleton className={cn('h-48', WIDE)} />
+              ))
+            )}
+            <QuickActions
+              className={cn('md:col-span-2', isDemo || newest ? 'lg:col-span-4' : 'lg:col-span-12')}
+            />
+            {isDemo ? (
+              <>
+                <TopMisconceptions testId={DEMO_TEST} className={WIDE} />
+                <Suspense fallback={<Skeleton className="h-80 lg:col-span-4" />}>
+                  <RecheckChart
+                    testId={DEMO_TEST}
+                    subject="7A · Fractions"
+                    className="lg:col-span-4"
+                  />
+                </Suspense>
+              </>
+            ) : (
+              newest && (
+                <>
+                  <TopMisconceptions
+                    testId={newest.id}
+                    className={loop?.proved ? WIDE : 'md:col-span-2 lg:col-span-12'}
+                  />
+                  {loop?.proved && (
+                    <Suspense fallback={<Skeleton className="h-80 md:col-span-2 lg:col-span-4" />}>
+                      <RecheckChart
+                        testId={loop.proved.id}
+                        subject={subjectOf(loop.proved)}
+                        className="md:col-span-2 lg:col-span-4"
+                      />
+                    </Suspense>
+                  )}
+                </>
+              )
+            )}
+            <Suspense fallback={<Skeleton className="h-80 lg:col-span-12" />}>
+              <RecentPractice className="lg:col-span-12" />
+            </Suspense>
           </>
         )}
       </div>

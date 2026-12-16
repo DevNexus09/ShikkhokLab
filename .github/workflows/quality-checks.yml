@@ -1,0 +1,44 @@
+# Every two weeks in the pilot, and before a new prompt is released: how well sheets are read (E1) and
+# lessons are marked (E3), on answers and lessons of schools that agreed to it. Started by hand: each run
+# costs real money. The answer boxes live only on this machine, which is thrown away afterwards.
+# Needs a "quality" environment with the secrets DATABASE_URL (a read-only user), ANTHROPIC_API_KEY,
+# R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY (may read that bucket only).
+name: Quality checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      lessons:
+        description: How many reviewed lessons the coach marks again
+        default: '50'
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    environment: quality
+    defaults: { run: { working-directory: backend } }
+    env:
+      ENV: ci
+      LLM_MODE: real
+      DATABASE_URL: '${{ secrets.DATABASE_URL }}'
+      ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Fetch the answer boxes
+        run: uv run python -m app.jobs.quality "$RUNNER_TEMP/boxes"
+        env:
+          R2_ACCOUNT_ID: '${{ secrets.R2_ACCOUNT_ID }}'
+          R2_BUCKET: '${{ secrets.R2_BUCKET }}'
+          R2_ACCESS_KEY_ID: '${{ secrets.R2_ACCESS_KEY_ID }}'
+          R2_SECRET_ACCESS_KEY: '${{ secrets.R2_SECRET_ACCESS_KEY }}'
+      - name: Reading sheets (E1)
+        run: uv run python -m app.ai.eval_sheets "$RUNNER_TEMP/boxes"
+      - name: The coach next to mentors (E3)
+        if: '!cancelled()' # whatever the first one said
+        run: uv run python -m app.ai.eval_coach "$LESSONS"
+        env: { LESSONS: '${{ inputs.lessons }}' }

@@ -1,5 +1,6 @@
 import { Divide, Percent, Scale } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { Select } from '@/components/ui/Select'
 import { choiceCard } from '@/features/onboarding/choiceCard'
 import { cn } from '@/lib/cn'
@@ -83,6 +84,15 @@ export function ChooseStep({ topic, sectionId, sections, onTopic, onSection }: C
           </option>
         ))}
       </Select>
+      {sections?.length === 0 && (
+        <p>
+          You have no classes yet.{' '}
+          <Link to="/app/settings#classes" className="font-semibold text-primary-700 underline">
+            Add a class in Settings
+          </Link>{' '}
+          first.
+        </p>
+      )}
     </div>
   )
 }

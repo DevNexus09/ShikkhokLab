@@ -1,0 +1,38 @@
+# Our own hard rules (CLAUDE.md), checked in CI next to Semgrep's public rule sets.
+rules:
+  - id: anthropic-only-in-claude-py
+    languages: [python]
+    severity: ERROR
+    message: Only app/ai/claude.py calls Anthropic, so every call is budgeted and checked.
+    patterns: # its types may be named elsewhere
+      - pattern: import anthropic
+      - pattern-not: from anthropic.types.beta import $X
+    paths: { include: [backend/app], exclude: [backend/app/ai/claude.py] }
+  - id: google-only-in-speech-py
+    languages: [python]
+    severity: ERROR
+    message: Only app/ai/speech.py calls Google.
+    pattern: from google.cloud import $X
+    paths: { include: [backend/app], exclude: [backend/app/ai/speech.py] }
+  - id: no-sql-from-strings
+    languages: [python]
+    severity: ERROR
+    message: Pass values as parameters, never inside the SQL text.
+    pattern-either: [{ pattern: 'text(f"...")' }, { pattern: 'text("..." % ...)' }]
+    paths:
+      include: [backend/app]
+      exclude: [backend/app/db/seed.py, backend/app/db/views.py] # names from our own code
+  - id: no-raw-html
+    languages: [typescript]
+    severity: ERROR
+    message: Student and AI text must be shown as text.
+    pattern: <$T dangerouslySetInnerHTML={...} />
+    paths: { include: [src] }
+  - id: microphone-only-after-the-gate
+    languages: [typescript]
+    severity: ERROR
+    message: The microphone is opened only by src/lib/microphone.ts, after MicrophoneGate.
+    patterns:
+      - pattern: 'navigator.mediaDevices.getUserMedia({ ..., audio: $A, ... })'
+      - pattern-not: 'navigator.mediaDevices.getUserMedia({ ..., audio: false, ... })'
+    paths: { include: [src], exclude: [src/lib/microphone.ts] }

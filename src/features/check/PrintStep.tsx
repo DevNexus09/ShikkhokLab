@@ -1,26 +1,34 @@
 import { Printer } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { Button } from '@/components/ui/Button'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useAsync } from '@/lib/useAsync'
-import { getSheetQuestions } from '@/services/mockApi'
-import type { ClassSection, Topic } from '@/types'
+import { getPrintedSheets } from '@/services/api'
+import type { ClassSection, DiagnosticTest, PrintedSheet } from '@/types'
 import { DiagnosticSheet } from './DiagnosticSheet'
 
-type PrintStepProps = { topic: Topic; topicLabel: string; section: ClassSection }
+type PrintStepProps = { test: DiagnosticTest; section: ClassSection }
 
-export function PrintStep({ topic, topicLabel, section }: PrintStepProps) {
-  const { data: questions } = useAsync(() => getSheetQuestions(topic), `sheet:${topic}`)
+export function PrintStep({ test, section }: PrintStepProps) {
+  const {
+    data: sheets,
+    error,
+    reload,
+  } = useAsync(() => getPrintedSheets(test.id), `printed:${test.id}`)
 
-  if (!questions) return <Skeleton className="mx-auto aspect-[210/297] w-full max-w-[794px]" />
+  if (error) return <ErrorState error={error} onRetry={reload} />
+  if (!sheets) return <Skeleton className="mx-auto aspect-[210/297] w-full max-w-[794px]" />
 
-  const sheet = (
+  const sheet = (student: PrintedSheet, className?: string) => (
     <DiagnosticSheet
+      key={student.roll}
       school={section.school}
-      title={`Class ${section.classLevel} ${topicLabel} diagnostic`}
+      title={`Class ${section.classLevel} ${test.topic} ${test.recheckOf ? 're-check' : 'diagnostic'}`}
       sectionName={`Section ${section.section}`}
-      questions={questions}
-      className="shadow-lift"
+      questions={test.questions}
+      student={student}
+      className={className}
     />
   )
 
@@ -28,20 +36,20 @@ export function PrintStep({ topic, topicLabel, section }: PrintStepProps) {
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-700">
-          Print one sheet per student ({section.students.length} copies). Keep the black corner
-          squares visible when you photograph them.
+          Every student has their own copy ({sheets.length} pages), with their roll number in the
+          square code. Print at 100% size, and keep the four black corners visible in your photos.
         </p>
         <Button onClick={() => window.print()} iconLeft={<Printer />} className="sm:shrink-0">
           Print sheets
         </Button>
       </div>
       <figure className="rounded-xl bg-muted-100 p-3 sm:p-6">
-        {sheet}
+        {sheet(sheets[0], 'shadow-lift')}
         <figcaption className="mt-3 text-center text-xs text-muted-600">
-          A4 preview · 10 questions · fixed answer boxes
+          A4 preview of the first copy · {test.questions.length} questions · fixed answer boxes
         </figcaption>
       </figure>
-      {createPortal(<div className="print-root">{sheet}</div>, document.body)}
+      {createPortal(<div className="print-root">{sheets.map((s) => sheet(s))}</div>, document.body)}
     </div>
   )
 }

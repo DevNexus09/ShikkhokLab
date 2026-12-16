@@ -1,0 +1,47 @@
+{
+  "id": "DE-01",
+  "title": {
+    "en": "Longer decimal is bigger",
+    "bn": "দশমিকের পরে অঙ্ক বেশি হলে সংখ্যা বড়"
+  },
+  "topic": "decimals",
+  "description": "The student treats the digits after the point as a whole number: 25 is bigger than 5, so 0.25 is bigger than 0.5.",
+  "detectionRule": "Picks the decimal with more digits after the point when comparing, e.g. 0.25 > 0.5 or orders 0.7, 0.65, 0.072 from smallest to largest.",
+  "exampleItem": "Which is bigger, 0.25 or 0.5?",
+  "exampleWrongAnswer": "0.25",
+  "exampleCorrectAnswer": "0.5",
+  "aiBehaviour": {
+    "says": {
+      "bn": "০.২৫ বড়, কারণ ২৫ তো ৫-এর চেয়ে অনেক বড়।",
+      "en": "0.25 is bigger, because 25 is much bigger than 5."
+    },
+    "insistsWhen": "The teacher just says \"add a zero to make them the same length\" without meaning.",
+    "convincedBy": "Money: 50 paisa versus 25 paisa, or shading 0.5 and 0.25 on a 10×10 grid."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Taka and paisa",
+      "description": "Write 0.5 taka and 0.25 taka as paisa. Which would you rather have?",
+      "example": "\"Half a taka or a quarter of a taka for your jhalmuri?\""
+    },
+    {
+      "kind": "concrete-model",
+      "title": "Hundred-square grid",
+      "description": "Shade 0.5 and 0.25 on two 10×10 grids and compare.",
+      "example": "\"Count the shaded squares. Which grid has more?\""
+    },
+    {
+      "kind": "number-line",
+      "title": "Place them on 0 to 1",
+      "description": "Mark 0.5 at the middle and ask where 0.25 goes.",
+      "example": "\"Is 0.25 past the middle or before it?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 3: Decimals",
+    "learningOutcome": "Compare and order decimals using place value."
+  },
+  "prevalence": 74
+}

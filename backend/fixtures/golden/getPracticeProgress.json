@@ -1,0 +1,49 @@
+{
+  "trend": [
+    {
+      "date": "2026-11-13",
+      "overall": 2
+    },
+    {
+      "date": "2026-11-18",
+      "overall": 2.8
+    },
+    {
+      "date": "2026-11-24",
+      "overall": 3.6
+    },
+    {
+      "date": "2026-11-28",
+      "overall": 4.4
+    }
+  ],
+  "minutesThisMonth": 18,
+  "month": "2026-11",
+  "rubric": [
+    {
+      "key": "questions",
+      "label": "Questions asked",
+      "average": 3.5
+    },
+    {
+      "key": "cleared",
+      "label": "Misconceptions cleared",
+      "average": 3.5
+    },
+    {
+      "key": "clarity",
+      "label": "Clarity",
+      "average": 3.5
+    },
+    {
+      "key": "checking",
+      "label": "Checking for understanding",
+      "average": 3
+    },
+    {
+      "key": "inclusion",
+      "label": "Inclusion of all students",
+      "average": 2.5
+    }
+  ]
+}

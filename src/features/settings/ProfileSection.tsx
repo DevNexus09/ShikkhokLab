@@ -1,65 +1,116 @@
-import type { FormEvent } from 'react'
-import { useRoleUser } from '@/components/layout/useRoleUser'
+import { useState, type FormEvent } from 'react'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Card, CardBody, CardFooter, CardHeader } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { useToast } from '@/context/useToast'
+import { useRole } from '@/context/useRole'
+import { updateProfile, updateSchoolSettings } from '@/services/api'
+import type { Account } from '@/types'
+import { useSaveAccount } from './useSaveAccount'
 
-/** Profile for the demo persona of the current role. Saving only shows a toast. */
 export function ProfileSection() {
-  const user = useRoleUser()
-  const { toast } = useToast()
+  const { account } = useRole()
+  // Keyed by person, so switching the demo user resets the form.
+  return account ? <ProfileForm key={account.id} account={account} /> : null
+}
 
-  function save(e: FormEvent) {
+function ProfileForm({ account }: { account: Account }) {
+  const saveAccount = useSaveAccount()
+  const [busy, setBusy] = useState(false)
+
+  async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    toast({ title: 'Profile saved', tone: 'success' })
+    const form = new FormData(e.currentTarget)
+    const text = (name: string) => String(form.get(name) ?? '').trim()
+    setBusy(true)
+    const school = text('school')
+    const renamed =
+      !account.isAdmin ||
+      school === account.school ||
+      (await saveAccount(updateSchoolSettings({ name: school })))
+    if (renamed)
+      await saveAccount(
+        updateProfile({
+          name: text('name'),
+          nameBn: text('nameBn'),
+          subject: text('subject'),
+          yearsTeaching: Number(text('yearsTeaching')),
+        }),
+        'Profile saved',
+      )
+    setBusy(false)
   }
 
   return (
     <Card id="profile">
       <CardHeader title="Profile" description="How you appear to mentors and your principal." />
-      {!user ? (
-        <CardBody>
-          <Skeleton className="h-40" />
+      <form onSubmit={(e) => void save(e)}>
+        <CardBody className="space-y-5">
+          <div className="flex items-center gap-4">
+            <Avatar name={account.name} size="lg" />
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-ink">{account.name}</p>
+              <p className="truncate text-sm text-muted-600">{account.school}</p>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Full name (English)"
+              name="name"
+              required
+              maxLength={120}
+              defaultValue={account.name}
+              autoComplete="name"
+            />
+            <Input
+              label="Full name (Bangla)"
+              name="nameBn"
+              required
+              maxLength={120}
+              lang="bn"
+              defaultValue={account.nameBn}
+            />
+            <Input
+              label="School"
+              name="school"
+              required
+              maxLength={120}
+              defaultValue={account.school}
+              readOnly={!account.isAdmin}
+              hint={account.isAdmin ? undefined : 'Only your school admin can change this.'}
+            />
+            <Input
+              label="Subject"
+              name="subject"
+              required
+              maxLength={120}
+              defaultValue={account.subject}
+            />
+            <Input
+              label="Years teaching"
+              name="yearsTeaching"
+              type="number"
+              required
+              min={0}
+              max={60}
+              defaultValue={account.yearsTeaching}
+            />
+            <Input
+              label="Phone number"
+              type="tel"
+              readOnly
+              placeholder="Not set"
+              defaultValue={account.phone}
+              hint="Checked at sign-up. Used for log-in codes and SMS reminders."
+            />
+          </div>
         </CardBody>
-      ) : (
-        <form onSubmit={save} key={user.id}>
-          <CardBody className="space-y-5">
-            <div className="flex items-center gap-4">
-              <Avatar name={user.name} size="lg" />
-              <div className="min-w-0">
-                <p className="truncate font-semibold text-ink">{user.name}</p>
-                <p className="truncate text-sm text-muted-600">{user.school}</p>
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Input label="Full name (English)" defaultValue={user.name} autoComplete="name" />
-              <Input label="Full name (Bangla)" lang="bn" defaultValue={user.nameBn} />
-              <Input label="School" defaultValue={user.school} autoComplete="organization" />
-              <Input label="Subject" defaultValue={user.subject} />
-              <Input
-                label="Years teaching"
-                type="number"
-                min={0}
-                max={50}
-                defaultValue={user.yearsTeaching}
-              />
-              <Input
-                label="Phone number"
-                type="tel"
-                autoComplete="tel"
-                placeholder="01XXXXXXXXX"
-                hint="Used for SMS reminders only."
-              />
-            </div>
-          </CardBody>
-          <CardFooter>
-            <Button type="submit">Save profile</Button>
-          </CardFooter>
-        </form>
-      )}
+        <CardFooter>
+          <Button type="submit" loading={busy}>
+            Save profile
+          </Button>
+        </CardFooter>
+      </form>
     </Card>
   )
 }

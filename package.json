@@ -10,7 +10,14 @@
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "golden": "tsx --tsconfig tsconfig.app.json scripts/export-golden.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check:bundle": "VITE_API_MODE=http vite build --outDir node_modules/.cache/http-build --emptyOutDir --sourcemap && ! grep -lE 'services/[a-zA-Z]*[mM]ock|src/data/' node_modules/.cache/http-build/assets/*.map && node scripts/check-budget.mjs node_modules/.cache/http-build",
+    "test:e2e": "playwright test",
+    "api:types": "cd backend && uv run python -m app.openapi > openapi.json && cd .. && openapi-typescript backend/openapi.json -o src/types/api.gen.ts && prettier --write src/types/api.gen.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -22,22 +29,41 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "fake-indexeddb": "^6.2.9",
     "globals": "^17.15.0",
-    "playwright": "^1.65.2",
+    "jsdom": "^31.2.0",
+    "openapi-typescript": "^7.13.0",
+    "playwright": "^1.66.0",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "~6.0",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

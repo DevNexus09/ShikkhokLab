@@ -1,12 +1,13 @@
 import { Ellipsis, LogOut, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { Drawer } from '@/components/ui/Drawer'
 import { useLanguage } from '@/context/useLanguage'
 import { useRole } from '@/context/useRole'
 import { cn } from '@/lib/cn'
 import { LogoMark } from './Logo'
 import { NAV } from './nav'
+import { useSession } from './useSession'
 
 const MAX_TABS = 4
 const tabClass =
@@ -24,10 +25,10 @@ function TabIcon({ icon: Icon, active }: { icon: LucideIcon; active: boolean }) 
 
 /** Fixed bottom tab bar below 768px: first 4 pages, then "More" for the rest and extras. */
 export function MobileNav({ onOpenSathi }: { onOpenSathi: () => void }) {
-  const { role, setRole } = useRole()
+  const { account, role } = useRole()
+  const { signOut } = useSession()
   const { t } = useLanguage()
   const { pathname } = useLocation()
-  const navigate = useNavigate()
   const [moreOpen, setMoreOpen] = useState(false)
   const items = NAV[role]
   const tabs = items.slice(0, MAX_TABS)
@@ -126,13 +127,12 @@ export function MobileNav({ onOpenSathi }: { onOpenSathi: () => void }) {
             type="button"
             onClick={() => {
               close()
-              setRole('teacher')
-              navigate('/')
+              void signOut()
             }}
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-line font-semibold text-danger-700 transition-colors hover:bg-danger-50"
           >
             <LogOut aria-hidden="true" className="size-5" />
-            {t('shell.exitDemo')}
+            {t(account?.isDemo ? 'shell.exitDemo' : 'shell.signOut')}
           </button>
         </div>
       </Drawer>

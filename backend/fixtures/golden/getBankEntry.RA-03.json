@@ -1,0 +1,41 @@
+{
+  "id": "RA-03",
+  "title": {
+    "en": "Part-to-part read as part-to-whole",
+    "bn": "অংশ:অংশ অনুপাতকে অংশ:সমগ্র ভাবা"
+  },
+  "topic": "ratio",
+  "description": "Given a ratio like 2:3, the student assumes the first part is 2/3 of the total rather than 2/5.",
+  "detectionRule": "Converts a:b straight to a/b as the fraction of the whole, e.g. 2:3 boys to girls means 2/3 are boys.",
+  "exampleItem": "Boys to girls is 2:3. What fraction of the class are boys?",
+  "exampleWrongAnswer": "2/3",
+  "exampleCorrectAnswer": "2/5",
+  "aiBehaviour": {
+    "says": {
+      "bn": "২:৩ মানে তো ২/৩। একই জিনিস।",
+      "en": "2:3 just means 2/3. Same thing."
+    },
+    "insistsWhen": "The teacher writes ratios with a fraction bar.",
+    "convincedBy": "Counting a picture of 2 boys and 3 girls: 5 children, 2 of them boys."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Count the whole group",
+      "description": "Draw 2 boys and 3 girls. How many children altogether? How many are boys?",
+      "example": "\"Out of all 5 children, how many are boys?\""
+    },
+    {
+      "kind": "peer-discussion",
+      "title": "Bar model",
+      "description": "Draw a bar split into 2 + 3 equal boxes and label the whole.",
+      "example": "\"What does the whole bar stand for?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 4: Ratio and Proportion",
+    "learningOutcome": "Relate ratios to fractions of a whole."
+  },
+  "prevalence": 44
+}

@@ -16,4 +16,6 @@ export interface OnboardingDraft {
   classes: OnboardingClass[]
   noClassYet: boolean
   topics: Topic[]
+  /** Who signed the school's consent form for holding student data; empty if not signed yet. */
+  consentSignedBy: string
 }

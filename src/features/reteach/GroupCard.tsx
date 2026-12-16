@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { cn } from '@/lib/cn'
-import { getStudentName } from '@/services/mockApi'
+import { getStudent } from '@/services/api'
 import type { StudentGroup } from '@/types'
 
 type GroupCardProps = {
@@ -66,7 +66,8 @@ export function GroupCard({ group, others, onMove }: GroupCardProps) {
             <li className="text-sm text-muted-600">Drop a student here.</li>
           )}
           {group.studentIds.map((id) => {
-            const name = getStudentName(id) ?? id
+            const student = getStudent(id)
+            const name = student?.name ?? id
             return (
               <li
                 key={id}
@@ -82,7 +83,9 @@ export function GroupCard({ group, others, onMove }: GroupCardProps) {
                   className="hidden size-3.5 shrink-0 text-muted-500 md:pointer-fine:block"
                 />
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                <span className="shrink-0 text-xs text-muted-600">#{Number(id.split('-')[1])}</span>
+                {student && (
+                  <span className="shrink-0 text-xs text-muted-600">#{student.roll}</span>
+                )}
                 <select
                   aria-label={`Move ${name} to another group`}
                   value=""

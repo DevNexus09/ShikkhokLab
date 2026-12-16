@@ -21,14 +21,23 @@ export function LanguageToggle({ className, short }: { className?: string; short
           type="button"
           lang={code}
           aria-pressed={lang === code}
-          aria-label={short ? label : undefined}
           onClick={() => setLang(code)}
           className={cn(
             'min-h-11 rounded-md px-3 text-sm font-semibold transition-colors sm:min-h-9',
+            // The device's own font: this one word is not worth a 72 KB Bangla font on every page.
+            lang === 'en' && 'font-[system-ui]',
             lang === code ? 'bg-primary-600 text-white' : 'text-muted-700 hover:bg-muted-100',
           )}
         >
-          {short ? abbr : label}
+          {short ? (
+            // Name is "EN (English)": it starts with the visible text, as WCAG 2.5.3 asks.
+            <>
+              {abbr}
+              <span className="sr-only"> ({label})</span>
+            </>
+          ) : (
+            label
+          )}
         </button>
       ))}
     </div>

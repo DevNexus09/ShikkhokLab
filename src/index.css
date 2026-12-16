@@ -1,3 +1,8 @@
+/* From our own site. Each file covers one script, and browsers fetch only those a page uses. */
+@import './fonts.css';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource/kalam/400.css';
+@import '@fontsource/kalam/700.css';
 @import 'tailwindcss';
 
 /* Sidebar rail is open while hovered, while a keyboard user is inside it, or when toggled. */
@@ -9,7 +14,8 @@
 }
 
 @theme {
-  --font-display: 'Bricolage Grotesque', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Bricolage Grotesque Variable', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-body);
   /* Kalam has no Bangla glyphs; Bangla falls through to Hind Siliguri. */
@@ -74,7 +80,7 @@
   --color-muted-200: #e2ded5;
   --color-muted-300: #cbc5ba;
   --color-muted-400: #a39c90;
-  --color-muted-500: #7d776d;
+  --color-muted-500: #706a61; /* text: ≥4.5:1 (AA) on white, surface and muted-50/100 */
   --color-muted-600: #625d55;
   --color-muted-700: #4a4640;
   --color-muted-800: #33302c;
@@ -246,6 +252,9 @@
   .print-break {
     break-before: page;
     page-break-before: always;
+  }
+  .print-root .sheet-paper + .sheet-paper {
+    break-before: page;
   }
   .print-root .sheet-paper {
     width: 210mm;

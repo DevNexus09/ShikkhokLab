@@ -1,0 +1,41 @@
+{
+  "id": "FR-04",
+  "title": {
+    "en": "Equivalent fractions by adding the same number",
+    "bn": "লব ও হরে একই সংখ্যা যোগ করে সমতুল ভগ্নাংশ"
+  },
+  "topic": "fractions",
+  "description": "The student makes \"equivalent\" fractions by adding the same number to the top and bottom, applying additive rather than multiplicative thinking.",
+  "detectionRule": "For a/b = ?/n, answers a + (n - b). For example 2/3 = ?/6 gives 5.",
+  "exampleItem": "2/3 = ?/6",
+  "exampleWrongAnswer": "5",
+  "exampleCorrectAnswer": "4",
+  "aiBehaviour": {
+    "says": {
+      "bn": "নিচে ৩ যোগ করে ৬ হলো, তাই উপরেও ৩ যোগ করব। ২ আর ৩ মিলে ৫।",
+      "en": "I added 3 at the bottom to get 6, so I add 3 on top too. 2 plus 3 is 5."
+    },
+    "insistsWhen": "Examples only use doubling, where adding and multiplying can look alike to them.",
+    "convincedBy": "Drawing 2/3 and 5/6 as bars of the same length and seeing the shaded amounts differ."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Cut every piece again",
+      "description": "Shade 2/3 of a strip, then cut each third in half. Count the new pieces.",
+      "example": "\"Every piece became 2 pieces. So how many shaded pieces now?\""
+    },
+    {
+      "kind": "counter-example",
+      "title": "1/2 and 2/3",
+      "description": "Adding 1 to top and bottom of 1/2 gives 2/3. Ask whether half a roti equals two-thirds of one.",
+      "example": "\"Is 1/2 the same as 2/3? Your rule says yes.\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 2: Fractions",
+    "learningOutcome": "Generate equivalent fractions and simplify fractions."
+  },
+  "prevalence": 39
+}

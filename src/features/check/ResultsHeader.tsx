@@ -1,48 +1,12 @@
-import { BookOpen, Mic, Printer } from 'lucide-react'
-import { createPortal } from 'react-dom'
-import { Button } from '@/components/ui/Button'
+import { BookOpen, Mic, TrendingUp } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { PageHeader } from '@/components/ui/PageHeader'
-import { useAsync } from '@/lib/useAsync'
-import { getReCheck } from '@/services/mockApi'
 import type { CheckResults } from '@/types'
-import { DiagnosticSheet } from './DiagnosticSheet'
 
 type ResultsHeaderProps = { results: CheckResults; needCheck: number }
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-
-/** Prints the 5-question re-check through the same print-only sheet as a new diagnostic. */
-function PrintRecheck({ results }: { results: CheckResults }) {
-  const { test, section } = results
-  const { data, error } = useAsync(() => getReCheck(test.id), `recheck:${test.id}`)
-  return (
-    <>
-      <Button
-        variant="outline"
-        iconLeft={<Printer />}
-        disabled={!data}
-        title={error ? 'No re-check is set up for this test yet' : undefined}
-        onClick={() => window.print()}
-      >
-        Print re-check
-      </Button>
-      {data &&
-        createPortal(
-          <div className="print-root">
-            <DiagnosticSheet
-              school={section.school}
-              title={`Class ${section.classLevel} ${test.topic} re-check`}
-              sectionName={`Section ${section.section}`}
-              questions={data.questions}
-            />
-          </div>,
-          document.body,
-        )}
-    </>
-  )
-}
 
 export function ResultsHeader({ results, needCheck }: ResultsHeaderProps) {
   const { test, section } = results
@@ -65,15 +29,23 @@ export function ResultsHeader({ results, needCheck }: ResultsHeaderProps) {
         </>
       }
       actions={
-        <>
-          <ButtonLink to={`/app/practise?fromTest=${test.id}`}>
-            <Mic aria-hidden="true" /> Rehearse this
+        test.recheckOf ? (
+          <ButtonLink to={`/app/prove/${test.recheckOf}`}>
+            <TrendingUp aria-hidden="true" /> Before and after
           </ButtonLink>
-          <ButtonLink to={`/app/reteach/${test.id}`} variant="outline">
-            <BookOpen aria-hidden="true" /> Reteach pack
-          </ButtonLink>
-          <PrintRecheck results={results} />
-        </>
+        ) : (
+          <>
+            <ButtonLink to={`/app/practise?fromTest=${test.id}`}>
+              <Mic aria-hidden="true" /> Rehearse this
+            </ButtonLink>
+            <ButtonLink to={`/app/reteach/${test.id}`} variant="outline">
+              <BookOpen aria-hidden="true" /> Reteach pack
+            </ButtonLink>
+            <ButtonLink to={`/app/prove?test=${test.id}`} variant="outline">
+              <TrendingUp aria-hidden="true" /> Re-check
+            </ButtonLink>
+          </>
+        )
       }
     />
   )

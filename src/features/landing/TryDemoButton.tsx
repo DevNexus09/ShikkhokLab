@@ -7,11 +7,11 @@ import {
   School,
 } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useSession } from '@/components/layout/useSession'
 import { Button, type ButtonProps } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
-import { useRole } from '@/context/useRole'
 import { DEMOS } from '@/features/login/demos'
+import { DEMO_LOGIN } from '@/services/api'
 import type { Role } from '@/types'
 
 const ICONS: Record<Role, LucideIcon> = {
@@ -24,8 +24,8 @@ const ICONS: Record<Role, LucideIcon> = {
 /** Opens a role picker and drops the visitor straight into that demo, skipping login. */
 export function TryDemoButton(props: ButtonProps) {
   const [open, setOpen] = useState(false)
-  const navigate = useNavigate()
-  const { setRole } = useRole()
+  const { signInDemo } = useSession()
+  if (!DEMO_LOGIN) return null
 
   return (
     <>
@@ -43,10 +43,7 @@ export function TryDemoButton(props: ButtonProps) {
               <li key={d.role}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setRole(d.role)
-                    navigate(d.to)
-                  }}
+                  onClick={() => void signInDemo(d.role, d.to)}
                   className="group flex min-h-16 w-full items-center gap-3 rounded-xl border border-line bg-white px-3 py-3 text-left transition-colors hover:border-primary-300 hover:bg-primary-50 sm:px-4"
                 >
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700 transition-colors group-hover:bg-primary-100">

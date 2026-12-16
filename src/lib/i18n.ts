@@ -29,12 +29,27 @@ const en = {
   'shell.openMenu': 'Expand menu',
   'shell.closeMenu': 'Collapse menu',
   'shell.notifications': 'Notifications',
+  'shell.noNotifications': 'Nothing yet.',
+  'shell.markRead': 'Mark as read',
   'shell.account': 'Account menu',
   'shell.switchRole': 'Switch role (demo)',
   'shell.banner': 'Prototype preview: all data is sample data',
   'shell.exitDemo': 'Exit demo',
+  'shell.signOut': 'Sign out',
   'shell.dismissBanner': 'Dismiss notice',
   'shell.skip': 'Skip to content',
+  'shell.admin': 'Admin console',
+
+  'feedback.open': 'Send feedback',
+  'feedback.about': 'Tell us what went wrong or what would help. Our team reads every note.',
+  'feedback.note': 'What happened?',
+  'feedback.screenshot': 'Screenshot (optional)',
+  'feedback.warning':
+    'Check the picture first: cover or crop out student names. It is deleted after 30 days.',
+  'feedback.preview': 'The picture that will be sent',
+  'feedback.send': 'Send',
+  'feedback.sent': 'Thank you. We have your note.',
+  'feedback.noPicture': 'We have your note, but the picture did not arrive.',
 
   'sathi.subtitle': 'Answers only from your data and the bank',
   'sathi.greeting':
@@ -95,6 +110,7 @@ const en = {
 } as const
 
 export type TKey = keyof typeof en
+export const T_KEYS = Object.keys(en) as TKey[]
 
 const bn: Record<TKey, string> = {
   'nav.home': 'হোম',
@@ -124,12 +140,27 @@ const bn: Record<TKey, string> = {
   'shell.openMenu': 'মেনু বড় করুন',
   'shell.closeMenu': 'মেনু ছোট করুন',
   'shell.notifications': 'বিজ্ঞপ্তি',
+  'shell.noNotifications': 'এখনো কিছু নেই।',
+  'shell.markRead': 'পড়া হয়েছে বলে চিহ্নিত করুন',
   'shell.account': 'অ্যাকাউন্ট মেনু',
   'shell.switchRole': 'ভূমিকা বদলান (ডেমো)',
   'shell.banner': 'প্রোটোটাইপ প্রিভিউ: সব তথ্যই নমুনা তথ্য',
   'shell.exitDemo': 'ডেমো থেকে বের হন',
+  'shell.signOut': 'সাইন আউট',
   'shell.dismissBanner': 'বার্তাটি বন্ধ করুন',
   'shell.skip': 'মূল অংশে যান',
+  'shell.admin': 'অ্যাডমিন কনসোল',
+
+  'feedback.open': 'মতামত পাঠান',
+  'feedback.about': 'কী সমস্যা হলো বা কী হলে ভালো হয়, লিখুন। আমাদের দল প্রতিটি লেখা পড়ে।',
+  'feedback.note': 'কী হয়েছে?',
+  'feedback.screenshot': 'স্ক্রিনশট (ঐচ্ছিক)',
+  'feedback.warning':
+    'আগে ছবিটি দেখে নিন: শিক্ষার্থীর নাম থাকলে ঢেকে বা কেটে দিন। ৩০ দিন পর ছবিটি মুছে ফেলা হয়।',
+  'feedback.preview': 'যে ছবিটি পাঠানো হবে',
+  'feedback.send': 'পাঠান',
+  'feedback.sent': 'ধন্যবাদ। আপনার লেখা পেয়েছি।',
+  'feedback.noPicture': 'আপনার লেখা পেয়েছি, কিন্তু ছবিটি পৌঁছায়নি।',
 
   'sathi.subtitle': 'শুধু আপনার তথ্য আর ভান্ডার থেকে উত্তর',
   'sathi.greeting': 'স্বাগতম! আপনার ক্লাস, অনুশীলন আর ভুল ধারণার ভান্ডার নিয়ে প্রশ্ন করুন।',

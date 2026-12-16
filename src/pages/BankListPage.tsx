@@ -8,7 +8,7 @@ import { Select } from '@/components/ui/Select'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { BankCard } from '@/features/bank/BankCard'
 import { useAsync } from '@/lib/useAsync'
-import { getBank } from '@/services/mockApi'
+import { getBank } from '@/services/api'
 
 type Sort = 'most' | 'least'
 
@@ -75,6 +75,7 @@ export function BankListPage() {
         <div
           className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
           aria-busy="true"
+          role="status"
           aria-label="Loading bank"
         >
           {[0, 1, 2, 3, 4, 5].map((i) => (

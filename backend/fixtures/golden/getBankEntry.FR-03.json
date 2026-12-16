@@ -1,0 +1,41 @@
+{
+  "id": "FR-03",
+  "title": {
+    "en": "Parts do not need to be equal",
+    "bn": "ভাগগুলো সমান হওয়া জরুরি নয়"
+  },
+  "topic": "fractions",
+  "description": "The student counts parts without checking that they are equal: one shaded piece out of three pieces is \"1/3\" even when the pieces are different sizes.",
+  "detectionRule": "Names a fraction for a shape split into unequal parts, or says one of 4 unequal pieces is 1/4.",
+  "exampleItem": "A shape is cut into 3 unequal pieces and 1 is shaded. Is 1/3 shaded?",
+  "exampleWrongAnswer": "Yes, 1/3",
+  "exampleCorrectAnswer": "No, the parts are not equal",
+  "aiBehaviour": {
+    "says": {
+      "bn": "তিনটা টুকরো, একটা রং করা, তাহলে ১/৩।",
+      "en": "Three pieces, one coloured, so 1/3."
+    },
+    "insistsWhen": "Pictures are always drawn neatly in equal parts, so the equal-parts condition is never tested.",
+    "convincedBy": "A fair-share story: would you be happy with the smallest of three unequal pieces of cake?"
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Unfair cake",
+      "description": "Cut a paper cake into 3 clearly unequal pieces and offer a student the smallest one as \"their third\".",
+      "example": "\"Here is your 1/3. Happy?\""
+    },
+    {
+      "kind": "peer-discussion",
+      "title": "Sort the shapes",
+      "description": "Groups sort cards into \"shows 1/3\" and \"does not show 1/3\" and must justify each.",
+      "example": "\"Put it in the yes pile only if you can prove the parts are equal.\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 2: Fractions",
+    "learningOutcome": "Represent fractions as equal parts of a whole and of a set."
+  },
+  "prevalence": 46
+}

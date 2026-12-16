@@ -1,0 +1,136 @@
+# Expected status for every endpoint. tests/integration/test_authz_matrix.py fails if a route is
+# missing here. One status = the endpoint names no object. Three = own / same school, someone
+# else's / another school's. For a mentor, "own" is a session one of their teachers shared; for a
+# principal, anything in their school.
+# T teacher, N new teacher, M mentor, P principal (who is also the demo school's admin).
+
+public:
+  - GET /health
+  - GET /ready
+  - GET /health/jobs # for the uptime monitor; names no school or person
+  - POST /client-errors # a page can break before anyone signs in
+  - GET /auth/session
+  - POST /auth/signup
+  - POST /auth/otp/request
+  - POST /auth/otp/verify
+  - POST /auth/login
+  - POST /auth/demo
+  - POST /auth/password/forgot
+  - POST /auth/password/reset
+  - PUT /local-files/{key:path} # needs a signed address; local and CI only
+
+# Our own staff only, so 403 for every role in a school. See test_admin.py for what staff get.
+platform:
+  - POST /admin/unlock # needs no code yet: it takes the code
+  - GET /admin/schools
+  - PATCH /admin/schools/{admin_school_id}
+  - GET /admin/schools/{admin_school_id}/users
+  - GET /admin/jobs
+  - POST /admin/jobs/{job_id}/retry
+  - GET /admin/spend
+  - GET /admin/pilot
+  - GET /admin/feedback
+  - PATCH /admin/feedback/{report_id}
+  - GET /admin/feedback/{report_id}/screenshot
+
+signed_in:
+  POST /auth/logout: { T: 200, N: 200, M: 200, P: 200 }
+  POST /auth/logout/others: { T: 200, N: 200, M: 200, P: 200 }
+  POST /auth/email/send: { T: 200, N: 200, M: 200, P: 200 }
+  POST /auth/email/verify: { T: 400, N: 400, M: 400, P: 400 } # the token is wrong on purpose
+  POST /onboarding: { T: 200, N: 200, M: 200, P: 200 } # already set up: changes nothing
+  GET /me: { T: 200, N: 200, M: 200, P: 200 }
+  PATCH /me: { T: 200, N: 200, M: 200, P: 200 }
+  PATCH /me/preferences: { T: 200, N: 200, M: 200, P: 200 }
+  POST /me/export: { T: 200, N: 200, M: 200, P: 200 }
+  GET /me/mentor: { T: 200, N: 200, M: 403, P: 403 }
+  PATCH /school/settings: { T: 403, N: 403, M: 403, P: 200 } # admins only
+  POST /school/consent: { T: 403, N: 403, M: 403, P: 200 } # admins only
+  POST /school/consent/document: { T: 403, N: 403, M: 403, P: 200 } # admins only
+  POST /school/quality-consent: { T: 403, N: 403, M: 403, P: 200 } # admins only
+  DELETE /school/quality-consent: { T: 403, N: 403, M: 403, P: 200 } # admins only
+  GET /school/team: { T: 403, N: 403, M: 403, P: 200 } # admins only, as are the next three
+  POST /school/invites: { T: 403, N: 403, M: 403, P: 200 }
+  DELETE /school/invites/{invite_id}:
+    { T: 403/403/403, N: 403/403/403, M: 403/403/403, P: 200/200/404 }
+  PATCH /school/members/{member_id}:
+    { T: 403/403/403, N: 403/403/403, M: 403/403/403, P: 200/200/404 }
+  POST /school/members/{member_id}/remove: # 409: they have classes, and nobody takes them over
+    { T: 403/403/403, N: 403/403/403, M: 403/403/403, P: 409/409/404 }
+  GET /invites: { T: 200, N: 200, M: 200, P: 200 } # the caller's own
+  POST /invites/{invite_id}/accept: # real invitations, but for other people's phones
+    { T: 404/404/404, N: 404/404/404, M: 404/404/404, P: 404/404/404 }
+  GET /teachers: { T: 403, N: 403, M: 200, P: 200 }
+  GET /notifications: { T: 200, N: 200, M: 200, P: 200 }
+  POST /notifications/{notification_id}/read: { T: 200, N: 200, M: 200, P: 200 } # a notice for all
+  POST /feedback: { T: 200, N: 200, M: 200, P: 200 }
+  GET /personas: { T: 200, N: 200, M: 200, P: 200 }
+  GET /sections: { T: 200, N: 200, M: 403, P: 200 }
+  POST /sections: { T: 200, N: 200, M: 403, P: 200 } # P as admin
+  GET /sections/{section_id}: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 200/200/404 }
+  POST /sections/{section_id}/students:import: # P as admin
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 200/200/404 }
+  GET /tests: { T: 200, N: 200, M: 403, P: 200 }
+  GET /tests/{test_id}: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /tests: { T: 200, N: 200, M: 403, P: 403 }
+  GET /tests/{test_id}/sheets: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /tests/{test_id}/photos: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /tests/{test_id}/photos: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  PATCH /tests/{test_id}/photos/{photo_id}:
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  DELETE /tests/{test_id}/photos/{photo_id}:
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /tests/{test_id}/process: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /tests/{test_id}/events: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  PATCH /tests/{test_id}/answers/{student_id}/{number}:
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /tests/{test_id}/crops/{student_id}/{number}: # no photo is stored for sample data
+    { T: 404/404/404, N: 404/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /bank/drafts: { T: 404, N: 404, M: 403, P: 403 } # no such pattern; see test_reading.py
+  GET /tests/{test_id}/results: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /sheets/{topic}/questions: { T: 200, N: 200, M: 403, P: 403 }
+  GET /bank: { T: 200, N: 200, M: 200, P: 200 }
+  GET /bank/{entry_id}: { T: 200, N: 200, M: 200, P: 200 }
+  GET /bank/{entry_id}/sightings: { T: 200, N: 200, M: 200, P: 200 }
+  GET /practise/readiness: { T: 403, N: 200, M: 403, P: 403 }
+  GET /practise/sessions: { T: 200, N: 200, M: 403, P: 403 }
+  GET /practise/progress: { T: 200, N: 200, M: 403, P: 403 }
+  GET /practise/sim-script: { T: 200, N: 200, M: 403, P: 403 }
+  GET /practise/sessions/{session_id}:
+    { T: 200/404/404, N: 200/404/404, M: 200/404/404, P: 403/403/403 }
+  POST /practise/sessions: { T: 200, N: 200, M: 403, P: 403 }
+  GET /practise/sessions/{session_id}/lesson:
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /practise/sessions/{session_id}/connect: # 409: the sample sessions are over
+    { T: 409/404/404, N: 409/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /practise/sessions/{session_id}/end: # over already: changes nothing
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /practise/sessions/{session_id}/share:
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /mentor/inbox: { T: 403, N: 403, M: 200, P: 403 }
+  GET /mentor/agreement: { T: 403, N: 403, M: 200, P: 403 }
+  POST /mentor/reviews/{session_id}:
+    { T: 403/403/403, N: 403/403/403, M: 200/404/404, P: 403/403/403 }
+  GET /rechecks: { T: 200, N: 200, M: 403, P: 403 }
+  POST /rechecks: { T: 200, N: 200, M: 403, P: 403 }
+  POST /rechecks/{test_id}/printed:
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /rechecks/{test_id}: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /rechecks/{test_id}/draft: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /prove/{test_id}: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /reteach/{test_id}: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  PATCH /reteach/{test_id}: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /reteach/{test_id}/status: { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /reteach/{test_id}:generate: # there is one already: changes nothing
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  PATCH /reteach/{test_id}/groups:
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  POST /reteach/{test_id}/rewrite-bn:
+    { T: 200/404/404, N: 200/404/404, M: 403/403/403, P: 403/403/403 }
+  GET /dashboard/teacher: { T: 200, N: 200, M: 403, P: 403 }
+  GET /principal/stats: { T: 403, N: 403, M: 403, P: 200 }
+  GET /principal/summary: { T: 403, N: 403, M: 403, P: 200 }
+  POST /principal/reports: { T: 403, N: 403, M: 403, P: 200 }
+  POST /sathi/messages: { T: 200, N: 200, M: 200, P: 200 }
+  GET /sathi/suggestions: { T: 200, N: 200, M: 200, P: 200 }
+  GET /help/snippets: { T: 200, N: 200, M: 200, P: 200 }

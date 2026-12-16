@@ -3,17 +3,12 @@ import { Link } from 'react-router-dom'
 import { Badge, type BadgeTone } from '@/components/ui/Badge'
 import { Card, CardHeader } from '@/components/ui/Card'
 import { cn } from '@/lib/cn'
+import type { LoopStatus, LoopStep } from './useLoop'
 
-type Status = 'done' | 'active' | 'todo'
-
-const STEPS: { label: string; detail: string; to: string; status: Status }[] = [
-  { label: 'Check', detail: 'Diagnostic marked', to: '/app/check/t-7a-fractions', status: 'done' },
-  { label: 'Practise', detail: '4 rehearsals', to: '/app/practise', status: 'done' },
-  { label: 'Teach', detail: 'Reteach lesson', to: '/app/reteach/t-7a-fractions', status: 'active' },
-  { label: 'Prove', detail: 'Run the re-check', to: '/app/prove', status: 'todo' },
-]
-
-const STATUS: Record<Status, { text: string; tone: BadgeTone; icon: typeof Check; dot: string }> = {
+const STATUS: Record<
+  LoopStatus,
+  { text: string; tone: BadgeTone; icon: typeof Check; dot: string }
+> = {
   done: { text: 'Done', tone: 'success', icon: Check, dot: 'bg-primary-600 text-white' },
   active: {
     text: 'In progress',
@@ -29,12 +24,14 @@ const STATUS: Record<Status, { text: string; tone: BadgeTone; icon: typeof Check
   },
 }
 
-export function LoopTracker({ className }: { className?: string }) {
+type LoopTrackerProps = { steps: LoopStep[]; subject: string; className?: string }
+
+export function LoopTracker({ steps, subject, className }: LoopTrackerProps) {
   return (
     <Card className={className}>
-      <CardHeader title="Your loop this week" description="7A · Fractions" />
+      <CardHeader title="Your loop this week" description={subject} />
       <ol className="flex flex-col gap-2 p-4 sm:flex-row sm:gap-0 sm:p-5">
-        {STEPS.map((step, i) => {
+        {steps.map((step, i) => {
           const s = STATUS[step.status]
           return (
             <li key={step.label} className="flex flex-1 items-center sm:min-w-0">
@@ -60,7 +57,7 @@ export function LoopTracker({ className }: { className?: string }) {
                 </span>
                 <Badge tone={s.tone}>{s.text}</Badge>
               </Link>
-              {i < STEPS.length - 1 && (
+              {i < steps.length - 1 && (
                 <ChevronRight
                   aria-hidden="true"
                   className="mx-1 hidden size-4 shrink-0 text-muted-400 sm:block"

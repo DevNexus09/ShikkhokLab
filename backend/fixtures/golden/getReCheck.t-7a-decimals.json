@@ -1,0 +1,72 @@
+{
+  "id": "rc-7a-decimals",
+  "testId": "t-7a-decimals",
+  "date": "2026-12-04",
+  "status": "printed",
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "Which is bigger, 0.6 or 0.45?",
+      "promptBn": "০.৬ আর ০.৪৫-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "0.6",
+      "predicted": [
+        {
+          "misconceptionId": "DE-01",
+          "answer": "0.45"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "prompt": "Which is bigger, 0.3 or 0.38?",
+      "promptBn": "০.৩ আর ০.৩৮-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "0.38",
+      "predicted": [
+        {
+          "misconceptionId": "DE-02",
+          "answer": "0.3"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "prompt": "0.7 × 10 = ?",
+      "promptBn": "০.৭ × ১০ = ?",
+      "correctAnswer": "7",
+      "predicted": [
+        {
+          "misconceptionId": "DE-03",
+          "answer": "0.70"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "prompt": "Is 8 × 0.5 bigger or smaller than 8?",
+      "promptBn": "৮ × ০.৫ কি ৮-এর চেয়ে বড় না ছোট?",
+      "correctAnswer": "Smaller",
+      "predicted": [
+        {
+          "misconceptionId": "DE-04",
+          "answer": "Bigger"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "prompt": "0.9 + 0.2 = ?",
+      "promptBn": "০.৯ + ০.২ = ?",
+      "correctAnswer": "1.1",
+      "predicted": [
+        {
+          "misconceptionId": "DE-05",
+          "answer": "0.11"
+        }
+      ]
+    }
+  ],
+  "studentsChecked": 0,
+  "averageScoreBefore": 0,
+  "averageScoreAfter": 0,
+  "results": []
+}

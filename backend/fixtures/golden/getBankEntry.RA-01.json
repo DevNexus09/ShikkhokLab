@@ -1,0 +1,41 @@
+{
+  "id": "RA-01",
+  "title": {
+    "en": "Ratio as a difference",
+    "bn": "অনুপাতকে পার্থক্য হিসেবে দেখা"
+  },
+  "topic": "ratio",
+  "description": "The student keeps the difference between quantities constant instead of the multiplicative relationship. To scale 2:3 they add 2 to each part and get 4:5.",
+  "detectionRule": "Scales a ratio by adding the same amount to both parts, e.g. 2:3 = 4:5 or 6:? from 3:5 gives 8.",
+  "exampleItem": "A recipe uses 2 cups rice to 3 cups water. With 4 cups rice, how much water?",
+  "exampleWrongAnswer": "5 cups",
+  "exampleCorrectAnswer": "6 cups",
+  "aiBehaviour": {
+    "says": {
+      "bn": "চাল ২ কাপ বেড়েছে, তাই পানিও ২ কাপ বাড়বে। ৫ কাপ।",
+      "en": "The rice went up by 2 cups, so the water goes up by 2 too. 5 cups."
+    },
+    "insistsWhen": "The numbers are small enough that adding \"looks right\".",
+    "convincedBy": "Doubling the whole recipe in a table: two lots of 2:3 is 4:6, and asking whose khichuri would be too dry."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Ratio table",
+      "description": "Build the recipe one batch at a time in a table: 2:3, 4:6, 6:9.",
+      "example": "\"One batch more means another 2 cups rice and another 3 cups water.\""
+    },
+    {
+      "kind": "counter-example",
+      "title": "Big jump",
+      "description": "Using their rule, 2:3 becomes 100:101. Is that still the same recipe?",
+      "example": "\"100 cups rice with 101 cups water. Will that cook the same?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 4: Ratio and Proportion",
+    "learningOutcome": "Form equivalent ratios and solve simple proportion problems."
+  },
+  "prevalence": 62
+}

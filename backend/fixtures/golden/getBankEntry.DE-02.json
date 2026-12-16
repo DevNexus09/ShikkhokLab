@@ -1,0 +1,41 @@
+{
+  "id": "DE-02",
+  "title": {
+    "en": "Shorter decimal is bigger",
+    "bn": "দশমিকের পরে অঙ্ক কম হলে সংখ্যা বড়"
+  },
+  "topic": "decimals",
+  "description": "Having learnt that tenths are bigger than hundredths, the student overcorrects: any number with only tenths beats one with hundredths, so 0.4 > 0.45.",
+  "detectionRule": "Picks the shorter decimal when the longer one is actually bigger, e.g. 0.4 > 0.45.",
+  "exampleItem": "Which is bigger, 0.4 or 0.45?",
+  "exampleWrongAnswer": "0.4",
+  "exampleCorrectAnswer": "0.45",
+  "aiBehaviour": {
+    "says": {
+      "bn": "০.৪ বড়, কারণ দশমাংশ শতাংশের চেয়ে বড়।",
+      "en": "0.4 is bigger, because tenths are bigger than hundredths."
+    },
+    "insistsWhen": "The class has just been warned about \"longer is bigger\" and they apply the opposite rule.",
+    "convincedBy": "Writing 0.4 as 0.40 on a place-value chart and comparing 40 hundredths with 45 hundredths."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Place-value chart",
+      "description": "Put both numbers in ones / tenths / hundredths columns and compare column by column.",
+      "example": "\"Same tenths. Now who has more hundredths?\""
+    },
+    {
+      "kind": "counter-example",
+      "title": "0.4 vs 0.49",
+      "description": "Ask whether 0.4 is bigger than 0.49. Their rule says yes; money says no.",
+      "example": "\"40 paisa or 49 paisa?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 3: Decimals",
+    "learningOutcome": "Compare and order decimals using place value."
+  },
+  "prevalence": 31
+}

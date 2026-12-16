@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useAsync } from '@/lib/useAsync'
-import { getBankSightings } from '@/services/mockApi'
+import { getBankSightings } from '@/services/api'
 
 export function SeenInClasses({ id }: { id: string }) {
   const { data } = useAsync(() => getBankSightings(id), `sightings:${id}`)

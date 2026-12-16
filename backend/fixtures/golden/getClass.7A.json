@@ -1,0 +1,250 @@
+{
+  "id": "7A",
+  "classLevel": 7,
+  "section": "A",
+  "name": "Class 7 · Section A",
+  "school": "Green Valley School, Dhaka",
+  "teacherId": "tch-ashish",
+  "students": [
+    {
+      "id": "7A-01",
+      "roll": 1,
+      "name": "Rina Akter",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-02",
+      "roll": 2,
+      "name": "Tomal Hossain",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-03",
+      "roll": 3,
+      "name": "Farhan Ahmed",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-04",
+      "roll": 4,
+      "name": "Nabila Jahan",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-05",
+      "roll": 5,
+      "name": "Arif Rahman",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-06",
+      "roll": 6,
+      "name": "Sadia Islam",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-07",
+      "roll": 7,
+      "name": "Mahin Chowdhury",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-08",
+      "roll": 8,
+      "name": "Tasnim Ferdous",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-09",
+      "roll": 9,
+      "name": "Rakib Hasan",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-10",
+      "roll": 10,
+      "name": "Jannatul Ferdous",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-11",
+      "roll": 11,
+      "name": "Shakil Ahmed",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-12",
+      "roll": 12,
+      "name": "Moumita Das",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-13",
+      "roll": 13,
+      "name": "Imran Kabir",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-14",
+      "roll": 14,
+      "name": "Sumaiya Khatun",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-15",
+      "roll": 15,
+      "name": "Rifat Karim",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-16",
+      "roll": 16,
+      "name": "Ayesha Siddika",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-17",
+      "roll": 17,
+      "name": "Nayeem Uddin",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-18",
+      "roll": 18,
+      "name": "Lamia Sultana",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-19",
+      "roll": 19,
+      "name": "Tanjim Alam",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-20",
+      "roll": 20,
+      "name": "Priya Saha",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-21",
+      "roll": 21,
+      "name": "Sajid Mahmud",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-22",
+      "roll": 22,
+      "name": "Fariha Tabassum",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-23",
+      "roll": 23,
+      "name": "Ashraful Islam",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-24",
+      "roll": 24,
+      "name": "Bristi Roy",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-25",
+      "roll": 25,
+      "name": "Mehedi Hasan",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-26",
+      "roll": 26,
+      "name": "Anika Tahsin",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-27",
+      "roll": 27,
+      "name": "Ridoy Sarker",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-28",
+      "roll": 28,
+      "name": "Sanjida Akter",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-29",
+      "roll": 29,
+      "name": "Fahim Faisal",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-30",
+      "roll": 30,
+      "name": "Tahmina Begum",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-31",
+      "roll": 31,
+      "name": "Junayed Hossain",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-32",
+      "roll": 32,
+      "name": "Orpita Biswas",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-33",
+      "roll": 33,
+      "name": "Shuvo Paul",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-34",
+      "roll": 34,
+      "name": "Mim Akter",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-35",
+      "roll": 35,
+      "name": "Ahnaf Tahmid",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-36",
+      "roll": 36,
+      "name": "Rumana Parvin",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-37",
+      "roll": 37,
+      "name": "Ovi Chakraborty",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-38",
+      "roll": 38,
+      "name": "Sharmin Nahar",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-39",
+      "roll": 39,
+      "name": "Zubair Hossain",
+      "sectionId": "7A"
+    },
+    {
+      "id": "7A-40",
+      "roll": 40,
+      "name": "Sinthia Islam",
+      "sectionId": "7A"
+    }
+  ]
+}

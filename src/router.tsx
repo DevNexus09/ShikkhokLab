@@ -1,6 +1,8 @@
 import { lazy, type ComponentType, type ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
+import { PageCrashed } from '@/components/layout/PageCrashed'
+import { ProtectedRoute } from '@/components/layout/ProtectedRoute'
 import { RootLayout } from '@/components/layout/RootLayout'
 
 /** Code-split each page; pages use named exports. */
@@ -21,14 +23,27 @@ const publicRoutes: RouteDef[] = [
   ['/', 'Check, Practise, Prove', page(() => import('@/pages/LandingPage'), 'LandingPage')],
   ['/login', 'Log in', page(() => import('@/pages/LoginPage'), 'LoginPage')],
   ['/signup', 'Sign up', page(() => import('@/pages/SignupPage'), 'SignupPage')],
-  ['/onboarding', 'Set up', page(() => import('@/pages/OnboardingPage'), 'OnboardingPage')],
-  // Full-screen, outside the app shell
-  [
-    '/app/practise/session/:id',
-    'Classroom simulator',
-    page(() => import('@/pages/ClassroomPage'), 'ClassroomPage'),
-  ],
+  ['/privacy', 'Privacy notice', page(() => import('@/pages/PrivacyPage'), 'PrivacyPage')],
   ['*', 'Page not found', page(() => import('@/pages/NotFoundPage'), 'NotFoundPage')],
+]
+
+const onboardingRoute: RouteDef = [
+  '/onboarding',
+  'Set up',
+  page(() => import('@/pages/OnboardingPage'), 'OnboardingPage'),
+]
+
+/** Full-screen, outside the app shell. */
+const classroomRoute: RouteDef = [
+  '/app/practise/session/:id',
+  'Classroom simulator',
+  page(() => import('@/pages/ClassroomPage'), 'ClassroomPage'),
+]
+
+const adminRoute: RouteDef = [
+  '/app/admin',
+  'Admin console',
+  page(() => import('@/pages/AdminPage'), 'AdminPage'),
 ]
 
 const appRoutes: RouteDef[] = [
@@ -85,8 +100,17 @@ const appRoutes: RouteDef[] = [
 export const router = createBrowserRouter([
   {
     element: <RootLayout />,
+    errorElement: <PageCrashed />,
     children: [
-      { element: <AppShell />, children: appRoutes.map(toRoute) },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { element: <AppShell />, children: appRoutes.map(toRoute) },
+          toRoute(classroomRoute),
+        ],
+      },
+      { element: <ProtectedRoute beforeOnboarding />, children: [toRoute(onboardingRoute)] },
+      { element: <ProtectedRoute platformAdmin />, children: [toRoute(adminRoute)] },
       ...publicRoutes.map(toRoute),
     ],
   },

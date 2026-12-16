@@ -5,7 +5,7 @@ import { ProgressBar } from '@/components/ui/ProgressBar'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { StatCard } from '@/components/ui/StatCard'
 import { useAsync } from '@/lib/useAsync'
-import { getReadiness } from '@/services/mockApi'
+import { getReadiness } from '@/services/api'
 import { ScoreSparkline } from './RecentPractice'
 
 const hours = (min: number) => `${Math.floor(min / 60)}h ${min % 60}m`
@@ -44,9 +44,11 @@ export function ReadinessCard({ className }: { className?: string }) {
                 {latest.toFixed(1)}
                 <span className="text-base font-medium text-muted-600"> / 5</span>
               </p>
-              <div role="img" aria-label={`Coach score trend: ${data.scores.join(', ')}`}>
-                <ScoreSparkline scores={data.scores} />
-              </div>
+              {data.scores.length > 0 && (
+                <div role="img" aria-label={`Coach score trend: ${data.scores.join(', ')}`}>
+                  <ScoreSparkline scores={data.scores} />
+                </div>
+              )}
             </div>
             <ProgressBar
               value={Math.min(latest, data.readyAt)}

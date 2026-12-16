@@ -1,0 +1,30 @@
+# Local stack: docker compose up --build   (API on http://localhost:8000/api/v1/health)
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: shikkhok
+      POSTGRES_PASSWORD: shikkhok
+      POSTGRES_DB: shikkhok
+    ports: ['5432:5432']
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U shikkhok']
+      interval: 2s
+      retries: 20
+
+  api:
+    build: ./backend
+    command: sh -c "alembic upgrade head && uvicorn --factory app.main:create_app --host 0.0.0.0 --port 8000 --reload"
+    environment:
+      ENV: local
+      DATABASE_URL: postgresql://shikkhok:shikkhok@db:5432/shikkhok
+      ALLOWED_ORIGINS: '["http://localhost:5173"]'
+      LLM_MODE: fake
+    ports: ['8000:8000']
+    volumes: [./backend/app:/app/app, ./backend/migrations:/app/migrations]
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  db-data:

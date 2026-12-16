@@ -52,7 +52,11 @@ export function CoachScoreChart({ data }: { data?: TeacherDashboard }) {
       footer={<ChartLegend items={items} hidden={hidden} onToggle={toggle} />}
     >
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={rows} margin={{ top: 8, right: 12, left: -28, bottom: 0 }}>
+        <LineChart
+          accessibilityLayer={false}
+          data={rows}
+          margin={{ top: 8, right: 12, left: -28, bottom: 0 }}
+        >
           <CartesianGrid vertical={false} stroke="var(--color-line)" />
           <XAxis dataKey="short" tick={AXIS} tickLine={false} axisLine={false} />
           <YAxis

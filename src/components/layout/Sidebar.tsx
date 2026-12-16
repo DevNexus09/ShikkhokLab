@@ -74,7 +74,7 @@ export function Sidebar({ expanded, onNavigate }: SidebarProps) {
       </nav>
 
       {/* Both states share one grid cell so the footer keeps its height and the nav never shifts. */}
-      <div className="grid border-t border-line p-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] border-t border-line p-3">
         <div className={cn('flex items-end justify-center [grid-area:1/1]', swapOut)}>
           <UserIdentity avatarOnly />
         </div>

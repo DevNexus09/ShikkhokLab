@@ -6,13 +6,14 @@ import { Card, CardHeader } from '@/components/ui/Card'
 import { SegmentedControl, type SegmentOption } from '@/components/ui/SegmentedControl'
 import { Select } from '@/components/ui/Select'
 import { cn } from '@/lib/cn'
-import type { Misconception, Persona, Topic } from '@/types'
+import { useRole } from '@/context/useRole'
+import { useToast } from '@/context/useToast'
+import { REAL_LESSONS, startLesson } from '@/services/api'
+import type { Difficulty, Minutes, Misconception, Persona, Topic } from '@/types'
 import { assignSeats } from './assignSeats'
 import { PersonaPreview } from './PersonaPreview'
 
-type Difficulty = 'cooperative' | 'typical' | 'difficult'
 type Mode = 'voice' | 'text'
-type Duration = '5' | '10' | '15'
 
 const DIFFICULTY: SegmentOption<Difficulty>[] = [
   {
@@ -46,24 +47,33 @@ const MODE: SegmentOption<Mode>[] = [
     description: 'Type instead, for noisy rooms. Students still answer in Bangla.',
   },
 ]
-const DURATION: SegmentOption<Duration>[] = [
+const DURATION: SegmentOption<`${Minutes}`>[] = [
   { value: '5', label: '5 min' },
   { value: '10', label: '10 min' },
   { value: '15', label: '15 min' },
 ]
 const MAX_PICKS = 5
 
-export type Seed = { topic: Topic; ids: string[]; weights: Record<string, number> }
+export type Seed = {
+  topic: Topic
+  ids: string[]
+  weights: Record<string, number>
+  /** The class test the misconceptions come from. */
+  testId?: string
+}
 
 type NewSessionCardProps = { bank: Misconception[]; personas: Persona[]; seed?: Seed }
 
 export function NewSessionCard({ bank, personas, seed }: NewSessionCardProps) {
   const navigate = useNavigate()
+  const { toast } = useToast()
+  const { account } = useRole()
+  const [starting, setStarting] = useState(false)
   const [topic, setTopic] = useState<Topic>(seed?.topic ?? 'fractions')
   const [picked, setPicked] = useState<string[]>(seed?.ids ?? [])
   const [difficulty, setDifficulty] = useState<Difficulty>('typical')
-  const [mode, setMode] = useState<Mode>('voice')
-  const [duration, setDuration] = useState<Duration>('10')
+  const [mode, setMode] = useState<Mode>(account?.preferences.practiceMode ?? 'voice')
+  const [duration, setDuration] = useState<`${Minutes}`>('10')
 
   const options = bank.filter((m) => m.topic === topic)
   const seats = assignSeats(personas, picked, seed?.weights)
@@ -72,11 +82,37 @@ export function NewSessionCard({ bank, personas, seed }: NewSessionCardProps) {
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
   }
 
+  async function enter() {
+    setStarting(true)
+    try {
+      const basedOnTestId = topic === seed?.topic ? seed.testId : undefined
+      const lesson = await startLesson({
+        topic,
+        seats,
+        mode,
+        difficulty,
+        minutes: Number(duration) as Minutes,
+        basedOnTestId,
+      })
+      if (lesson.notice) toast({ title: 'This lesson is in text', description: lesson.notice })
+      navigate(`/app/practise/session/${lesson.id}`)
+    } catch (error) {
+      setStarting(false)
+      toast({
+        tone: 'error',
+        title: 'The classroom could not be opened',
+        description: error instanceof Error ? error.message : undefined,
+      })
+    }
+  }
+
   return (
     <Card>
       <CardHeader
         title="Start a new session"
-        description="Five simulated students, each holding a real misconception. Nothing you say is recorded."
+        description={`Five simulated students, each holding a real misconception. ${
+          REAL_LESSONS ? 'Your voice is not kept, only the text.' : 'Nothing you say is recorded.'
+        }`}
       />
       <div className="space-y-6 p-4 sm:p-5">
         <Select
@@ -153,18 +189,8 @@ export function NewSessionCard({ bank, personas, seed }: NewSessionCardProps) {
             iconLeft={<DoorOpen />}
             disabled={picked.length === 0}
             title={picked.length === 0 ? 'Pick at least one misconception' : undefined}
-            onClick={() =>
-              navigate('/app/practise/session/new', {
-                state: {
-                  topic,
-                  misconceptionIds: picked,
-                  seats,
-                  difficulty,
-                  mode,
-                  minutes: Number(duration),
-                },
-              })
-            }
+            loading={starting}
+            onClick={() => void enter()}
             className="w-full sm:w-auto"
           >
             Enter classroom

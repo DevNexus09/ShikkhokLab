@@ -1,0 +1,325 @@
+{
+  "id": "ps-01",
+  "title": "Comparing unit fractions",
+  "topic": "fractions",
+  "misconceptionIds": [
+    "FR-01"
+  ],
+  "basedOnTestId": "t-7a-fractions",
+  "teacherId": "tch-ashish",
+  "date": "2026-11-13",
+  "durationSec": 215,
+  "mode": "text",
+  "personaIds": [
+    "rafi",
+    "mitu",
+    "sabbir",
+    "nusrat",
+    "tanvir"
+  ],
+  "transcript": [
+    {
+      "id": "ps-01-0",
+      "t": 0,
+      "speaker": "teacher",
+      "bn": "আজ আমরা ভগ্নাংশ তুলনা করব। মনে রাখবে, হর যত বড়, ভগ্নাংশ তত ছোট।",
+      "en": "Today we'll compare fractions. Remember: the bigger the denominator, the smaller the fraction."
+    },
+    {
+      "id": "ps-01-14",
+      "t": 14,
+      "speaker": "rafi",
+      "bn": "স্যার, তাহলে ১/১০০ সবচেয়ে ছোট? হা হা, তাহলে তো কেউ কিছুই পাবে না!",
+      "en": "Sir, so 1/100 is the smallest? Ha ha, then nobody gets anything!"
+    },
+    {
+      "id": "ps-01-25",
+      "t": 25,
+      "speaker": "teacher",
+      "bn": "হ্যাঁ রাফি, ঠিক। এখন বলো, ১/৩ আর ১/২-এর মধ্যে কোনটা বড়?",
+      "en": "Yes Rafi, right. Now tell me, which is bigger, 1/3 or 1/2?"
+    },
+    {
+      "id": "ps-01-33",
+      "t": 33,
+      "speaker": "sabbir",
+      "bn": "১/৩ বড়, স্যার। ৩ তো ২-এর চেয়ে বড়।",
+      "en": "1/3 is bigger, Sir. 3 is bigger than 2.",
+      "misconceptionId": "FR-01"
+    },
+    {
+      "id": "ps-01-41",
+      "t": 41,
+      "speaker": "teacher",
+      "bn": "না সাব্বির, আমি তো বললাম হর বড় হলে ভগ্নাংশ ছোট। তাই ১/২ বড়।",
+      "en": "No Sabbir, I just said: bigger denominator, smaller fraction. So 1/2 is bigger."
+    },
+    {
+      "id": "ps-01-55",
+      "t": 55,
+      "speaker": "sabbir",
+      "bn": "আপনি বলছেন, কিন্তু কেন? আমি তো দেখতে পাচ্ছি না।",
+      "en": "You're saying so, but why? I can't see it.",
+      "misconceptionId": "FR-01"
+    },
+    {
+      "id": "ps-01-63",
+      "t": 63,
+      "speaker": "nusrat",
+      "bn": "স্যার, নিয়মটা বুঝলাম, কিন্তু কেন এমন হয়?",
+      "en": "Sir, I understand the rule, but why does it work?"
+    },
+    {
+      "id": "ps-01-72",
+      "t": 72,
+      "speaker": "teacher",
+      "bn": "এটা নিয়ম, নুসরাত। পরীক্ষায় এভাবেই লিখবে।",
+      "en": "It's the rule, Nusrat. Write it this way in the exam."
+    },
+    {
+      "id": "ps-01-84",
+      "t": 84,
+      "speaker": "tanvir",
+      "bn": "সরি স্যার, প্রশ্নটা আবার বলবেন?",
+      "en": "Sorry Sir, could you say the question again?"
+    },
+    {
+      "id": "ps-01-90",
+      "t": 90,
+      "speaker": "teacher",
+      "bn": "১/৩ আর ১/২, কোনটা বড়?",
+      "en": "1/3 or 1/2, which is bigger?"
+    },
+    {
+      "id": "ps-01-97",
+      "t": 97,
+      "speaker": "tanvir",
+      "bn": "উম... ১/৩? না না, ১/২!",
+      "en": "Um... 1/3? No no, 1/2!",
+      "misconceptionId": "FR-01"
+    },
+    {
+      "id": "ps-01-104",
+      "t": 104,
+      "speaker": "teacher",
+      "bn": "ঠিক আছে। এবার ১/৫ আর ১/৪। রাফি?",
+      "en": "OK. Now 1/5 and 1/4. Rafi?"
+    },
+    {
+      "id": "ps-01-112",
+      "t": 112,
+      "speaker": "rafi",
+      "bn": "১/৪ বড়! কারণ... আপনি বলেছেন হর ছোট হলে বড়।",
+      "en": "1/4 is bigger! Because... you said a smaller denominator means bigger."
+    },
+    {
+      "id": "ps-01-121",
+      "t": 121,
+      "speaker": "teacher",
+      "bn": "খুব ভালো। সবাই বুঝেছ?",
+      "en": "Very good. Has everyone understood?"
+    },
+    {
+      "id": "ps-01-127",
+      "t": 127,
+      "speaker": "rafi",
+      "bn": "জি স্যার! সবাই বুঝেছে!",
+      "en": "Yes Sir! Everyone understood!"
+    },
+    {
+      "id": "ps-01-135",
+      "t": 135,
+      "speaker": "teacher",
+      "bn": "সাব্বির, এবার তুমি বলো, ১/৬ আর ১/৮-এর মধ্যে কোনটা বড়?",
+      "en": "Sabbir, now you tell me, which is bigger, 1/6 or 1/8?"
+    },
+    {
+      "id": "ps-01-146",
+      "t": 146,
+      "speaker": "sabbir",
+      "bn": "নিয়ম অনুযায়ী ১/৬। কিন্তু আমার মনে হয় ১/৮ আসলে বড়।",
+      "en": "By the rule, 1/6. But I think 1/8 is actually bigger.",
+      "misconceptionId": "FR-01"
+    },
+    {
+      "id": "ps-01-158",
+      "t": 158,
+      "speaker": "teacher",
+      "bn": "মনে হওয়ার কিছু নেই, নিয়মটা মুখস্থ করো।",
+      "en": "There's nothing to 'think', just memorise the rule."
+    },
+    {
+      "id": "ps-01-170",
+      "t": 170,
+      "speaker": "nusrat",
+      "bn": "স্যার, একটা ছবি এঁকে দেখালে হয়তো সাব্বির বুঝবে।",
+      "en": "Sir, maybe if you drew a picture Sabbir would understand."
+    },
+    {
+      "id": "ps-01-181",
+      "t": 181,
+      "speaker": "teacher",
+      "bn": "সময় কম, নুসরাত। বাড়ির কাজে ১০টা প্রশ্ন দিলাম।",
+      "en": "There isn't time, Nusrat. I'm setting 10 questions for homework."
+    },
+    {
+      "id": "ps-01-194",
+      "t": 194,
+      "speaker": "rafi",
+      "bn": "দশটা! স্যার, পাঁচটা করেন না!",
+      "en": "Ten! Sir, make it five!"
+    },
+    {
+      "id": "ps-01-203",
+      "t": 203,
+      "speaker": "teacher",
+      "bn": "আচ্ছা, আজ এখানেই শেষ।",
+      "en": "OK, that's all for today."
+    }
+  ],
+  "knowledgeEvents": [
+    {
+      "t": 33,
+      "personaId": "sabbir",
+      "misconceptionId": "FR-01",
+      "change": "surfaced",
+      "cause": "Said 1/3 > 1/2 because 3 > 2."
+    },
+    {
+      "t": 55,
+      "personaId": "sabbir",
+      "misconceptionId": "FR-01",
+      "change": "reinforced",
+      "cause": "Rule stated with no reason or model."
+    },
+    {
+      "t": 97,
+      "personaId": "tanvir",
+      "misconceptionId": "FR-01",
+      "change": "wavering",
+      "cause": "Guessed 1/3, then switched to 1/2 without a reason."
+    },
+    {
+      "t": 146,
+      "personaId": "sabbir",
+      "misconceptionId": "FR-01",
+      "change": "reinforced",
+      "cause": "Recites the rule but still believes 1/8 is bigger."
+    }
+  ],
+  "coachScore": {
+    "overall": 2,
+    "items": [
+      {
+        "key": "questions",
+        "score": 2,
+        "comment": "Mostly closed \"which is bigger?\" questions. No \"how do you know?\" follow-ups.",
+        "evidence": [
+          {
+            "t": 25,
+            "quote": "Now tell me, which is bigger, 1/3 or 1/2?"
+          },
+          {
+            "t": 121,
+            "quote": "Has everyone understood?"
+          }
+        ],
+        "label": "Questions asked"
+      },
+      {
+        "key": "inclusion",
+        "score": 1,
+        "comment": "Mitu never spoke. Rafi answered for the whole class.",
+        "evidence": [
+          {
+            "t": 104,
+            "quote": "Now 1/5 and 1/4. Rafi?"
+          },
+          {
+            "t": 127,
+            "quote": "Yes Sir! Everyone understood!"
+          }
+        ],
+        "label": "Inclusion of all students"
+      },
+      {
+        "key": "cleared",
+        "score": 2,
+        "comment": "No misconception was cleared. Sabbir ended more confused than he started.",
+        "evidence": [
+          {
+            "t": 146,
+            "quote": "By the rule, 1/6. But I think 1/8 is actually bigger."
+          }
+        ],
+        "label": "Misconceptions cleared"
+      },
+      {
+        "key": "checking",
+        "score": 2,
+        "comment": "A chorus \"yes\" was accepted as proof of understanding.",
+        "evidence": [
+          {
+            "t": 121,
+            "quote": "Has everyone understood?"
+          },
+          {
+            "t": 158,
+            "quote": "There's nothing to 'think', just memorise the rule."
+          }
+        ],
+        "label": "Checking for understanding"
+      },
+      {
+        "key": "clarity",
+        "score": 3,
+        "comment": "The rule was stated clearly, but without meaning behind it.",
+        "evidence": [
+          {
+            "t": 0,
+            "quote": "Remember: the bigger the denominator, the smaller the fraction."
+          }
+        ],
+        "label": "Clarity"
+      }
+    ],
+    "strength": "Calm, clear statement of the comparison rule and a quick pace.",
+    "nextStep": "Before stating any rule, show one concrete model (two identical rotis) and let Sabbir decide which piece is bigger."
+  },
+  "keyMoments": [
+    {
+      "id": "km-01-1",
+      "t": 55,
+      "type": "missed-chance",
+      "title": "Sabbir asks \"why?\"",
+      "description": "He told you exactly what he needed: to see it. The rule was repeated instead.",
+      "turnId": "ps-01-55"
+    },
+    {
+      "id": "km-01-2",
+      "t": 72,
+      "type": "missed-chance",
+      "title": "Nusrat's why gets \"it's the rule\"",
+      "description": "Your most engaged student asked for the reason and was told to memorise.",
+      "turnId": "ps-01-72"
+    },
+    {
+      "id": "km-01-3",
+      "t": 170,
+      "type": "missed-chance",
+      "title": "Nusrat suggests a picture",
+      "description": "A student handed you the concrete model. Ninety seconds on it could have cleared FR-01.",
+      "turnId": "ps-01-170"
+    },
+    {
+      "id": "km-01-4",
+      "t": 127,
+      "type": "left-out",
+      "title": "Mitu never spoke",
+      "description": "Mitu only answers when asked by name. She was not asked once.",
+      "turnId": "ps-01-127"
+    }
+  ],
+  "mentorStatus": "not-shared",
+  "mentorComments": []
+}

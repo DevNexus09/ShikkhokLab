@@ -2,6 +2,8 @@ import type { Topic } from './bank'
 
 export interface SectionTopicRate {
   sectionId: string
+  /** Left out when the id already reads like "7A". */
+  sectionName?: string
   classLevel: number
   topic: Topic
   /** % of students holding at least one misconception in this topic. */

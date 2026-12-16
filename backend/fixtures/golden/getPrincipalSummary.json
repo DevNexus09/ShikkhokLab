@@ -1,0 +1,19 @@
+{
+  "activeTeachers": 5,
+  "teacherCount": 6,
+  "newTeacherAvgHours": 0.8,
+  "newTeacherAvgSessions": 6.5,
+  "targetSessions": 8,
+  "targetHours": 3,
+  "averageReduction": 68,
+  "rechecksCompleted": 8,
+  "trainedShare": 17,
+  "ratesBefore": {
+    "month": "2026-07",
+    "rate": 46
+  },
+  "ratesAfter": {
+    "month": "2026-12",
+    "rate": 31
+  }
+}

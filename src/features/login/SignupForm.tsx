@@ -1,41 +1,60 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
 import { useRole } from '@/context/useRole'
-import type { Role } from '@/types'
+import { MIN_PASSWORD, emailError, newPasswordError, phoneError } from '@/lib/validate'
+import { signup } from '@/services/api'
+import type { Role, SignupValues } from '@/types'
+import { CodeStep } from './CodeStep'
+import { FormError } from './FormError'
+import { ROLE_OPTIONS } from './roleOptions'
+import { focusInvalid, useSubmit } from './useSubmit'
 
-const ROLE_OPTIONS: { value: Role; label: string }[] = [
-  { value: 'teacher', label: 'Working teacher' },
-  { value: 'newTeacher', label: 'New teacher / B.Ed student' },
-  { value: 'mentor', label: 'Mentor' },
-  { value: 'principal', label: 'Principal' },
-]
+type TextField = Exclude<keyof SignupValues, 'role'>
+type Errors = Partial<Record<TextField, string>>
 
-type Values = { name: string; email: string; school: string; password: string }
-type Errors = Partial<Record<keyof Values, string>>
-
-function validate(v: Values): Errors {
-  const errors: Errors = {}
-  if (!v.name.trim()) errors.name = 'Enter your full name.'
-  if (!v.email.trim()) errors.email = 'Enter your email address.'
-  else if (!/^\S+@\S+\.\S+$/.test(v.email))
-    errors.email = 'Enter a valid email, like name@school.edu.bd.'
-  if (!v.school.trim()) errors.school = 'Enter your school name.'
-  if (v.password.length < 6) errors.password = 'Password must be at least 6 characters.'
-  return errors
+function validate(v: SignupValues): Errors {
+  return {
+    name: v.name.trim() ? undefined : 'Enter your full name.',
+    email: emailError(v.email),
+    phone: phoneError(v.phone),
+    school: v.school.trim() ? undefined : 'Enter your school name.',
+    password: newPasswordError(v.password),
+  }
 }
 
 export function SignupForm() {
   const navigate = useNavigate()
-  const { setRole } = useRole()
-  const [values, setValues] = useState<Values>({ name: '', email: '', school: '', password: '' })
-  const [role, setRoleChoice] = useState<Role>('teacher')
+  const { setAccount } = useRole()
+  const [values, setValues] = useState<SignupValues>({
+    name: '',
+    email: '',
+    phone: '',
+    school: '',
+    role: 'teacher',
+    password: '',
+  })
   const [errors, setErrors] = useState<Errors>({})
-  const [loading, setLoading] = useState(false)
+  const [challengeId, setChallengeId] = useState<string>()
+  const { busy, error, run } = useSubmit()
 
-  const field = (key: keyof Values) => ({
+  if (challengeId)
+    return (
+      <CodeStep
+        phone={values.phone}
+        challengeId={challengeId}
+        onVerified={(account) => {
+          setAccount(account)
+          navigate('/onboarding', { replace: true })
+        }}
+        onBack={() => setChallengeId(undefined)}
+      />
+    )
+
+  const field = (key: TextField) => ({
     value: values[key],
     onChange: (e: { target: { value: string } }) =>
       setValues((v) => ({ ...v, [key]: e.target.value })),
@@ -46,24 +65,30 @@ export function SignupForm() {
     e.preventDefault()
     const next = validate(values)
     setErrors(next)
-    if (Object.keys(next).length) {
-      e.currentTarget.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus()
-      return
-    }
-    setLoading(true)
-    // No real account is created: nothing is saved or sent anywhere.
-    setTimeout(() => {
-      setRole(role)
-      navigate('/onboarding')
-    }, 800)
+    if (Object.values(next).some(Boolean)) return focusInvalid(e)
+    void run(async () =>
+      setChallengeId((await signup({ ...values, email: values.email.trim() })).challengeId),
+    )
   }
 
   return (
     <form noValidate onSubmit={onSubmit} className="space-y-5">
       <Input label="Full name" autoComplete="name" {...field('name')} />
       <Input label="Email" type="email" autoComplete="email" {...field('email')} />
+      <Input
+        label="Mobile number"
+        type="tel"
+        autoComplete="tel"
+        placeholder="01XXXXXXXXX"
+        hint="We text you a code to check it is yours."
+        {...field('phone')}
+      />
       <Input label="School" autoComplete="organization" {...field('school')} />
-      <Select label="I am a" value={role} onChange={(e) => setRoleChoice(e.target.value as Role)}>
+      <Select
+        label="I am a"
+        value={values.role}
+        onChange={(e) => setValues((v) => ({ ...v, role: e.target.value as Role }))}
+      >
         {ROLE_OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
@@ -74,11 +99,19 @@ export function SignupForm() {
         label="Password"
         type="password"
         autoComplete="new-password"
-        hint="At least 6 characters."
+        hint={`At least ${MIN_PASSWORD} characters.`}
         {...field('password')}
       />
-      <Button type="submit" loading={loading} className="w-full">
-        {loading ? 'Creating account…' : 'Create account'}
+      <p className="text-sm text-muted-700">
+        What we keep, and who sees it:{' '}
+        <Link to="/privacy" className="font-semibold text-primary-700 underline">
+          privacy notice
+        </Link>
+        .
+      </p>
+      <FormError>{error}</FormError>
+      <Button type="submit" loading={busy} className="w-full">
+        {busy ? 'Sending the code…' : 'Create account'}
       </Button>
     </form>
   )

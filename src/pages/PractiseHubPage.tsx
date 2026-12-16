@@ -7,7 +7,7 @@ import { NewSessionCard, type Seed } from '@/features/practise/NewSessionCard'
 import { PastSessions } from '@/features/practise/PastSessions'
 import { ProgressCard } from '@/features/practise/ProgressCard'
 import { useAsync } from '@/lib/useAsync'
-import { getBank, getCheckResults, getPersonas, getSessions } from '@/services/mockApi'
+import { getBank, getCheckResults, getPersonas, getSessions } from '@/services/api'
 import type { CheckResults, Misconception } from '@/types'
 
 const SEED_TOP = 3
@@ -29,9 +29,13 @@ function useSeed(bank: Misconception[] | undefined) {
       topic: test.data.test.topic,
       ids: top.map((s) => s.misconception.id),
       weights: Object.fromEntries(top.map((s) => [s.misconception.id, s.count])),
+      testId: test.data.test.id,
     }
     const topic = test.data.test.topic
-    return { seed, from: `${test.data.section.id} ${topic[0].toUpperCase()}${topic.slice(1)}` }
+    return {
+      seed,
+      from: `${test.data.section.classLevel}${test.data.section.section} ${topic[0].toUpperCase()}${topic.slice(1)}`,
+    }
   }
   const ids = listed.filter((id) => bank.some((m) => m.id === id))
   const topic = bank.find((m) => m.id === ids[0])?.topic

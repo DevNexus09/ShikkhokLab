@@ -4,17 +4,20 @@ import { RouterProvider } from 'react-router-dom'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { RoleProvider } from '@/context/RoleContext'
 import { ToastProvider } from '@/context/ToastContext'
+import { report, watchForErrors } from '@/lib/reportErrors'
 import { router } from '@/router'
 import '@/index.css'
 
-createRoot(document.getElementById('root')!).render(
+watchForErrors()
+
+createRoot(document.getElementById('root')!, { onUncaughtError: report }).render(
   <StrictMode>
     <LanguageProvider>
-      <RoleProvider>
-        <ToastProvider>
+      <ToastProvider>
+        <RoleProvider>
           <RouterProvider router={router} />
-        </ToastProvider>
-      </RoleProvider>
+        </RoleProvider>
+      </ToastProvider>
     </LanguageProvider>
   </StrictMode>,
 )

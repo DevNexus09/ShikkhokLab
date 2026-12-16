@@ -18,6 +18,8 @@ export type ReCheckStatus = 'not-printed' | 'printed' | 'results-in'
 export interface ReCheck {
   id: string
   testId: string
+  /** The test its own sheets are printed and read as, once it has been created. */
+  sheetsId?: string
   date: string
   status: ReCheckStatus
   questions: DiagnosticQuestion[]

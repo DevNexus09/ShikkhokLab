@@ -14,17 +14,19 @@ const status: Record<ReCheckStatus, { label: string; tone: BadgeTone }> = {
 
 type ReCheckListProps = {
   rows: ReCheckRow[]
+  /** The re-check being opened, if any. */
+  opening?: string
   onContinue: (row: ReCheckRow) => void
 }
 
-export function ReCheckList({ rows, onContinue }: ReCheckListProps) {
+export function ReCheckList({ rows, opening, onContinue }: ReCheckListProps) {
   return (
     <ul className="space-y-3">
       {rows.map((row) => {
         const { recheck, test } = row
         const s = status[recheck.status]
         const done = recheck.status === 'results-in'
-        const fr = done
+        const fr = recheck.results.length
           ? recheck.results.reduce((best, r) => (r.before > best.before ? r : best))
           : undefined
         return (
@@ -69,6 +71,7 @@ export function ReCheckList({ rows, onContinue }: ReCheckListProps) {
                 <Button
                   variant="outline"
                   className="w-full sm:w-auto"
+                  loading={opening === recheck.id}
                   iconLeft={recheck.status === 'printed' ? <Upload /> : <Printer />}
                   onClick={() => onContinue(row)}
                 >

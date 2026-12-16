@@ -1,24 +1,22 @@
-import { BookOpen, Check, Lock, RotateCcw, Share2 } from 'lucide-react'
+import { BookOpen, Check, Lock, RotateCcw, Share2, Sparkles } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useToast } from '@/context/useToast'
 import { ReviewTranscript } from '@/features/mentor/ReviewTranscript'
+import { CoachReviewing } from '@/features/practise/classroom/CoachReviewing'
 import { ClassOutcomes } from '@/features/practise/feedback/ClassOutcomes'
 import { RubricBreakdown } from '@/features/practise/feedback/RubricBreakdown'
+import { ShareDialog } from '@/features/practise/feedback/ShareDialog'
 import { ScoreSummary } from '@/features/practise/feedback/ScoreSummary'
 import { clock } from '@/features/practise/simulation'
 import { useAsync } from '@/lib/useAsync'
-import {
-  getCurrentTeacher,
-  getSession,
-  getSessions,
-  shareSessionWithMentor,
-} from '@/services/mockApi'
+import { endLesson, getCurrentTeacher, getSession, getSessions, waitForMarks } from '@/services/api'
 import type { PracticeSession, SessionSummary } from '@/types'
 
 type FeedbackProps = { session: PracticeSession; history: SessionSummary[]; teacherName: string }
@@ -40,16 +38,10 @@ function Feedback({ session, history, teacherName }: FeedbackProps) {
     if (turn) jump.current?.(turn.id)
   }
 
-  async function share() {
-    setSharing(true)
-    await shareSessionWithMentor(session.id)
+  function onShared() {
     setSharing(false)
     setShared(true)
-    toast({
-      tone: 'success',
-      title: 'Shared with your mentor',
-      description: 'They will see the replay and the coach scores.',
-    })
+    toast({ tone: 'success', title: 'Shared with your mentor' })
   }
 
   return (
@@ -75,18 +67,27 @@ function Feedback({ session, history, teacherName }: FeedbackProps) {
                 <Check aria-hidden="true" className="size-4" /> Shared with mentor
               </span>
             ) : (
-              <Button variant="outline" iconLeft={<Share2 />} loading={sharing} onClick={share}>
+              <Button variant="outline" iconLeft={<Share2 />} onClick={() => setSharing(true)}>
                 Share with mentor
               </Button>
             )}
             <ButtonLink to="/app/practise" variant="outline">
               <RotateCcw aria-hidden="true" /> Practise again
             </ButtonLink>
-            <ButtonLink to={`/app/reteach/${session.basedOnTestId}`}>
-              <BookOpen aria-hidden="true" /> Reteach pack
-            </ButtonLink>
+            {session.basedOnTestId && (
+              <ButtonLink to={`/app/reteach/${session.basedOnTestId}`}>
+                <BookOpen aria-hidden="true" /> Reteach pack
+              </ButtonLink>
+            )}
           </>
         }
+      />
+
+      <ShareDialog
+        sessionId={session.id}
+        open={sharing}
+        onClose={() => setSharing(false)}
+        onShared={onShared}
       />
 
       <ScoreSummary score={session.coachScore} previous={previous?.overall} />
@@ -108,8 +109,49 @@ function Feedback({ session, history, teacherName }: FeedbackProps) {
   )
 }
 
+/** Waits for the coach, then shows the marks. */
 export function CoachFeedbackPage() {
   const { id = '' } = useParams()
+  const [reviewing, setReviewing] = useState(false)
+  const marks = useAsync(() => waitForMarks(id, () => setReviewing(true)), `marks:${id}`)
+
+  if (marks.error)
+    return (
+      <ErrorState title="Could not load this feedback" error={marks.error} onRetry={marks.reload} />
+    )
+  if (!marks.data) return reviewing ? <CoachReviewing /> : <LoadingFeedback />
+  if (marks.data === 'live') return <Navigate to={`/app/practise/session/${id}`} replace />
+  if (marks.data === 'ready') return <MarkedFeedback id={id} />
+  const failed = marks.data === 'failed'
+  const again = failed ? () => endLesson(id).finally(marks.reload) : marks.reload
+  return (
+    <EmptyState
+      icon={<Sparkles />}
+      title={failed ? 'The coach could not mark this lesson' : 'The coach needs a little longer'}
+      description="Your lesson is saved. You can wait here or come back later."
+      action={
+        <Button onClick={() => void again()}>
+          {failed ? 'Ask the coach again' : 'Check again'}
+        </Button>
+      }
+    />
+  )
+}
+
+function LoadingFeedback() {
+  return (
+    <div className="space-y-6" role="status" aria-busy="true" aria-label="Loading feedback">
+      <Skeleton className="h-16 w-2/3" />
+      <Skeleton className="h-40" />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Skeleton className="h-[32rem]" />
+        <Skeleton className="h-[32rem]" />
+      </div>
+    </div>
+  )
+}
+
+function MarkedFeedback({ id }: { id: string }) {
   const session = useAsync(() => getSession(id), `session:${id}`)
   const history = useAsync(getSessions, 'sessions')
   const me = useAsync(getCurrentTeacher, 'current-teacher')
@@ -123,17 +165,7 @@ export function CoachFeedbackPage() {
         onRetry={() => [session, history, me].forEach((q) => q.reload())}
       />
     )
-  if (!session.data || !history.data || !me.data)
-    return (
-      <div className="space-y-6" aria-busy="true" aria-label="Loading feedback">
-        <Skeleton className="h-16 w-2/3" />
-        <Skeleton className="h-40" />
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Skeleton className="h-[32rem]" />
-          <Skeleton className="h-[32rem]" />
-        </div>
-      </div>
-    )
+  if (!session.data || !history.data || !me.data) return <LoadingFeedback />
   return (
     <Feedback key={id} session={session.data} history={history.data} teacherName={me.data.name} />
   )

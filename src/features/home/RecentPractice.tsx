@@ -5,7 +5,7 @@ import { Badge, type BadgeTone } from '@/components/ui/Badge'
 import { Card, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useAsync } from '@/lib/useAsync'
-import { getSessions } from '@/services/mockApi'
+import { getSessions } from '@/services/api'
 
 const scoreTone = (score: number): BadgeTone =>
   score >= 4 ? 'success' : score >= 3 ? 'info' : 'warning'
@@ -42,13 +42,18 @@ export function RecentPractice({ className }: { className?: string }) {
             : 'Coach scores out of 5'
         }
         action={
-          data && (
+          trend.length > 1 && (
             <div role="img" aria-label={`Score trend: ${trend.join(', ')}`}>
               <ScoreSparkline scores={trend} />
             </div>
           )
         }
       />
+      {data?.length === 0 && (
+        <p className="px-4 py-6 text-muted-600 sm:px-5">
+          No practice yet. Your sessions and coach scores will appear here.
+        </p>
+      )}
       <ul className="divide-y divide-line">
         {data
           ? data.slice(0, 3).map((s) => (

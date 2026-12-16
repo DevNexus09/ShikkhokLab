@@ -1,0 +1,372 @@
+{
+  "id": "ps-03",
+  "title": "Adding fractions and equal parts",
+  "topic": "fractions",
+  "misconceptionIds": [
+    "FR-02",
+    "FR-03"
+  ],
+  "basedOnTestId": "t-7a-fractions",
+  "teacherId": "tch-ashish",
+  "date": "2026-11-24",
+  "durationSec": 236,
+  "mode": "voice",
+  "personaIds": [
+    "rafi",
+    "mitu",
+    "sabbir",
+    "nusrat",
+    "tanvir"
+  ],
+  "transcript": [
+    {
+      "id": "ps-03-0",
+      "t": 0,
+      "speaker": "teacher",
+      "bn": "আজ শুরু করি একটা প্রশ্ন দিয়ে। রাফি, তোমার নিয়মে ১/২ + ১/২ কত হয়?",
+      "en": "Let's start with a question. Rafi, using your method, what is 1/2 + 1/2?"
+    },
+    {
+      "id": "ps-03-11",
+      "t": 11,
+      "speaker": "rafi",
+      "bn": "সহজ! ১ যোগ ১ = ২, ২ যোগ ২ = ৪। ২/৪!",
+      "en": "Easy! 1 plus 1 is 2, 2 plus 2 is 4. 2/4!",
+      "misconceptionId": "FR-02"
+    },
+    {
+      "id": "ps-03-20",
+      "t": 20,
+      "speaker": "teacher",
+      "bn": "২/৪ মানে কত? সহজ করো তো।",
+      "en": "What is 2/4? Simplify it."
+    },
+    {
+      "id": "ps-03-28",
+      "t": 28,
+      "speaker": "rafi",
+      "bn": "২/৪... মানে ১/২। ...এক মিনিট।",
+      "en": "2/4... that's 1/2. ...Wait a minute.",
+      "misconceptionId": "FR-02"
+    },
+    {
+      "id": "ps-03-36",
+      "t": 36,
+      "speaker": "teacher",
+      "bn": "অর্ধেক রুটি আর অর্ধেক রুটি মিলে কি অর্ধেক রুটি হয়?",
+      "en": "Half a roti plus half a roti: is that half a roti?"
+    },
+    {
+      "id": "ps-03-44",
+      "t": 44,
+      "speaker": "rafi",
+      "bn": "হা হা, ধরা খেয়ে গেলাম! পুরো একটা রুটি হয়। তাহলে আমার নিয়ম ভুল!",
+      "en": "Ha ha, you caught me! It makes a whole roti. So my rule is wrong!",
+      "misconceptionId": "FR-02"
+    },
+    {
+      "id": "ps-03-55",
+      "t": 55,
+      "speaker": "nusrat",
+      "bn": "স্যার, তাহলে ১/২ + ১/৩ কীভাবে করব? টুকরোগুলো তো আলাদা মাপের।",
+      "en": "Sir, then how do we do 1/2 + 1/3? The pieces are different sizes."
+    },
+    {
+      "id": "ps-03-66",
+      "t": 66,
+      "speaker": "teacher",
+      "bn": "দারুণ প্রশ্ন, নুসরাত। এমন এক মাপের টুকরো কি খুঁজতে পারি, যা দিয়ে অর্ধেক আর এক-তৃতীয়াংশ দুটোই বানানো যায়?",
+      "en": "Great question, Nusrat. Can we find one piece size that can make both a half and a third?"
+    },
+    {
+      "id": "ps-03-84",
+      "t": 84,
+      "speaker": "nusrat",
+      "bn": "ছয় ভাগের এক ভাগ! ৩টা দিয়ে অর্ধেক, ২টা দিয়ে এক-তৃতীয়াংশ।",
+      "en": "One-sixth! 3 of them make a half, 2 make a third."
+    },
+    {
+      "id": "ps-03-96",
+      "t": 96,
+      "speaker": "teacher",
+      "bn": "তাহলে মোট কতগুলো ছয়-ভাগ?",
+      "en": "So how many sixths altogether?"
+    },
+    {
+      "id": "ps-03-102",
+      "t": 102,
+      "speaker": "rafi",
+      "bn": "৩ আর ২, পাঁচটা! ৫/৬!",
+      "en": "3 and 2, five! 5/6!"
+    },
+    {
+      "id": "ps-03-112",
+      "t": 112,
+      "speaker": "teacher",
+      "bn": "চমৎকার। এবার এই ছবিটা দেখো। আয়তক্ষেত্রটা ৩ টুকরো, একটা রং করা। মিতু, এটা কি ১/৩?",
+      "en": "Excellent. Now look at this picture. The rectangle is in 3 pieces, one shaded. Mitu, is this 1/3?"
+    },
+    {
+      "id": "ps-03-128",
+      "t": 128,
+      "speaker": "mitu",
+      "bn": "জি... তিনটা টুকরো, একটা রং করা, তাই ১/৩।",
+      "en": "Yes... three pieces, one coloured, so 1/3.",
+      "misconceptionId": "FR-03"
+    },
+    {
+      "id": "ps-03-138",
+      "t": 138,
+      "speaker": "teacher",
+      "bn": "টুকরোগুলো ভালো করে দেখো, মিতু। সবগুলো কি একই মাপের?",
+      "en": "Look at the pieces carefully, Mitu. Are they all the same size?"
+    },
+    {
+      "id": "ps-03-150",
+      "t": 150,
+      "speaker": "mitu",
+      "bn": "না... রং করা টুকরোটা সবচেয়ে ছোট।",
+      "en": "No... the coloured piece is the smallest.",
+      "misconceptionId": "FR-03"
+    },
+    {
+      "id": "ps-03-158",
+      "t": 158,
+      "speaker": "teacher",
+      "bn": "ধরো এটা একটা কেক। তিনজনে ভাগ করছ, আর তোমাকে সবচেয়ে ছোট টুকরোটা দিলাম। তুমি কি এক-তৃতীয়াংশ পেলে?",
+      "en": "Say it's a cake shared by three, and I give you the smallest piece. Did you get one-third?"
+    },
+    {
+      "id": "ps-03-174",
+      "t": 174,
+      "speaker": "mitu",
+      "bn": "না, স্যার। সেটা ন্যায্য ভাগ না।",
+      "en": "No, Sir. That's not a fair share.",
+      "misconceptionId": "FR-03"
+    },
+    {
+      "id": "ps-03-182",
+      "t": 182,
+      "speaker": "tanvir",
+      "bn": "স্যার, আমাকে বড়টা দিয়েন!",
+      "en": "Sir, give me the big one!"
+    },
+    {
+      "id": "ps-03-188",
+      "t": 188,
+      "speaker": "teacher",
+      "bn": "হা হা, তানভীর। আচ্ছা মিতু, ১/৩ বলতে হলে টুকরোগুলো কেমন হতে হবে?",
+      "en": "Ha ha, Tanvir. OK Mitu, for it to be 1/3, what must the pieces be like?"
+    },
+    {
+      "id": "ps-03-200",
+      "t": 200,
+      "speaker": "mitu",
+      "bn": "সমান মাপের।",
+      "en": "The same size.",
+      "misconceptionId": "FR-03"
+    },
+    {
+      "id": "ps-03-208",
+      "t": 208,
+      "speaker": "teacher",
+      "bn": "একদম ঠিক। সাব্বির, তুমি একমত?",
+      "en": "Exactly right. Sabbir, do you agree?"
+    },
+    {
+      "id": "ps-03-215",
+      "t": 215,
+      "speaker": "sabbir",
+      "bn": "হ্যাঁ। কিন্তু স্যার, তাহলে প্রথম ছবিটা কোন ভগ্নাংশ?",
+      "en": "Yes. But Sir, then what fraction is the first picture?"
+    },
+    {
+      "id": "ps-03-228",
+      "t": 228,
+      "speaker": "teacher",
+      "bn": "ভালো প্রশ্ন, কাল দেখব। আজ এখানেই।",
+      "en": "Good question, we'll look at it tomorrow. That's all for today."
+    }
+  ],
+  "knowledgeEvents": [
+    {
+      "t": 11,
+      "personaId": "rafi",
+      "misconceptionId": "FR-02",
+      "change": "surfaced",
+      "cause": "Added across: 1/2 + 1/2 = 2/4."
+    },
+    {
+      "t": 28,
+      "personaId": "rafi",
+      "misconceptionId": "FR-02",
+      "change": "wavering",
+      "cause": "Simplified 2/4 to 1/2 and noticed the contradiction."
+    },
+    {
+      "t": 44,
+      "personaId": "rafi",
+      "misconceptionId": "FR-02",
+      "change": "cleared",
+      "cause": "Counter-example: half a roti plus half a roti is not half a roti."
+    },
+    {
+      "t": 128,
+      "personaId": "mitu",
+      "misconceptionId": "FR-03",
+      "change": "surfaced",
+      "cause": "Called one of three unequal pieces 1/3."
+    },
+    {
+      "t": 174,
+      "personaId": "mitu",
+      "misconceptionId": "FR-03",
+      "change": "wavering",
+      "cause": "Fair-share cake story."
+    },
+    {
+      "t": 200,
+      "personaId": "mitu",
+      "misconceptionId": "FR-03",
+      "change": "cleared",
+      "cause": "Stated the equal-parts condition in her own words."
+    }
+  ],
+  "coachScore": {
+    "overall": 3.6,
+    "items": [
+      {
+        "key": "questions",
+        "score": 4,
+        "comment": "Opened with a question that exposed the error, and built on Nusrat’s question.",
+        "evidence": [
+          {
+            "t": 0,
+            "quote": "Rafi, using your method, what is 1/2 + 1/2?"
+          },
+          {
+            "t": 66,
+            "quote": "Can we find one piece size that can make both a half and a third?"
+          }
+        ],
+        "label": "Questions asked"
+      },
+      {
+        "key": "inclusion",
+        "score": 3,
+        "comment": "Mitu brought in by name and spoke four times. Sabbir only at the very end.",
+        "evidence": [
+          {
+            "t": 112,
+            "quote": "Mitu, is this 1/3?"
+          }
+        ],
+        "label": "Inclusion of all students"
+      },
+      {
+        "key": "cleared",
+        "score": 4,
+        "comment": "Both targeted misconceptions cleared: FR-02 for Rafi, FR-03 for Mitu.",
+        "evidence": [
+          {
+            "t": 44,
+            "quote": "It makes a whole roti. So my rule is wrong!"
+          },
+          {
+            "t": 200,
+            "quote": "The same size."
+          }
+        ],
+        "label": "Misconceptions cleared"
+      },
+      {
+        "key": "checking",
+        "score": 3,
+        "comment": "No exit check. Sabbir's question at the end was the perfect one, and it was deferred.",
+        "evidence": [
+          {
+            "t": 228,
+            "quote": "Good question, we'll look at it tomorrow."
+          }
+        ],
+        "label": "Checking for understanding"
+      },
+      {
+        "key": "clarity",
+        "score": 4,
+        "comment": "Short, concrete prompts. The cake story was clear.",
+        "evidence": [
+          {
+            "t": 158,
+            "quote": "I give you the smallest piece. Did you get one-third?"
+          }
+        ],
+        "label": "Clarity"
+      }
+    ],
+    "strength": "Opening with a counter-example let Rafi discover his own mistake.",
+    "nextStep": "End with a quick exit question for every student, e.g. \"Show me with fingers: is 1/4 + 1/4 more or less than 1/2?\""
+  },
+  "keyMoments": [
+    {
+      "id": "km-03-1",
+      "t": 44,
+      "type": "breakthrough",
+      "title": "Rafi catches his own mistake",
+      "description": "Half plus half did the work. No rule needed.",
+      "turnId": "ps-03-44"
+    },
+    {
+      "id": "km-03-2",
+      "t": 112,
+      "type": "good-question",
+      "title": "Mitu, by name",
+      "description": "A question she could answer, asked directly. She spoke four times after this.",
+      "turnId": "ps-03-112"
+    },
+    {
+      "id": "km-03-3",
+      "t": 200,
+      "type": "breakthrough",
+      "title": "Mitu states the equal-parts rule",
+      "description": "In her own words, after the fair-share cake story.",
+      "turnId": "ps-03-200"
+    },
+    {
+      "id": "km-03-4",
+      "t": 228,
+      "type": "missed-chance",
+      "title": "Sabbir's question deferred",
+      "description": "It was a ready-made check for understanding for the whole class.",
+      "turnId": "ps-03-228"
+    }
+  ],
+  "mentorStatus": "reviewed",
+  "mentorComments": [
+    {
+      "id": "mc-03-1",
+      "sessionId": "ps-03",
+      "keyMomentId": "km-03-2",
+      "t": 112,
+      "mentorId": "tch-shirin",
+      "text": "Lovely. Mitu by name, with a question she could answer. Notice how much she says once she is asked.",
+      "createdAt": "2026-11-25T15:05:00+06:00"
+    },
+    {
+      "id": "mc-03-2",
+      "sessionId": "ps-03",
+      "keyMomentId": "km-03-4",
+      "t": 228,
+      "mentorId": "tch-shirin",
+      "text": "Sabbir's question was gold. Even 30 seconds on \"what fraction is it then?\" would have checked everyone's understanding.",
+      "createdAt": "2026-11-25T15:09:00+06:00"
+    }
+  ],
+  "mentorScore": {
+    "sessionId": "ps-03",
+    "mentorId": "tch-shirin",
+    "agreesWithCoach": true,
+    "adjustments": [],
+    "overallNote": "Your best yet. The counter-example opening is now a habit worth keeping."
+  }
+}

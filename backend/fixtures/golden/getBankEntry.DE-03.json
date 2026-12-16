@@ -1,0 +1,41 @@
+{
+  "id": "DE-03",
+  "title": {
+    "en": "Multiplying by 10 adds a zero",
+    "bn": "১০ দিয়ে গুণ করলে শেষে শূন্য বসে"
+  },
+  "topic": "decimals",
+  "description": "The student carries over the whole-number shortcut \"times 10, add a zero\" to decimals, so 0.3 × 10 = 0.30.",
+  "detectionRule": "For a decimal × 10, appends a zero after the digits, e.g. 0.3 × 10 = 0.30 or 2.5 × 10 = 2.50.",
+  "exampleItem": "0.3 × 10 = ?",
+  "exampleWrongAnswer": "0.30",
+  "exampleCorrectAnswer": "3",
+  "aiBehaviour": {
+    "says": {
+      "bn": "১০ দিয়ে গুণ মানে একটা শূন্য বসাও। ০.৩০।",
+      "en": "Times 10 means put a zero. 0.30."
+    },
+    "insistsWhen": "The teacher repeats a different rule (\"move the point\") without showing why.",
+    "convincedBy": "Repeated addition: ten lots of 0.3 taka (30 paisa) is 3 taka, and 0.30 is still 30 paisa."
+  },
+  "clearingMoves": [
+    {
+      "kind": "counter-example",
+      "title": "Did it grow?",
+      "description": "0.30 is the same as 0.3. Ask whether multiplying by 10 can leave a number unchanged.",
+      "example": "\"Ten times as many 30-paisa coins. Still 30 paisa?\""
+    },
+    {
+      "kind": "concrete-model",
+      "title": "Digits move, not the point",
+      "description": "Use a place-value slider: every digit moves one column left when multiplied by 10.",
+      "example": "\"The 3 was in tenths. Where does it go now?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 3: Decimals",
+    "learningOutcome": "Multiply and divide decimals by 10, 100 and 1000."
+  },
+  "prevalence": 58
+}

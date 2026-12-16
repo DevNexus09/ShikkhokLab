@@ -1,0 +1,11 @@
+.venv
+.env
+.pytest_cache
+.mypy_cache
+.ruff_cache
+__pycache__
+tests
+fixtures/golden
+fixtures/llm_recordings
+.local-files
+.hypothesis

@@ -1,95 +1,20 @@
-import { Plus, X } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
-import { Button } from '@/components/ui/Button'
+import { X } from 'lucide-react'
 import { Checkbox } from '@/components/ui/Checkbox'
 import { Input } from '@/components/ui/Input'
-import { Select } from '@/components/ui/Select'
+import { AddClassForm } from './AddClassForm'
 import type { StepProps } from './AboutStep'
 
-const LEVELS = ['6', '7', '8']
-const SECTIONS = ['A', 'B', 'C', 'D', 'E']
-
 export function ClassesStep({ draft, update, error }: StepProps) {
-  const [level, setLevel] = useState('7')
-  const [section, setSection] = useState('A')
-  const [students, setStudents] = useState('40')
-  const [addError, setAddError] = useState<string>()
-
-  function add(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const n = Number(students)
-    if (!Number.isInteger(n) || n < 1 || n > 150) {
-      setAddError('Enter a number of students from 1 to 150.')
-      return
-    }
-    const id = `${level}${section}`
-    if (draft.classes.some((c) => c.id === id)) {
-      setAddError(`Class ${id} is already added.`)
-      return
-    }
-    setAddError(undefined)
-    update({
-      classes: [...draft.classes, { id, classLevel: Number(level), section, students: n }],
-      noClassYet: false,
-    })
-  }
-
-  const disabled = draft.noClassYet
-
   return (
     <div className="space-y-6">
-      <form
-        onSubmit={add}
-        noValidate
-        className="grid grid-cols-2 gap-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-start"
-      >
-        <Select
-          label="Class"
-          value={level}
-          onChange={(e) => setLevel(e.target.value)}
-          disabled={disabled}
-        >
-          {LEVELS.map((l) => (
-            <option key={l} value={l}>
-              Class {l}
-            </option>
-          ))}
-        </Select>
-        <Select
-          label="Section"
-          value={section}
-          onChange={(e) => setSection(e.target.value)}
-          disabled={disabled}
-        >
-          {SECTIONS.map((s) => (
-            <option key={s} value={s}>
-              Section {s}
-            </option>
-          ))}
-        </Select>
-        <div className="col-span-2 sm:col-span-1">
-          <Input
-            label="Number of students"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={150}
-            value={students}
-            onChange={(e) => setStudents(e.target.value)}
-            error={addError}
-            disabled={disabled}
-          />
-        </div>
-        <Button
-          type="submit"
-          variant="secondary"
-          iconLeft={<Plus aria-hidden="true" />}
-          disabled={disabled}
-          className="col-span-2 sm:col-span-1 sm:mt-7"
-        >
-          Add class
-        </Button>
-      </form>
+      <AddClassForm
+        disabled={draft.noClassYet}
+        onAdd={(added) => {
+          const id = `${added.classLevel}${added.section}`
+          if (draft.classes.some((c) => c.id === id)) return `Class ${id} is already added.`
+          update({ classes: [...draft.classes, { id, ...added }], noClassYet: false })
+        }}
+      />
 
       <div>
         <h2 className="text-sm font-semibold">Your classes</h2>
@@ -117,7 +42,7 @@ export function ClassesStep({ draft, update, error }: StepProps) {
         )}
       </div>
 
-      {draft.role === 'newTeacher' && (
+      {draft.role !== 'teacher' && (
         <Checkbox
           label="I don't have a class yet"
           description="You can practise with simulated students and add a class later."
@@ -125,6 +50,14 @@ export function ClassesStep({ draft, update, error }: StepProps) {
           onChange={(e) => update({ noClassYet: e.target.checked })}
         />
       )}
+
+      <Input
+        label="Who signed your school's consent form? (optional)"
+        hint="Needed before you add student names. You can do this later in Settings."
+        autoComplete="off"
+        value={draft.consentSignedBy}
+        onChange={(e) => update({ consentSignedBy: e.target.value })}
+      />
 
       {error && (
         <p role="alert" className="text-sm font-medium text-danger-700">

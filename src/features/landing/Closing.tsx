@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Logo } from '@/components/layout/Logo'
 import { Reveal } from './Section'
 import { TryDemoButton } from '@/features/landing/TryDemoButton'
@@ -33,6 +34,14 @@ export function LandingFooter() {
         <Logo />
         <div className="space-y-1 text-sm text-muted-700 md:text-right">
           <p>Built for Class 6, 7, 8 maths: fractions, decimals, ratio.</p>
+          <p>
+            <Link
+              to="/privacy"
+              className="inline-flex min-h-11 items-center font-semibold text-primary-700 underline"
+            >
+              Privacy notice · গোপনীয়তা
+            </Link>
+          </p>
           <p className="text-muted-600">Prototype: all data shown is sample data.</p>
         </div>
       </div>

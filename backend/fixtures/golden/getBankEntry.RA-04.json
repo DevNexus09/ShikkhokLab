@@ -1,0 +1,41 @@
+{
+  "id": "RA-04",
+  "title": {
+    "en": "Sharing in a ratio by dividing by each term",
+    "bn": "অনুপাতে ভাগ করতে প্রতিটি পদ দিয়ে ভাগ"
+  },
+  "topic": "ratio",
+  "description": "To share an amount in a ratio, the student divides the amount by each term separately, so 30 shared in 2:3 becomes 15 and 10.",
+  "detectionRule": "Shares N in a:b as N÷a and N÷b. The two shares do not add up to N.",
+  "exampleItem": "Share 30 taka between Rina and Tomal in the ratio 2:3.",
+  "exampleWrongAnswer": "15 taka and 10 taka",
+  "exampleCorrectAnswer": "12 taka and 18 taka",
+  "aiBehaviour": {
+    "says": {
+      "bn": "৩০-কে ২ দিয়ে ভাগ ১৫, ৩ দিয়ে ভাগ ১০। হয়ে গেল।",
+      "en": "30 divided by 2 is 15, divided by 3 is 10. Done."
+    },
+    "insistsWhen": "Nobody checks whether the shares add up to the total.",
+    "convincedBy": "Adding the shares back: 15 + 10 = 25, so 5 taka went missing."
+  },
+  "clearingMoves": [
+    {
+      "kind": "counter-example",
+      "title": "Where did 5 taka go?",
+      "description": "Ask them to add the two shares and compare with 30.",
+      "example": "\"You started with 30 taka. Who took the other 5?\""
+    },
+    {
+      "kind": "concrete-model",
+      "title": "Deal it out in rounds",
+      "description": "Each round Rina gets 2 coins and Tomal gets 3. How many rounds until 30 coins are gone?",
+      "example": "\"Each round uses 5 taka. How many rounds?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 4: Ratio and Proportion",
+    "learningOutcome": "Divide a quantity in a given ratio."
+  },
+  "prevalence": 36
+}

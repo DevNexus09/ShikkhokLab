@@ -41,7 +41,7 @@ export function MisconceptionCard({
           to={`/app/practise?misconception=${m.id}`}
           size="sm"
           className="flex-1"
-          aria-label={`Rehearse ${m.id}: ${m.title.en}`}
+          aria-label={`Rehearse this: ${m.title.en}`}
         >
           <Mic aria-hidden="true" className="size-4" />
           Rehearse this

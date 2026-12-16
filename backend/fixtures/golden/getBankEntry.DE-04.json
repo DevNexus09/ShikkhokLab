@@ -1,0 +1,41 @@
+{
+  "id": "DE-04",
+  "title": {
+    "en": "Multiplying always makes bigger",
+    "bn": "গুণ করলে সবসময় বড় হয়"
+  },
+  "topic": "decimals",
+  "description": "From years of whole-number work the student believes multiplication always increases a number and division always decreases it.",
+  "detectionRule": "Says 12 × 0.5 is more than 12, or gives a smaller answer for division by a decimal less than 1 (20 ÷ 0.5 = 10).",
+  "exampleItem": "Is 12 × 0.5 more or less than 12?",
+  "exampleWrongAnswer": "More",
+  "exampleCorrectAnswer": "Less (6)",
+  "aiBehaviour": {
+    "says": {
+      "bn": "গুণ করলে তো বাড়ে, স্যার। এটা সবাই জানে।",
+      "en": "Multiplying makes it grow, Sir. Everyone knows that."
+    },
+    "insistsWhen": "Only whole-number examples are used, or the teacher gives the answer without a context.",
+    "convincedBy": "A context: 12 mangoes, you get \"0.5 times\" as many, i.e. half of them."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Half of the mangoes",
+      "description": "Read \"12 × 0.5\" as \"0.5 lots of 12\". Half a lot of 12 mangoes is 6.",
+      "example": "\"If I give you half a basket of 12 mangoes, how many?\""
+    },
+    {
+      "kind": "estimation",
+      "title": "Times less than one",
+      "description": "Sort cards: × 2, × 1, × 0.5, × 0.1. What happens to 12 each time?",
+      "example": "\"Times 1 keeps it the same. What about times less than 1?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 3: Decimals",
+    "learningOutcome": "Multiply and divide decimals and estimate the size of the result."
+  },
+  "prevalence": 66
+}

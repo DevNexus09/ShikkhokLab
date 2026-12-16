@@ -2,15 +2,17 @@ import { useState } from 'react'
 import { Switch } from '@/components/ui/Switch'
 import { cn } from '@/lib/cn'
 import type { StudentGroup, Worksheet } from '@/types'
+import { DoubtfulAnswers } from './DoubtfulAnswers'
 import { WorksheetPaper } from './WorksheetPaper'
 
 type WorksheetsTabProps = {
   worksheets: Worksheet[]
   groups: StudentGroup[]
   classLabel: string
+  onSave: (worksheet: Worksheet) => Promise<void>
 }
 
-export function WorksheetsTab({ worksheets, groups, classLabel }: WorksheetsTabProps) {
+export function WorksheetsTab({ worksheets, groups, classLabel, onSave }: WorksheetsTabProps) {
   const shown = worksheets.filter((w) => groups.some((g) => g.id === w.groupId))
   const [activeId, setActiveId] = useState(shown[0]?.id)
   const [answers, setAnswers] = useState(false)
@@ -49,6 +51,7 @@ export function WorksheetsTab({ worksheets, groups, classLabel }: WorksheetsTabP
           className="lg:shrink-0"
         />
       </div>
+      <DoubtfulAnswers key={active.id} worksheet={active} onSettle={onSave} />
       <div className="rounded-xl bg-muted-100 p-2 sm:p-6">
         <WorksheetPaper
           worksheet={active}

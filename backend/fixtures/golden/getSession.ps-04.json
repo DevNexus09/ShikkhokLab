@@ -1,0 +1,407 @@
+{
+  "id": "ps-04",
+  "title": "Reteach rehearsal: all three fraction misconceptions",
+  "topic": "fractions",
+  "misconceptionIds": [
+    "FR-01",
+    "FR-02",
+    "FR-03"
+  ],
+  "basedOnTestId": "t-7a-fractions",
+  "teacherId": "tch-ashish",
+  "date": "2026-11-28",
+  "durationSec": 345,
+  "mode": "voice",
+  "personaIds": [
+    "rafi",
+    "mitu",
+    "sabbir",
+    "nusrat",
+    "tanvir"
+  ],
+  "transcript": [
+    {
+      "id": "ps-04-0",
+      "t": 0,
+      "speaker": "teacher",
+      "bn": "আজ হাতে দুটো একই মাপের কাগজের রুটি। একটা সমান দুই ভাগ, একটা সমান তিন ভাগ করেছি। সাব্বির, কোন ভাগের একটা টুকরো নিতে চাও?",
+      "en": "Today I have two paper rotis of the same size. One is cut into 2 equal parts, one into 3. Sabbir, which piece would you take?"
+    },
+    {
+      "id": "ps-04-14",
+      "t": 14,
+      "speaker": "sabbir",
+      "bn": "তিন ভাগেরটা, স্যার। ৩ বড় সংখ্যা, তাই ১/৩ বড়।",
+      "en": "The one from 3 parts, Sir. 3 is the bigger number, so 1/3 is bigger.",
+      "misconceptionId": "FR-01"
+    },
+    {
+      "id": "ps-04-23",
+      "t": 23,
+      "speaker": "teacher",
+      "bn": "ঠিক আছে, দুটো টুকরো পাশাপাশি রাখো। কী দেখছ?",
+      "en": "OK, put the two pieces side by side. What do you see?"
+    },
+    {
+      "id": "ps-04-37",
+      "t": 37,
+      "speaker": "sabbir",
+      "bn": "ওহ... দুই ভাগেরটা বড়। কিন্তু ৩ তো বড় সংখ্যা...",
+      "en": "Oh... the piece from 2 parts is bigger. But 3 is the bigger number...",
+      "misconceptionId": "FR-01"
+    },
+    {
+      "id": "ps-04-50",
+      "t": 50,
+      "speaker": "teacher",
+      "bn": "তানভীর, তুমি বলো, দুজনে ভাগ করলে বেশি পাবে, না তিনজনে?",
+      "en": "Tanvir, you tell me: do you get more sharing between two, or among three?"
+    },
+    {
+      "id": "ps-04-61",
+      "t": 61,
+      "speaker": "tanvir",
+      "bn": "দুজনে! তিনজনে ভাগ করলে রাফি অর্ধেক খেয়ে ফেলবে।",
+      "en": "Between two! Among three, Rafi will eat half of it."
+    },
+    {
+      "id": "ps-04-70",
+      "t": 70,
+      "speaker": "rafi",
+      "bn": "আরে! আমি তো এক-তৃতীয়াংশই খাব, স্যার!",
+      "en": "Hey! I'll only eat one-third, Sir!"
+    },
+    {
+      "id": "ps-04-79",
+      "t": 79,
+      "speaker": "teacher",
+      "bn": "হা হা। সাব্বির, রুটিটা যত বেশি জনে ভাগ করব, প্রত্যেকের টুকরো কেমন হবে?",
+      "en": "Ha ha. Sabbir, the more people share the roti, what happens to each person’s piece?"
+    },
+    {
+      "id": "ps-04-102",
+      "t": 102,
+      "speaker": "sabbir",
+      "bn": "ছোট হবে... ওহ! তাহলে ১/৩ ছোট, ১/২ বড়! হর মানে কয়জনে ভাগ।",
+      "en": "It gets smaller... Oh! So 1/3 is smaller and 1/2 is bigger! The denominator is how many people share.",
+      "misconceptionId": "FR-01"
+    },
+    {
+      "id": "ps-04-115",
+      "t": 115,
+      "speaker": "teacher",
+      "bn": "দারুণ, সাব্বির! এবার মিতুকে বুঝিয়ে বলো তো।",
+      "en": "Brilliant, Sabbir! Now explain it to Mitu."
+    },
+    {
+      "id": "ps-04-124",
+      "t": 124,
+      "speaker": "sabbir",
+      "bn": "মিতু, দেখো, একই রুটি বেশি ভাগে কাটলে প্রতিটা টুকরো ছোট হয়।",
+      "en": "Mitu, look: if you cut the same roti into more parts, each piece is smaller."
+    },
+    {
+      "id": "ps-04-136",
+      "t": 136,
+      "speaker": "teacher",
+      "bn": "মিতু, তাহলে ১/৫ আর ১/৪-এর মধ্যে কোনটা বড়?",
+      "en": "Mitu, so which is bigger, 1/5 or 1/4?"
+    },
+    {
+      "id": "ps-04-146",
+      "t": 146,
+      "speaker": "mitu",
+      "bn": "১/৪, স্যার। চারজনে ভাগ করলে টুকরো বড় হয়।",
+      "en": "1/4, Sir. Sharing among four gives a bigger piece."
+    },
+    {
+      "id": "ps-04-156",
+      "t": 156,
+      "speaker": "teacher",
+      "bn": "চমৎকার। এবার যোগ। রাফি, তোমার নিয়মে ১/২ + ১/২ কত?",
+      "en": "Excellent. Now adding. Rafi, using your method, what is 1/2 + 1/2?"
+    },
+    {
+      "id": "ps-04-165",
+      "t": 165,
+      "speaker": "rafi",
+      "bn": "২/৪! সহজ!",
+      "en": "2/4! Easy!",
+      "misconceptionId": "FR-02"
+    },
+    {
+      "id": "ps-04-176",
+      "t": 176,
+      "speaker": "teacher",
+      "bn": "২/৪ সহজ করলে কত? অর্ধেক রুটি আর অর্ধেক রুটি মিলে কত রুটি?",
+      "en": "What is 2/4 simplified? Half a roti and half a roti make how much roti?"
+    },
+    {
+      "id": "ps-04-188",
+      "t": 188,
+      "speaker": "rafi",
+      "bn": "১/২... না, পুরো রুটি! তাহলে লব আর হর আলাদা করে যোগ করা যায় না।",
+      "en": "1/2... no, a whole roti! So you can't add the tops and bottoms separately.",
+      "misconceptionId": "FR-02"
+    },
+    {
+      "id": "ps-04-199",
+      "t": 199,
+      "speaker": "teacher",
+      "bn": "নুসরাত, তাহলে ১/২ + ১/৩ কীভাবে করবে?",
+      "en": "Nusrat, so how would you do 1/2 + 1/3?"
+    },
+    {
+      "id": "ps-04-207",
+      "t": 207,
+      "speaker": "nusrat",
+      "bn": "আগে একই মাপের টুকরো বানাব। ছয় ভাগ: ৩/৬ + ২/৬ = ৫/৬।",
+      "en": "First I'd make same-size pieces. Sixths: 3/6 + 2/6 = 5/6."
+    },
+    {
+      "id": "ps-04-220",
+      "t": 220,
+      "speaker": "teacher",
+      "bn": "কেন ছয় ভাগ, নুসরাত?",
+      "en": "Why sixths, Nusrat?"
+    },
+    {
+      "id": "ps-04-227",
+      "t": 227,
+      "speaker": "nusrat",
+      "bn": "কারণ ছয় ভাগ দিয়ে অর্ধেকও বানানো যায়, এক-তৃতীয়াংশও।",
+      "en": "Because sixths can make both a half and a third."
+    },
+    {
+      "id": "ps-04-240",
+      "t": 240,
+      "speaker": "teacher",
+      "bn": "এবার এই আয়তক্ষেত্রটা দেখো, তিনটা অসমান টুকরো। তানভীর, রং করা টুকরোটা কি ১/৩?",
+      "en": "Now look at this rectangle: three unequal pieces. Tanvir, is the shaded piece 1/3?"
+    },
+    {
+      "id": "ps-04-251",
+      "t": 251,
+      "speaker": "tanvir",
+      "bn": "উম... হ্যাঁ? না না, টুকরোগুলো তো সমান না!",
+      "en": "Um... yes? No no, the pieces aren't equal!",
+      "misconceptionId": "FR-03"
+    },
+    {
+      "id": "ps-04-262",
+      "t": 262,
+      "speaker": "teacher",
+      "bn": "ঠিক ধরেছ! কেন সমান হতে হবে, তানভীর?",
+      "en": "Well spotted! Why must they be equal, Tanvir?"
+    },
+    {
+      "id": "ps-04-270",
+      "t": 270,
+      "speaker": "tanvir",
+      "bn": "নইলে কেউ বড় টুকরো পাবে, কেউ ছোট। ক্রিকেটে ওভার ভাগ করার মতো!",
+      "en": "Otherwise someone gets a bigger piece and someone a smaller one. Like splitting an over in cricket!",
+      "misconceptionId": "FR-03"
+    },
+    {
+      "id": "ps-04-282",
+      "t": 282,
+      "speaker": "teacher",
+      "bn": "শেষ প্রশ্ন। সবাই আঙুল দেখাও: ১/৬ বড় হলে এক আঙুল, ১/৮ বড় হলে দুই আঙুল।",
+      "en": "Last question. Everyone show me: one finger if 1/6 is bigger, two fingers if 1/8 is bigger."
+    },
+    {
+      "id": "ps-04-298",
+      "t": 298,
+      "speaker": "rafi",
+      "bn": "এক আঙুল! সবাই এক আঙুল দেখাচ্ছে, স্যার।",
+      "en": "One finger! Everyone's showing one finger, Sir."
+    },
+    {
+      "id": "ps-04-305",
+      "t": 305,
+      "speaker": "teacher",
+      "bn": "সাব্বির, মিতু, নুসরাত, তানভীর, সবাই এক আঙুল। সাব্বির, কেন এক আঙুল?",
+      "en": "Sabbir, Mitu, Nusrat, Tanvir: all one finger. Sabbir, why one finger?"
+    },
+    {
+      "id": "ps-04-316",
+      "t": 316,
+      "speaker": "sabbir",
+      "bn": "কারণ ছয়জনে ভাগ করলে আটজনের চেয়ে বড় টুকরো পাওয়া যায়।",
+      "en": "Because sharing among six gives a bigger piece than among eight."
+    },
+    {
+      "id": "ps-04-330",
+      "t": 330,
+      "speaker": "teacher",
+      "bn": "আজকের ক্লাস খুব ভালো হলো। ধন্যবাদ সবাইকে।",
+      "en": "Today's class went really well. Thank you, everyone."
+    }
+  ],
+  "knowledgeEvents": [
+    {
+      "t": 14,
+      "personaId": "sabbir",
+      "misconceptionId": "FR-01",
+      "change": "surfaced",
+      "cause": "Chose the piece from 3 parts because 3 > 2."
+    },
+    {
+      "t": 37,
+      "personaId": "sabbir",
+      "misconceptionId": "FR-01",
+      "change": "wavering",
+      "cause": "Saw the two pieces side by side."
+    },
+    {
+      "t": 102,
+      "personaId": "sabbir",
+      "misconceptionId": "FR-01",
+      "change": "cleared",
+      "cause": "Concrete model: two identical paper rotis cut into 2 and 3."
+    },
+    {
+      "t": 165,
+      "personaId": "rafi",
+      "misconceptionId": "FR-02",
+      "change": "surfaced",
+      "cause": "Added across: 1/2 + 1/2 = 2/4."
+    },
+    {
+      "t": 188,
+      "personaId": "rafi",
+      "misconceptionId": "FR-02",
+      "change": "cleared",
+      "cause": "Counter-example: half plus half makes a whole roti."
+    },
+    {
+      "t": 251,
+      "personaId": "tanvir",
+      "misconceptionId": "FR-03",
+      "change": "surfaced",
+      "cause": "First said yes to one of three unequal pieces being 1/3."
+    },
+    {
+      "t": 270,
+      "personaId": "tanvir",
+      "misconceptionId": "FR-03",
+      "change": "cleared",
+      "cause": "Explained why parts must be equal, with a cricket example."
+    }
+  ],
+  "coachScore": {
+    "overall": 4.4,
+    "items": [
+      {
+        "key": "questions",
+        "score": 5,
+        "comment": "Open questions that made students reason, plus \"why?\" follow-ups.",
+        "evidence": [
+          {
+            "t": 79,
+            "quote": "The more people share the roti, what happens to each person’s piece?"
+          },
+          {
+            "t": 220,
+            "quote": "Why sixths, Nusrat?"
+          }
+        ],
+        "label": "Questions asked"
+      },
+      {
+        "key": "inclusion",
+        "score": 4,
+        "comment": "Every student spoke. Mitu answered but was not yet asked to explain.",
+        "evidence": [
+          {
+            "t": 136,
+            "quote": "Mitu, so which is bigger, 1/5 or 1/4?"
+          },
+          {
+            "t": 50,
+            "quote": "Tanvir, you tell me"
+          }
+        ],
+        "label": "Inclusion of all students"
+      },
+      {
+        "key": "cleared",
+        "score": 5,
+        "comment": "All three targeted misconceptions cleared, each with a different move.",
+        "evidence": [
+          {
+            "t": 102,
+            "quote": "So 1/3 is smaller and 1/2 is bigger!"
+          },
+          {
+            "t": 188,
+            "quote": "So you can't add the tops and bottoms separately."
+          },
+          {
+            "t": 270,
+            "quote": "Otherwise someone gets a bigger piece and someone a smaller one."
+          }
+        ],
+        "label": "Misconceptions cleared"
+      },
+      {
+        "key": "checking",
+        "score": 4,
+        "comment": "Whole-class finger vote, then a \"why\" to one student. Could add one more why.",
+        "evidence": [
+          {
+            "t": 282,
+            "quote": "Everyone show me: one finger if 1/6 is bigger"
+          },
+          {
+            "t": 305,
+            "quote": "Sabbir, why one finger?"
+          }
+        ],
+        "label": "Checking for understanding"
+      },
+      {
+        "key": "clarity",
+        "score": 4,
+        "comment": "Clear and concrete. The finger-vote instruction was a little long.",
+        "evidence": [
+          {
+            "t": 0,
+            "quote": "One is cut into 2 equal parts, one into 3."
+          }
+        ],
+        "label": "Clarity"
+      }
+    ],
+    "strength": "You led with the model, not the rule, and every student spoke.",
+    "nextStep": "Give Mitu a chance to explain, not only answer: ask her \"why?\" after a right answer, as you did with Nusrat."
+  },
+  "keyMoments": [
+    {
+      "id": "km-04-1",
+      "t": 102,
+      "type": "breakthrough",
+      "title": "Sabbir clears FR-01 at 01:42",
+      "description": "Two identical paper rotis, side by side. Under two minutes.",
+      "turnId": "ps-04-102"
+    },
+    {
+      "id": "km-04-2",
+      "t": 115,
+      "type": "good-question",
+      "title": "\"Explain it to Mitu\"",
+      "description": "Sabbir teaching a classmate locks in his new understanding.",
+      "turnId": "ps-04-115"
+    },
+    {
+      "id": "km-04-3",
+      "t": 282,
+      "type": "good-question",
+      "title": "Whole-class finger vote",
+      "description": "Every student answered at once, then one explained why.",
+      "turnId": "ps-04-282"
+    }
+  ],
+  "mentorStatus": "pending",
+  "mentorComments": []
+}

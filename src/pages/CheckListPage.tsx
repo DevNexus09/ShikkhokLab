@@ -13,7 +13,7 @@ import { LatestCheck } from '@/features/check/LatestCheck'
 import { useLanguage } from '@/context/useLanguage'
 import { cn } from '@/lib/cn'
 import { useAsync } from '@/lib/useAsync'
-import { getClasses, getTests } from '@/services/mockApi'
+import { getClasses, getTests } from '@/services/api'
 import type { Topic } from '@/types'
 
 const TOPICS: ('all' | Topic)[] = ['all', 'fractions', 'decimals', 'ratio']

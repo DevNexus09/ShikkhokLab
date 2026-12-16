@@ -1,29 +1,37 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { Role } from '@/types'
-import { ROLES, RoleContext } from './useRole'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { getAccount, onSignedOut } from '@/services/api'
+import type { Account } from '@/types'
+import { RoleContext } from './useRole'
 
-const STORAGE_KEY = 'shikkhok-lab.role'
-
-function readStoredRole(): Role {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    return ROLES.find((r) => r === stored) ?? 'teacher'
-  } catch {
-    return 'teacher' // storage blocked (private mode, sandboxed iframe)
-  }
-}
-
+/** Who is signed in. The server (or the mock) is the only source: nothing is stored here. */
 export function RoleProvider({ children }: { children: ReactNode }) {
-  const [role, setRole] = useState<Role>(readStoredRole)
+  const [account, setAccount] = useState<Account | null>()
+  const [error, setError] = useState<Error>()
 
+  const load = useCallback(
+    () =>
+      getAccount().then(setAccount, (e: unknown) =>
+        setError(e instanceof Error ? e : new Error(String(e))),
+      ),
+    [],
+  )
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, role)
-    } catch {
-      // storage blocked: keep the choice in memory only
-    }
-  }, [role])
+    void load()
+    return onSignedOut(() => setAccount(null))
+  }, [load])
 
-  const value = useMemo(() => ({ role, setRole }), [role])
+  const value = useMemo(
+    () => ({
+      account,
+      error,
+      role: account?.role ?? ('teacher' as const),
+      setAccount,
+      reload: () => {
+        setError(undefined)
+        void load()
+      },
+    }),
+    [account, error, load],
+  )
   return <RoleContext value={value}>{children}</RoleContext>
 }

@@ -1,42 +1,39 @@
-import { ArrowLeft, ArrowRight, Printer } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { Select } from '@/components/ui/Select'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Stepper } from '@/components/ui/Stepper'
-import { DiagnosticSheet } from '@/features/check/DiagnosticSheet'
-import { ProcessingPipeline } from '@/features/check/ProcessingPipeline'
-import { UploadStep } from '@/features/check/UploadStep'
+import { checkStepPath } from '@/features/check/checkFormat'
+import { FormError } from '@/features/login/FormError'
+import { useSubmit } from '@/features/login/useSubmit'
 import { useAsync } from '@/lib/useAsync'
-import { RECHECK_STAGES, getReCheckDraft, getTests } from '@/services/mockApi'
+import { createReCheck, getReCheckDraft, getTests } from '@/services/api'
 import { ReCheckPreview } from './ReCheckPreview'
 
-const STEPS = ['Choose test', 'Preview', 'Print', 'Upload results']
-
-// Module-level so the pipeline effect sees a stable function.
-const provePath = (testId: string) => `/app/prove/${testId}`
+const STEPS = ['Choose test', 'Preview']
 
 type CreateReCheckModalProps = {
   open: boolean
   onClose: () => void
   initialTestId?: string
-  initialStep?: number
 }
 
-export function CreateReCheckModal({
-  open,
-  onClose,
-  initialTestId = 't-7a-fractions',
-  initialStep = 0,
-}: CreateReCheckModalProps) {
-  const { data: tests } = useAsync(getTests, 'tests')
-  const [testId, setTestId] = useState(initialTestId)
-  const [step, setStep] = useState(initialStep)
+export function CreateReCheckModal({ open, onClose, initialTestId }: CreateReCheckModalProps) {
+  const { data: all } = useAsync(getTests, 'tests')
+  const tests = all?.filter((t) => t.status === 'completed' && !t.hasRecheck)
+  const [picked, setTestId] = useState(initialTestId)
+  const testId = (tests?.find((t) => t.id === picked) ?? tests?.[0])?.id
+  const [step, setStep] = useState(0)
   const [deselected, setDeselected] = useState(new Set<string>())
-  const [reading, setReading] = useState<number>()
-  const { data: draft } = useAsync(() => getReCheckDraft(testId), `recheck-draft:${testId}`)
+  const navigate = useNavigate()
+  const { busy, error, run } = useSubmit()
+  const { data: draft, error: draftError } = useAsync(
+    () => (testId ? getReCheckDraft(testId) : Promise.resolve(undefined)),
+    `recheck-draft:${testId}`,
+  )
 
   const selected = new Set(
     draft?.misconceptions.map((m) => m.id).filter((id) => !deselected.has(id)),
@@ -51,29 +48,43 @@ export function CreateReCheckModal({
       return next
     })
 
-  const sheet = draft && (
-    <DiagnosticSheet
-      school={draft.section.school}
-      title={`Class ${draft.section.classLevel} ${draft.test.topic} re-check`}
-      sectionName={`Section ${draft.section.section}`}
-      questions={questions}
-    />
-  )
+  if (tests?.length === 0)
+    return (
+      <Modal open={open} onClose={onClose} title="Create a re-check">
+        <p>
+          A re-check follows a class check, once for each. Check a class first, then come back here.
+        </p>
+      </Modal>
+    )
 
-  const canNext = step === 0 ? Boolean(draft) : step === 1 ? questions.length > 0 : true
+  const create = () =>
+    run(async () => {
+      if (!testId) return
+      const { sheetsId } = await createReCheck(testId, [...selected])
+      navigate(sheetsId ? checkStepPath(sheetsId, 'print') : `/app/prove/${testId}`)
+    })
 
-  const footer = !reading && (
+  const footer = (
     <div className="flex w-full flex-wrap justify-between gap-2">
       {step > 0 ? (
-        <Button variant="ghost" iconLeft={<ArrowLeft />} onClick={() => setStep(step - 1)}>
+        <Button variant="ghost" iconLeft={<ArrowLeft />} onClick={() => setStep(0)}>
           Back
         </Button>
       ) : (
         <span />
       )}
-      {step < STEPS.length - 1 && (
-        <Button iconRight={<ArrowRight />} disabled={!canNext} onClick={() => setStep(step + 1)}>
-          {step === 2 ? 'Next: upload results' : 'Next'}
+      {step === 0 ? (
+        <Button iconRight={<ArrowRight />} disabled={!draft} onClick={() => setStep(1)}>
+          Next
+        </Button>
+      ) : (
+        <Button
+          iconRight={<ArrowRight />}
+          loading={busy}
+          disabled={questions.length === 0}
+          onClick={() => void create()}
+        >
+          Create and print
         </Button>
       )}
     </div>
@@ -83,16 +94,14 @@ export function CreateReCheckModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={reading ? `Reading ${reading} re-check sheets` : 'Create a re-check'}
-      description="Five questions, same misconceptions, new numbers."
+      title="Create a re-check"
+      description="Up to five questions, same misconceptions, new numbers."
       footer={footer}
     >
       <div className="space-y-5">
-        {!reading && <Stepper steps={STEPS} current={step} label="Re-check steps" />}
-
-        {reading ? (
-          <ProcessingPipeline total={reading} stages={RECHECK_STAGES} resultsPath={provePath} />
-        ) : step === 0 ? (
+        <Stepper steps={STEPS} current={step} label="Re-check steps" />
+        <FormError>{error ?? draftError?.message}</FormError>
+        {step === 0 ? (
           <Select
             label="Original Check test"
             hint="The re-check targets the misconceptions this test found."
@@ -102,41 +111,23 @@ export function CreateReCheckModal({
               setDeselected(new Set())
             }}
           >
-            {tests
-              ?.filter((t) => t.status === 'completed')
-              .map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.sectionName} · {t.title} ({t.date})
-                </option>
-              ))}
+            {tests?.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.sectionName} · {t.title} ({t.date})
+              </option>
+            ))}
           </Select>
         ) : !draft ? (
           <Skeleton className="h-64 w-full" />
-        ) : step === 1 ? (
+        ) : (
           <ReCheckPreview
             misconceptions={draft.misconceptions}
             selected={selected}
             onToggle={toggle}
             questions={questions}
           />
-        ) : step === 2 ? (
-          <div className="space-y-4">
-            <p className="text-sm text-muted-700">
-              Print one sheet per student ({draft.section.students.length} copies).
-            </p>
-            <Button iconLeft={<Printer />} onClick={() => window.print()}>
-              Print re-check sheets
-            </Button>
-            <div className="rounded-xl bg-muted-100 p-3">{sheet}</div>
-          </div>
-        ) : (
-          <UploadStep onRead={setReading} />
         )}
       </div>
-      {open &&
-        step === 2 &&
-        sheet &&
-        createPortal(<div className="print-root">{sheet}</div>, document.body)}
     </Modal>
   )
 }

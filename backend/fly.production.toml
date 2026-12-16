@@ -1,0 +1,60 @@
+# Fly.io production app. Deployed only by .github/workflows/deploy-prod.yml. Set these with `fly secrets set`, or the app refuses to start: DATABASE_URL,
+# ANTHROPIC_API_KEY, SESSION_SECRET, SMS_GATEWAY_URL, SMS_GATEWAY_KEY, EMAIL_API_KEY, EMAIL_FROM,
+# R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, GOOGLE_APPLICATION_CREDENTIALS_JSON
+# (a service account for Speech-to-Text and Text-to-Speech), SENTRY_DSN, OTEL_EXPORTER_OTLP_ENDPOINT,
+# OTEL_EXPORTER_OTLP_HEADERS. DATABASE_URL must be Neon's direct
+# address, not the pooled one (the job queue needs it).
+# The R2 bucket must be private, and allow PUT from the web app's address (CORS).
+# The web app must call the API from its own address (Vercel rewrite of /api/*, VITE_API_BASE empty):
+# the session cookie is not sent to another site. Live lessons go to LIVE_URL instead, with a signed
+# address, because Vercel does not pass WebSockets on.
+app = "shikkhok-api"
+primary_region = "sin"
+kill_signal = "SIGTERM"
+kill_timeout = 120 # the worker finishes its jobs first (FINISH_SECONDS in app/jobs/worker.py)
+
+[deploy]
+  release_command = "alembic upgrade head"
+  strategy = "rolling"
+
+[env]
+  ENV = "prod"
+  LLM_MODE = "real"
+  LIVE_URL = "wss://shikkhok-api.fly.dev"
+  # Change both with the rewrites in vercel.json when the site gets its own address.
+  WEB_URL = "https://shikkhok-lab.vercel.app"
+  ALLOWED_ORIGINS = '["https://shikkhok-lab.vercel.app"]'
+
+[processes]
+  api = "uvicorn --factory app.main:create_app --host 0.0.0.0 --port 8000 --proxy-headers --ws-max-size 65536"
+  worker = "python -m app.jobs.worker" # reads sheets, marks lessons, and cleans up every night
+
+# The worker exits only when told to, so whatever stopped it, start it again.
+[[restart]]
+  policy = "always"
+  processes = ["worker"]
+
+[http_service]
+  processes = ["api"]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 2 # one can stop without anyone noticing
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/v1/ready"
+    interval = "15s"
+    timeout = "3s"
+    grace_period = "10s"
+
+[[vm]]
+  processes = ["api"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[[vm]]
+  processes = ["worker"]
+  size = "shared-cpu-2x"
+  memory = "1gb" # four photos at a time

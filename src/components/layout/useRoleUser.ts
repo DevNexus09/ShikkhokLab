@@ -1,10 +1,9 @@
+import { useLanguage } from '@/context/useLanguage'
 import { useRole } from '@/context/useRole'
-import { useAsync } from '@/lib/useAsync'
-import { getTeachers } from '@/services/mockApi'
 
-/** Demo persona for the current role (one mock teacher per role). */
-export function useRoleUser() {
-  const { role } = useRole()
-  const { data } = useAsync(getTeachers, 'teachers')
-  return data?.find((teacher) => teacher.role === role)
+/** The signed-in person's name in the interface language ('…' while loading). */
+export function useRoleUserName(): string {
+  const { account } = useRole()
+  const { lang } = useLanguage()
+  return account ? (lang === 'bn' ? account.nameBn : account.name) : '…'
 }

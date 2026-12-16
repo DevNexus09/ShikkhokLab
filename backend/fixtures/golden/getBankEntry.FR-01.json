@@ -1,0 +1,47 @@
+{
+  "id": "FR-01",
+  "title": {
+    "en": "Bigger denominator means bigger fraction",
+    "bn": "হর বড় হলে ভগ্নাংশ বড়"
+  },
+  "topic": "fractions",
+  "description": "The student compares fractions the way they compare whole numbers: 3 is bigger than 2, so 1/3 must be bigger than 1/2. They do not yet see that more equal parts makes each part smaller.",
+  "detectionRule": "Picks the fraction with the larger denominator when comparing unit fractions, or orders unit fractions from smallest to largest denominator.",
+  "exampleItem": "Which is bigger, 1/3 or 1/2?",
+  "exampleWrongAnswer": "1/3",
+  "exampleCorrectAnswer": "1/2",
+  "aiBehaviour": {
+    "says": {
+      "bn": "স্যার, ১/৩ বড়, কারণ ৩ তো ২-এর চেয়ে বড় সংখ্যা!",
+      "en": "Sir, 1/3 is bigger, because 3 is a bigger number than 2!"
+    },
+    "insistsWhen": "The teacher only states the rule (\"bigger bottom, smaller fraction\") or shows symbols without a picture.",
+    "convincedBy": "Sharing the same roti or paper strip into 2 and into 3 equal parts and comparing one piece of each."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Same roti, more people",
+      "description": "Fold or cut two identical paper rotis: one into 2 equal parts, one into 3. Hold up one piece of each.",
+      "example": "\"If 2 friends share this roti and 3 friends share that one, who gets the bigger piece?\""
+    },
+    {
+      "kind": "counter-example",
+      "title": "Push the rule to absurdity",
+      "description": "Ask whether 1/100 is bigger than 1/2. Most students feel this is wrong, which breaks the rule.",
+      "example": "\"So if 100 people share one roti, each person gets more than half?\""
+    },
+    {
+      "kind": "student-explains",
+      "title": "Explain it to Mitu",
+      "description": "Once one student sees it, ask them to explain to a classmate using the strips, in their own words.",
+      "example": "\"Sabbir, can you show Mitu why your piece is smaller now?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 2: Fractions",
+    "learningOutcome": "Compare and order fractions using models and equivalent fractions."
+  },
+  "prevalence": 78
+}

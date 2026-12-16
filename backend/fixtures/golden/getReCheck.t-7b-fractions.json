@@ -1,0 +1,72 @@
+{
+  "id": "rc-7b-fractions",
+  "testId": "t-7b-fractions",
+  "date": "2026-12-05",
+  "status": "not-printed",
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "Which is bigger, 1/6 or 1/8?",
+      "promptBn": "১/৬ আর ১/৮-এর মধ্যে কোনটি বড়?",
+      "correctAnswer": "1/6",
+      "predicted": [
+        {
+          "misconceptionId": "FR-01",
+          "answer": "1/8"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "prompt": "1/4 + 1/2 = ?",
+      "promptBn": "১/৪ + ১/২ = ?",
+      "correctAnswer": "3/4",
+      "predicted": [
+        {
+          "misconceptionId": "FR-02",
+          "answer": "2/6"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "prompt": "A circle is cut into 4 pieces of different sizes, 1 shaded. Is 1/4 shaded?",
+      "promptBn": "একটি বৃত্তকে ৪টি অসমান টুকরো করা হলো, ১টি রং করা। ১/৪ কি রং করা?",
+      "correctAnswer": "No",
+      "predicted": [
+        {
+          "misconceptionId": "FR-03",
+          "answer": "Yes"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "prompt": "3/5 = ?/10",
+      "promptBn": "৩/৫ = ?/১০",
+      "correctAnswer": "6",
+      "predicted": [
+        {
+          "misconceptionId": "FR-04",
+          "answer": "8"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "prompt": "2 × 3/7 = ?",
+      "promptBn": "২ × ৩/৭ = ?",
+      "correctAnswer": "6/7",
+      "predicted": [
+        {
+          "misconceptionId": "FR-06",
+          "answer": "6/14"
+        }
+      ]
+    }
+  ],
+  "studentsChecked": 0,
+  "averageScoreBefore": 0,
+  "averageScoreAfter": 0,
+  "results": []
+}

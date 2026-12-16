@@ -1,0 +1,14 @@
+{
+  "id": "tch-shirin",
+  "name": "Shirin Akter",
+  "nameBn": "শিরিন আক্তার",
+  "role": "mentor",
+  "designation": "Senior Teacher / B.Ed supervisor",
+  "school": "Green Valley School, Dhaka",
+  "subject": "Mathematics",
+  "yearsTeaching": 18,
+  "sectionIds": [
+    "8A",
+    "8B"
+  ]
+}

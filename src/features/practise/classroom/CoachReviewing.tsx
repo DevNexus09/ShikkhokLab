@@ -1,7 +1,7 @@
 import { Sparkles } from 'lucide-react'
 import { Waveform } from './ControlBar'
 
-/** Two-second "coach is scoring" interstitial. Purely visual; the score is pre-written. */
+/** Covers the screen while the coach is marking. In the offline demo the marks are pre-written. */
 export function CoachReviewing() {
   return (
     <div

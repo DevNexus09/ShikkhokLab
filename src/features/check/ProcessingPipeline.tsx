@@ -3,22 +3,22 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { cn } from '@/lib/cn'
-import { PROCESSING_STAGES, simulateSheetProcessing } from '@/services/mockApi'
+import { PROCESSING_STAGES, type ProcessingProgress } from '@/services/api'
 
 type PipelineProps = {
   total: number
   stages?: string[]
-  /** Where to go once done; defaults to the Check results. */
-  resultsPath?: (testId: string) => string
+  /** Does the reading and returns where to go once done. Keep it stable between renders. */
+  run: (onProgress: (progress: ProcessingProgress) => void) => Promise<string>
+  onError?: (error: Error) => void
 }
 
-const checkPath = (testId: string) => `/app/check/${testId}`
-
-/** Simulated reading pipeline. Each stage owns an equal slice of the overall progress. */
+/** Progress of reading sheets. Each stage owns an equal slice of the overall progress. */
 export function ProcessingPipeline({
   total,
   stages = PROCESSING_STAGES,
-  resultsPath = checkPath,
+  run,
+  onError,
 }: PipelineProps) {
   const navigate = useNavigate()
   const [percent, setPercent] = useState(0)
@@ -26,13 +26,14 @@ export function ProcessingPipeline({
 
   useEffect(() => {
     let cancelled = false
-    simulateSheetProcessing(total, (p) => !cancelled && setPercent(p.percent)).then(
-      ({ testId }) => !cancelled && navigate(resultsPath(testId)),
+    run((p) => !cancelled && setPercent(p.percent)).then(
+      (path) => !cancelled && navigate(path, { replace: true }),
+      (e: unknown) => !cancelled && onError?.(e instanceof Error ? e : new Error(String(e))),
     )
     return () => {
       cancelled = true
     }
-  }, [total, navigate, resultsPath])
+  }, [run, navigate, onError])
 
   return (
     <div className="space-y-5">

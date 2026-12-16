@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
+import { initials } from '@/lib/initials'
 
 const sizes = {
   xs: 'size-7 text-[0.65rem]',
@@ -15,16 +16,6 @@ const palettes = [
   'bg-danger-100 text-danger-700',
   'bg-muted-200 text-muted-800',
 ]
-
-function initials(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => Array.from(word)[0] ?? '')
-    .join('')
-    .toUpperCase()
-}
 
 function paletteFor(name: string): string {
   const hash = Array.from(name).reduce((sum, ch) => sum + (ch.codePointAt(0) ?? 0), 0)

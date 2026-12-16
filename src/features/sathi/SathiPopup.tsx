@@ -6,17 +6,18 @@ import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { useLanguage } from '@/context/useLanguage'
 import { useRole } from '@/context/useRole'
 import { cn } from '@/lib/cn'
-import { askSathi } from '@/services/mockApi'
+import { messageOf } from '@/lib/validate'
+import { askSathi } from '@/services/api'
 import type { SathiMessage } from '@/types'
 import { SathiEmpty, TypingIndicator } from './SathiEmpty'
 import { SathiInput } from './SathiInput'
-import { SathiBubble } from './SathiBubble'
+import { SathiBubble, SathiWriting } from './SathiBubble'
 
 type Props = { open: boolean; onOpen: () => void; onClose: () => void }
 
 /**
  * Shikkhok Sathi: floating launcher bottom-right plus a non-modal chat panel that can be
- * expanded. Scripted assistant; the conversation lives in state and resets on reload.
+ * expanded. The conversation lives in state and resets on reload.
  */
 export function SathiPopup({ open, onOpen, onClose }: Props) {
   const { t } = useLanguage()
@@ -24,6 +25,8 @@ export function SathiPopup({ open, onOpen, onClose }: Props) {
   const id = useId()
   const [messages, setMessages] = useState<SathiMessage[]>([])
   const [pending, setPending] = useState(false)
+  /** The answer so far, while it is being written. Empty in the offline demo. */
+  const [writing, setWriting] = useState('')
   const [expanded, setExpanded] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -33,7 +36,7 @@ export function SathiPopup({ open, onOpen, onClose }: Props) {
   const scrollToEnd = useCallback(() => endRef.current?.scrollIntoView({ block: 'end' }), [])
   useEffect(() => {
     scrollToEnd()
-  }, [messages, pending, scrollToEnd])
+  }, [messages, pending, writing, scrollToEnd])
 
   // Move focus into the panel on open, and back to the launcher on close.
   useEffect(() => {
@@ -56,7 +59,13 @@ export function SathiPopup({ open, onOpen, onClose }: Props) {
     if (pending) return
     setMessages((m) => [...m, { id: crypto.randomUUID(), role: 'user', text }])
     setPending(true)
-    const reply = await askSathi(text, role)
+    setWriting('')
+    let reply: SathiMessage
+    try {
+      reply = await askSathi(text, role, { history: messages, onText: setWriting })
+    } catch (e) {
+      reply = { id: crypto.randomUUID(), role: 'sathi', text: messageOf(e) }
+    }
     setPending(false)
     setMessages((m) => [...m, reply])
   }
@@ -119,13 +128,17 @@ export function SathiPopup({ open, onOpen, onClose }: Props) {
               <ol aria-label={t('sathi.conversation')} className="space-y-4">
                 {messages.map((m) => (
                   <li key={m.id}>
-                    <SathiBubble message={m} onGrow={scrollToEnd} onNavigate={onClose} />
+                    <SathiBubble
+                      message={m}
+                      // The text has been read already as it arrived.
+                      typeIn={!writing || m.id !== lastReply?.id}
+                      onGrow={scrollToEnd}
+                      onNavigate={onClose}
+                    />
                   </li>
                 ))}
                 {pending && (
-                  <li>
-                    <TypingIndicator />
-                  </li>
+                  <li>{writing ? <SathiWriting text={writing} /> : <TypingIndicator />}</li>
                 )}
               </ol>
             )}

@@ -1,0 +1,1501 @@
+[
+  {
+    "id": "ps-01",
+    "title": "Comparing unit fractions",
+    "topic": "fractions",
+    "misconceptionIds": [
+      "FR-01"
+    ],
+    "basedOnTestId": "t-7a-fractions",
+    "teacherId": "tch-ashish",
+    "date": "2026-11-13",
+    "durationSec": 215,
+    "mode": "text",
+    "personaIds": [
+      "rafi",
+      "mitu",
+      "sabbir",
+      "nusrat",
+      "tanvir"
+    ],
+    "transcript": [
+      {
+        "id": "ps-01-0",
+        "t": 0,
+        "speaker": "teacher",
+        "bn": "আজ আমরা ভগ্নাংশ তুলনা করব। মনে রাখবে, হর যত বড়, ভগ্নাংশ তত ছোট।",
+        "en": "Today we'll compare fractions. Remember: the bigger the denominator, the smaller the fraction."
+      },
+      {
+        "id": "ps-01-14",
+        "t": 14,
+        "speaker": "rafi",
+        "bn": "স্যার, তাহলে ১/১০০ সবচেয়ে ছোট? হা হা, তাহলে তো কেউ কিছুই পাবে না!",
+        "en": "Sir, so 1/100 is the smallest? Ha ha, then nobody gets anything!"
+      },
+      {
+        "id": "ps-01-25",
+        "t": 25,
+        "speaker": "teacher",
+        "bn": "হ্যাঁ রাফি, ঠিক। এখন বলো, ১/৩ আর ১/২-এর মধ্যে কোনটা বড়?",
+        "en": "Yes Rafi, right. Now tell me, which is bigger, 1/3 or 1/2?"
+      },
+      {
+        "id": "ps-01-33",
+        "t": 33,
+        "speaker": "sabbir",
+        "bn": "১/৩ বড়, স্যার। ৩ তো ২-এর চেয়ে বড়।",
+        "en": "1/3 is bigger, Sir. 3 is bigger than 2.",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-01-41",
+        "t": 41,
+        "speaker": "teacher",
+        "bn": "না সাব্বির, আমি তো বললাম হর বড় হলে ভগ্নাংশ ছোট। তাই ১/২ বড়।",
+        "en": "No Sabbir, I just said: bigger denominator, smaller fraction. So 1/2 is bigger."
+      },
+      {
+        "id": "ps-01-55",
+        "t": 55,
+        "speaker": "sabbir",
+        "bn": "আপনি বলছেন, কিন্তু কেন? আমি তো দেখতে পাচ্ছি না।",
+        "en": "You're saying so, but why? I can't see it.",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-01-63",
+        "t": 63,
+        "speaker": "nusrat",
+        "bn": "স্যার, নিয়মটা বুঝলাম, কিন্তু কেন এমন হয়?",
+        "en": "Sir, I understand the rule, but why does it work?"
+      },
+      {
+        "id": "ps-01-72",
+        "t": 72,
+        "speaker": "teacher",
+        "bn": "এটা নিয়ম, নুসরাত। পরীক্ষায় এভাবেই লিখবে।",
+        "en": "It's the rule, Nusrat. Write it this way in the exam."
+      },
+      {
+        "id": "ps-01-84",
+        "t": 84,
+        "speaker": "tanvir",
+        "bn": "সরি স্যার, প্রশ্নটা আবার বলবেন?",
+        "en": "Sorry Sir, could you say the question again?"
+      },
+      {
+        "id": "ps-01-90",
+        "t": 90,
+        "speaker": "teacher",
+        "bn": "১/৩ আর ১/২, কোনটা বড়?",
+        "en": "1/3 or 1/2, which is bigger?"
+      },
+      {
+        "id": "ps-01-97",
+        "t": 97,
+        "speaker": "tanvir",
+        "bn": "উম... ১/৩? না না, ১/২!",
+        "en": "Um... 1/3? No no, 1/2!",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-01-104",
+        "t": 104,
+        "speaker": "teacher",
+        "bn": "ঠিক আছে। এবার ১/৫ আর ১/৪। রাফি?",
+        "en": "OK. Now 1/5 and 1/4. Rafi?"
+      },
+      {
+        "id": "ps-01-112",
+        "t": 112,
+        "speaker": "rafi",
+        "bn": "১/৪ বড়! কারণ... আপনি বলেছেন হর ছোট হলে বড়।",
+        "en": "1/4 is bigger! Because... you said a smaller denominator means bigger."
+      },
+      {
+        "id": "ps-01-121",
+        "t": 121,
+        "speaker": "teacher",
+        "bn": "খুব ভালো। সবাই বুঝেছ?",
+        "en": "Very good. Has everyone understood?"
+      },
+      {
+        "id": "ps-01-127",
+        "t": 127,
+        "speaker": "rafi",
+        "bn": "জি স্যার! সবাই বুঝেছে!",
+        "en": "Yes Sir! Everyone understood!"
+      },
+      {
+        "id": "ps-01-135",
+        "t": 135,
+        "speaker": "teacher",
+        "bn": "সাব্বির, এবার তুমি বলো, ১/৬ আর ১/৮-এর মধ্যে কোনটা বড়?",
+        "en": "Sabbir, now you tell me, which is bigger, 1/6 or 1/8?"
+      },
+      {
+        "id": "ps-01-146",
+        "t": 146,
+        "speaker": "sabbir",
+        "bn": "নিয়ম অনুযায়ী ১/৬। কিন্তু আমার মনে হয় ১/৮ আসলে বড়।",
+        "en": "By the rule, 1/6. But I think 1/8 is actually bigger.",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-01-158",
+        "t": 158,
+        "speaker": "teacher",
+        "bn": "মনে হওয়ার কিছু নেই, নিয়মটা মুখস্থ করো।",
+        "en": "There's nothing to 'think', just memorise the rule."
+      },
+      {
+        "id": "ps-01-170",
+        "t": 170,
+        "speaker": "nusrat",
+        "bn": "স্যার, একটা ছবি এঁকে দেখালে হয়তো সাব্বির বুঝবে।",
+        "en": "Sir, maybe if you drew a picture Sabbir would understand."
+      },
+      {
+        "id": "ps-01-181",
+        "t": 181,
+        "speaker": "teacher",
+        "bn": "সময় কম, নুসরাত। বাড়ির কাজে ১০টা প্রশ্ন দিলাম।",
+        "en": "There isn't time, Nusrat. I'm setting 10 questions for homework."
+      },
+      {
+        "id": "ps-01-194",
+        "t": 194,
+        "speaker": "rafi",
+        "bn": "দশটা! স্যার, পাঁচটা করেন না!",
+        "en": "Ten! Sir, make it five!"
+      },
+      {
+        "id": "ps-01-203",
+        "t": 203,
+        "speaker": "teacher",
+        "bn": "আচ্ছা, আজ এখানেই শেষ।",
+        "en": "OK, that's all for today."
+      }
+    ],
+    "knowledgeEvents": [
+      {
+        "t": 33,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "surfaced",
+        "cause": "Said 1/3 > 1/2 because 3 > 2."
+      },
+      {
+        "t": 55,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "reinforced",
+        "cause": "Rule stated with no reason or model."
+      },
+      {
+        "t": 97,
+        "personaId": "tanvir",
+        "misconceptionId": "FR-01",
+        "change": "wavering",
+        "cause": "Guessed 1/3, then switched to 1/2 without a reason."
+      },
+      {
+        "t": 146,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "reinforced",
+        "cause": "Recites the rule but still believes 1/8 is bigger."
+      }
+    ],
+    "coachScore": {
+      "overall": 2,
+      "items": [
+        {
+          "key": "questions",
+          "score": 2,
+          "comment": "Mostly closed \"which is bigger?\" questions. No \"how do you know?\" follow-ups.",
+          "evidence": [
+            {
+              "t": 25,
+              "quote": "Now tell me, which is bigger, 1/3 or 1/2?"
+            },
+            {
+              "t": 121,
+              "quote": "Has everyone understood?"
+            }
+          ],
+          "label": "Questions asked"
+        },
+        {
+          "key": "inclusion",
+          "score": 1,
+          "comment": "Mitu never spoke. Rafi answered for the whole class.",
+          "evidence": [
+            {
+              "t": 104,
+              "quote": "Now 1/5 and 1/4. Rafi?"
+            },
+            {
+              "t": 127,
+              "quote": "Yes Sir! Everyone understood!"
+            }
+          ],
+          "label": "Inclusion of all students"
+        },
+        {
+          "key": "cleared",
+          "score": 2,
+          "comment": "No misconception was cleared. Sabbir ended more confused than he started.",
+          "evidence": [
+            {
+              "t": 146,
+              "quote": "By the rule, 1/6. But I think 1/8 is actually bigger."
+            }
+          ],
+          "label": "Misconceptions cleared"
+        },
+        {
+          "key": "checking",
+          "score": 2,
+          "comment": "A chorus \"yes\" was accepted as proof of understanding.",
+          "evidence": [
+            {
+              "t": 121,
+              "quote": "Has everyone understood?"
+            },
+            {
+              "t": 158,
+              "quote": "There's nothing to 'think', just memorise the rule."
+            }
+          ],
+          "label": "Checking for understanding"
+        },
+        {
+          "key": "clarity",
+          "score": 3,
+          "comment": "The rule was stated clearly, but without meaning behind it.",
+          "evidence": [
+            {
+              "t": 0,
+              "quote": "Remember: the bigger the denominator, the smaller the fraction."
+            }
+          ],
+          "label": "Clarity"
+        }
+      ],
+      "strength": "Calm, clear statement of the comparison rule and a quick pace.",
+      "nextStep": "Before stating any rule, show one concrete model (two identical rotis) and let Sabbir decide which piece is bigger."
+    },
+    "keyMoments": [
+      {
+        "id": "km-01-1",
+        "t": 55,
+        "type": "missed-chance",
+        "title": "Sabbir asks \"why?\"",
+        "description": "He told you exactly what he needed: to see it. The rule was repeated instead.",
+        "turnId": "ps-01-55"
+      },
+      {
+        "id": "km-01-2",
+        "t": 72,
+        "type": "missed-chance",
+        "title": "Nusrat's why gets \"it's the rule\"",
+        "description": "Your most engaged student asked for the reason and was told to memorise.",
+        "turnId": "ps-01-72"
+      },
+      {
+        "id": "km-01-3",
+        "t": 170,
+        "type": "missed-chance",
+        "title": "Nusrat suggests a picture",
+        "description": "A student handed you the concrete model. Ninety seconds on it could have cleared FR-01.",
+        "turnId": "ps-01-170"
+      },
+      {
+        "id": "km-01-4",
+        "t": 127,
+        "type": "left-out",
+        "title": "Mitu never spoke",
+        "description": "Mitu only answers when asked by name. She was not asked once.",
+        "turnId": "ps-01-127"
+      }
+    ],
+    "mentorStatus": "not-shared",
+    "mentorComments": []
+  },
+  {
+    "id": "ps-02",
+    "title": "Comparing and adding fractions",
+    "topic": "fractions",
+    "misconceptionIds": [
+      "FR-01",
+      "FR-02"
+    ],
+    "basedOnTestId": "t-7a-fractions",
+    "teacherId": "tch-ashish",
+    "date": "2026-11-18",
+    "durationSec": 300,
+    "mode": "voice",
+    "personaIds": [
+      "rafi",
+      "mitu",
+      "sabbir",
+      "nusrat",
+      "tanvir"
+    ],
+    "transcript": [
+      {
+        "id": "ps-02-0",
+        "t": 0,
+        "speaker": "teacher",
+        "bn": "আজ ভগ্নাংশ তুলনা আর যোগ দুটোই করব। প্রথমে বলো, ১/২ + ১/৩ কত?",
+        "en": "Today we'll compare and add fractions. First, what is 1/2 + 1/3?"
+      },
+      {
+        "id": "ps-02-10",
+        "t": 10,
+        "speaker": "rafi",
+        "bn": "আরে স্যার, সহজ! ১ যোগ ১ = ২, ২ যোগ ৩ = ৫। দুই-পঞ্চমাংশ!",
+        "en": "Oh Sir, easy! 1 plus 1 is 2, 2 plus 3 is 5. Two-fifths!",
+        "misconceptionId": "FR-02"
+      },
+      {
+        "id": "ps-02-22",
+        "t": 22,
+        "speaker": "teacher",
+        "bn": "না রাফি। আগে হর সমান করতে হয়। ২ আর ৩-এর ল.সা.গু. ৬। তাহলে ৩/৬ + ২/৬ = ৫/৬।",
+        "en": "No Rafi. First make the denominators equal. The LCM of 2 and 3 is 6. So 3/6 + 2/6 = 5/6."
+      },
+      {
+        "id": "ps-02-44",
+        "t": 44,
+        "speaker": "nusrat",
+        "bn": "স্যার, হর সমান কেন করতে হবে? রাফির নিয়মে ভুল কোথায়?",
+        "en": "Sir, why must the denominators be equal? Where is the mistake in Rafi's way?"
+      },
+      {
+        "id": "ps-02-55",
+        "t": 55,
+        "speaker": "teacher",
+        "bn": "কারণ এটাই যোগের নিয়ম, নুসরাত। হর আলাদা থাকলে যোগ হয় না।",
+        "en": "Because that's the rule for adding, Nusrat. You can't add with different denominators."
+      },
+      {
+        "id": "ps-02-68",
+        "t": 68,
+        "speaker": "rafi",
+        "bn": "ঠিক আছে স্যার, তাহলে ১/৪ + ১/৪ = ২/৮!",
+        "en": "OK Sir, then 1/4 + 1/4 = 2/8!",
+        "misconceptionId": "FR-02"
+      },
+      {
+        "id": "ps-02-79",
+        "t": 79,
+        "speaker": "teacher",
+        "bn": "না, হর একই থাকলে শুধু লব যোগ করবে। ২/৪।",
+        "en": "No, when the denominators are the same you only add the numerators. 2/4."
+      },
+      {
+        "id": "ps-02-90",
+        "t": 90,
+        "speaker": "rafi",
+        "bn": "উফ, এত নিয়ম! আচ্ছা।",
+        "en": "Ugh, so many rules! OK."
+      },
+      {
+        "id": "ps-02-101",
+        "t": 101,
+        "speaker": "teacher",
+        "bn": "এবার তুলনা। সাব্বির, ১/৩ আর ১/২-এর মধ্যে কোনটা বড়?",
+        "en": "Now comparing. Sabbir, which is bigger, 1/3 or 1/2?"
+      },
+      {
+        "id": "ps-02-109",
+        "t": 109,
+        "speaker": "sabbir",
+        "bn": "১/৩, স্যার। ৩ বড় সংখ্যা।",
+        "en": "1/3, Sir. 3 is the bigger number.",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-02-118",
+        "t": 118,
+        "speaker": "teacher",
+        "bn": "গতবার নিয়মটা বলেছিলাম, মনে আছে? হর বড় হলে...",
+        "en": "Remember the rule from last time? Bigger denominator..."
+      },
+      {
+        "id": "ps-02-127",
+        "t": 127,
+        "speaker": "sabbir",
+        "bn": "...ভগ্নাংশ ছোট। কিন্তু আমি এখনো বুঝি না কেন।",
+        "en": "...smaller fraction. But I still don't see why.",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-02-140",
+        "t": 140,
+        "speaker": "teacher",
+        "bn": "আচ্ছা, ধরো একটা রুটি তুমি আর রাফি ভাগ করছ। আরেকটা একই রুটি তুমি, রাফি আর তানভীর ভাগ করছ। কোথায় তোমার টুকরো বড়?",
+        "en": "OK, say you and Rafi share one roti. An identical roti is shared by you, Rafi and Tanvir. Where is your piece bigger?"
+      },
+      {
+        "id": "ps-02-162",
+        "t": 162,
+        "speaker": "rafi",
+        "bn": "তানভীর থাকলে তো সব খেয়ে ফেলবে, স্যার!",
+        "en": "If Tanvir's there he'll eat it all, Sir!"
+      },
+      {
+        "id": "ps-02-170",
+        "t": 170,
+        "speaker": "tanvir",
+        "bn": "আমি না! ...উম, দুজনে ভাগ করলে টুকরো বড়।",
+        "en": "Not me! ...Um, sharing between two gives a bigger piece."
+      },
+      {
+        "id": "ps-02-181",
+        "t": 181,
+        "speaker": "teacher",
+        "bn": "ঠিক। সাব্বির, দুজনের ভাগে কত পাবে, আর তিনজনের ভাগে কত?",
+        "en": "Right. Sabbir, how much do you get sharing between two, and among three?"
+      },
+      {
+        "id": "ps-02-196",
+        "t": 196,
+        "speaker": "sabbir",
+        "bn": "দুজনে অর্ধেক, ১/২। তিনজনে ১/৩। ...ওহ! তিনজনে ভাগ করলে টুকরো ছোট। তাহলে ১/২ বড়!",
+        "en": "Between two, half: 1/2. Among three, 1/3. ...Oh! Among three the piece is smaller. So 1/2 is bigger!",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-02-214",
+        "t": 214,
+        "speaker": "teacher",
+        "bn": "দারুণ, সাব্বির! নুসরাত, তুমি কী বলো?",
+        "en": "Brilliant, Sabbir! Nusrat, what do you say?"
+      },
+      {
+        "id": "ps-02-222",
+        "t": 222,
+        "speaker": "nusrat",
+        "bn": "এখন বুঝলাম। হর মানে কয় ভাগে ভাগ করছি। ভাগ বেশি হলে প্রতিটা টুকরো ছোট।",
+        "en": "Now I get it. The denominator is how many parts we split into. More parts, smaller pieces."
+      },
+      {
+        "id": "ps-02-240",
+        "t": 240,
+        "speaker": "teacher",
+        "bn": "চমৎকার। এবার সবাই খাতায় ১/৫ আর ১/৪ তুলনা করো।",
+        "en": "Excellent. Now everyone compare 1/5 and 1/4 in your notebooks."
+      },
+      {
+        "id": "ps-02-258",
+        "t": 258,
+        "speaker": "rafi",
+        "bn": "১/৪ বড়! পাঁচজনের চেয়ে চারজনে ভাগ করলে বেশি পাই।",
+        "en": "1/4 is bigger! Sharing among four gives more than among five."
+      },
+      {
+        "id": "ps-02-270",
+        "t": 270,
+        "speaker": "teacher",
+        "bn": "ভালো। আর রাফি, ১/২ + ১/৩ আবার করো তো।",
+        "en": "Good. And Rafi, do 1/2 + 1/3 again."
+      },
+      {
+        "id": "ps-02-281",
+        "t": 281,
+        "speaker": "rafi",
+        "bn": "২/৫... না না, ৫/৬! আপনার নিয়মে।",
+        "en": "2/5... no no, 5/6! Using your rule.",
+        "misconceptionId": "FR-02"
+      },
+      {
+        "id": "ps-02-292",
+        "t": 292,
+        "speaker": "teacher",
+        "bn": "ঠিক আছে, আজ এখানে থামি।",
+        "en": "OK, let's stop here for today."
+      }
+    ],
+    "knowledgeEvents": [
+      {
+        "t": 10,
+        "personaId": "rafi",
+        "misconceptionId": "FR-02",
+        "change": "surfaced",
+        "cause": "Added across: 1/2 + 1/3 = 2/5."
+      },
+      {
+        "t": 68,
+        "personaId": "rafi",
+        "misconceptionId": "FR-02",
+        "change": "reinforced",
+        "cause": "LCM procedure given without showing why adding across fails."
+      },
+      {
+        "t": 109,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "surfaced",
+        "cause": "Said 1/3 is bigger because 3 is bigger."
+      },
+      {
+        "t": 127,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "reinforced",
+        "cause": "Rule recalled, still no reason."
+      },
+      {
+        "t": 196,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "cleared",
+        "cause": "Roti-sharing story: compared one piece of 2 with one piece of 3."
+      },
+      {
+        "t": 281,
+        "personaId": "rafi",
+        "misconceptionId": "FR-02",
+        "change": "wavering",
+        "cause": "Gives 5/6 \"by your rule\", but his first instinct is still 2/5."
+      }
+    ],
+    "coachScore": {
+      "overall": 2.8,
+      "items": [
+        {
+          "key": "questions",
+          "score": 3,
+          "comment": "The sharing questions were excellent; the opening was pure recall.",
+          "evidence": [
+            {
+              "t": 181,
+              "quote": "Sabbir, how much do you get sharing between two, and among three?"
+            },
+            {
+              "t": 0,
+              "quote": "First, what is 1/2 + 1/3?"
+            }
+          ],
+          "label": "Questions asked"
+        },
+        {
+          "key": "inclusion",
+          "score": 2,
+          "comment": "Mitu silent again. Rafi took 6 of the 12 student turns.",
+          "evidence": [
+            {
+              "t": 214,
+              "quote": "Brilliant, Sabbir! Nusrat, what do you say?"
+            }
+          ],
+          "label": "Inclusion of all students"
+        },
+        {
+          "key": "cleared",
+          "score": 3,
+          "comment": "FR-01 cleared for Sabbir. FR-02 only wavering: Rafi follows the rule without believing it.",
+          "evidence": [
+            {
+              "t": 196,
+              "quote": "Oh! Among three the piece is smaller. So 1/2 is bigger!"
+            },
+            {
+              "t": 281,
+              "quote": "2/5... no no, 5/6! Using your rule."
+            }
+          ],
+          "label": "Misconceptions cleared"
+        },
+        {
+          "key": "checking",
+          "score": 3,
+          "comment": "Good notebook check and a return to Rafi, but only Rafi was re-checked.",
+          "evidence": [
+            {
+              "t": 240,
+              "quote": "Now everyone compare 1/5 and 1/4 in your notebooks."
+            },
+            {
+              "t": 270,
+              "quote": "And Rafi, do 1/2 + 1/3 again."
+            }
+          ],
+          "label": "Checking for understanding"
+        },
+        {
+          "key": "clarity",
+          "score": 3,
+          "comment": "The roti story was vivid. The LCM explanation came too fast for Rafi.",
+          "evidence": [
+            {
+              "t": 22,
+              "quote": "The LCM of 2 and 3 is 6. So 3/6 + 2/6 = 5/6."
+            }
+          ],
+          "label": "Clarity"
+        }
+      ],
+      "strength": "The roti-sharing story turned Sabbir round in under a minute.",
+      "nextStep": "Use a counter-example for FR-02 (what is 1/2 + 1/2 by adding across?) before the LCM procedure, and bring Mitu in by name."
+    },
+    "keyMoments": [
+      {
+        "id": "km-02-1",
+        "t": 196,
+        "type": "breakthrough",
+        "title": "Sabbir clears FR-01",
+        "description": "The roti-sharing story did what the rule could not.",
+        "turnId": "ps-02-196"
+      },
+      {
+        "id": "km-02-2",
+        "t": 55,
+        "type": "missed-chance",
+        "title": "Nusrat asks where adding across goes wrong",
+        "description": "A perfect opening for the \"half plus half\" counter-example.",
+        "turnId": "ps-02-55"
+      },
+      {
+        "id": "km-02-3",
+        "t": 181,
+        "type": "good-question",
+        "title": "Two sharing questions in one",
+        "description": "Asking for both shares let Sabbir compare them himself.",
+        "turnId": "ps-02-181"
+      },
+      {
+        "id": "km-02-4",
+        "t": 214,
+        "type": "left-out",
+        "title": "Mitu passed over again",
+        "description": "The follow-up went to Nusrat, who had already understood.",
+        "turnId": "ps-02-214"
+      }
+    ],
+    "mentorStatus": "reviewed",
+    "mentorComments": [
+      {
+        "id": "mc-02-1",
+        "sessionId": "ps-02",
+        "keyMomentId": "km-02-1",
+        "t": 196,
+        "mentorId": "tch-shirin",
+        "text": "This is the moment, Ashish. You stopped explaining and let him share the roti. Next time start here, not after three minutes of rules.",
+        "createdAt": "2026-11-19T16:20:00+06:00"
+      },
+      {
+        "id": "mc-02-2",
+        "sessionId": "ps-02",
+        "keyMomentId": "km-02-2",
+        "t": 55,
+        "mentorId": "tch-shirin",
+        "text": "Nusrat gave you the perfect opening. Try: \"Good question. Rafi, use your method on 1/2 + 1/2. What do you get?\" Let the class find the problem.",
+        "createdAt": "2026-11-19T16:24:00+06:00"
+      },
+      {
+        "id": "mc-02-3",
+        "sessionId": "ps-02",
+        "mentorId": "tch-shirin",
+        "text": "Mitu has not said a word in two sessions. Plan one question just for her before you start, and ask it by name.",
+        "createdAt": "2026-11-19T16:27:00+06:00"
+      }
+    ],
+    "mentorScore": {
+      "sessionId": "ps-02",
+      "mentorId": "tch-shirin",
+      "agreesWithCoach": false,
+      "adjustments": [
+        {
+          "key": "inclusion",
+          "score": 1,
+          "reason": "Mitu was completely silent for the second session running."
+        }
+      ],
+      "overallNote": "Real progress on FR-01. The coach is a little generous on inclusion."
+    }
+  },
+  {
+    "id": "ps-03",
+    "title": "Adding fractions and equal parts",
+    "topic": "fractions",
+    "misconceptionIds": [
+      "FR-02",
+      "FR-03"
+    ],
+    "basedOnTestId": "t-7a-fractions",
+    "teacherId": "tch-ashish",
+    "date": "2026-11-24",
+    "durationSec": 236,
+    "mode": "voice",
+    "personaIds": [
+      "rafi",
+      "mitu",
+      "sabbir",
+      "nusrat",
+      "tanvir"
+    ],
+    "transcript": [
+      {
+        "id": "ps-03-0",
+        "t": 0,
+        "speaker": "teacher",
+        "bn": "আজ শুরু করি একটা প্রশ্ন দিয়ে। রাফি, তোমার নিয়মে ১/২ + ১/২ কত হয়?",
+        "en": "Let's start with a question. Rafi, using your method, what is 1/2 + 1/2?"
+      },
+      {
+        "id": "ps-03-11",
+        "t": 11,
+        "speaker": "rafi",
+        "bn": "সহজ! ১ যোগ ১ = ২, ২ যোগ ২ = ৪। ২/৪!",
+        "en": "Easy! 1 plus 1 is 2, 2 plus 2 is 4. 2/4!",
+        "misconceptionId": "FR-02"
+      },
+      {
+        "id": "ps-03-20",
+        "t": 20,
+        "speaker": "teacher",
+        "bn": "২/৪ মানে কত? সহজ করো তো।",
+        "en": "What is 2/4? Simplify it."
+      },
+      {
+        "id": "ps-03-28",
+        "t": 28,
+        "speaker": "rafi",
+        "bn": "২/৪... মানে ১/২। ...এক মিনিট।",
+        "en": "2/4... that's 1/2. ...Wait a minute.",
+        "misconceptionId": "FR-02"
+      },
+      {
+        "id": "ps-03-36",
+        "t": 36,
+        "speaker": "teacher",
+        "bn": "অর্ধেক রুটি আর অর্ধেক রুটি মিলে কি অর্ধেক রুটি হয়?",
+        "en": "Half a roti plus half a roti: is that half a roti?"
+      },
+      {
+        "id": "ps-03-44",
+        "t": 44,
+        "speaker": "rafi",
+        "bn": "হা হা, ধরা খেয়ে গেলাম! পুরো একটা রুটি হয়। তাহলে আমার নিয়ম ভুল!",
+        "en": "Ha ha, you caught me! It makes a whole roti. So my rule is wrong!",
+        "misconceptionId": "FR-02"
+      },
+      {
+        "id": "ps-03-55",
+        "t": 55,
+        "speaker": "nusrat",
+        "bn": "স্যার, তাহলে ১/২ + ১/৩ কীভাবে করব? টুকরোগুলো তো আলাদা মাপের।",
+        "en": "Sir, then how do we do 1/2 + 1/3? The pieces are different sizes."
+      },
+      {
+        "id": "ps-03-66",
+        "t": 66,
+        "speaker": "teacher",
+        "bn": "দারুণ প্রশ্ন, নুসরাত। এমন এক মাপের টুকরো কি খুঁজতে পারি, যা দিয়ে অর্ধেক আর এক-তৃতীয়াংশ দুটোই বানানো যায়?",
+        "en": "Great question, Nusrat. Can we find one piece size that can make both a half and a third?"
+      },
+      {
+        "id": "ps-03-84",
+        "t": 84,
+        "speaker": "nusrat",
+        "bn": "ছয় ভাগের এক ভাগ! ৩টা দিয়ে অর্ধেক, ২টা দিয়ে এক-তৃতীয়াংশ।",
+        "en": "One-sixth! 3 of them make a half, 2 make a third."
+      },
+      {
+        "id": "ps-03-96",
+        "t": 96,
+        "speaker": "teacher",
+        "bn": "তাহলে মোট কতগুলো ছয়-ভাগ?",
+        "en": "So how many sixths altogether?"
+      },
+      {
+        "id": "ps-03-102",
+        "t": 102,
+        "speaker": "rafi",
+        "bn": "৩ আর ২, পাঁচটা! ৫/৬!",
+        "en": "3 and 2, five! 5/6!"
+      },
+      {
+        "id": "ps-03-112",
+        "t": 112,
+        "speaker": "teacher",
+        "bn": "চমৎকার। এবার এই ছবিটা দেখো। আয়তক্ষেত্রটা ৩ টুকরো, একটা রং করা। মিতু, এটা কি ১/৩?",
+        "en": "Excellent. Now look at this picture. The rectangle is in 3 pieces, one shaded. Mitu, is this 1/3?"
+      },
+      {
+        "id": "ps-03-128",
+        "t": 128,
+        "speaker": "mitu",
+        "bn": "জি... তিনটা টুকরো, একটা রং করা, তাই ১/৩।",
+        "en": "Yes... three pieces, one coloured, so 1/3.",
+        "misconceptionId": "FR-03"
+      },
+      {
+        "id": "ps-03-138",
+        "t": 138,
+        "speaker": "teacher",
+        "bn": "টুকরোগুলো ভালো করে দেখো, মিতু। সবগুলো কি একই মাপের?",
+        "en": "Look at the pieces carefully, Mitu. Are they all the same size?"
+      },
+      {
+        "id": "ps-03-150",
+        "t": 150,
+        "speaker": "mitu",
+        "bn": "না... রং করা টুকরোটা সবচেয়ে ছোট।",
+        "en": "No... the coloured piece is the smallest.",
+        "misconceptionId": "FR-03"
+      },
+      {
+        "id": "ps-03-158",
+        "t": 158,
+        "speaker": "teacher",
+        "bn": "ধরো এটা একটা কেক। তিনজনে ভাগ করছ, আর তোমাকে সবচেয়ে ছোট টুকরোটা দিলাম। তুমি কি এক-তৃতীয়াংশ পেলে?",
+        "en": "Say it's a cake shared by three, and I give you the smallest piece. Did you get one-third?"
+      },
+      {
+        "id": "ps-03-174",
+        "t": 174,
+        "speaker": "mitu",
+        "bn": "না, স্যার। সেটা ন্যায্য ভাগ না।",
+        "en": "No, Sir. That's not a fair share.",
+        "misconceptionId": "FR-03"
+      },
+      {
+        "id": "ps-03-182",
+        "t": 182,
+        "speaker": "tanvir",
+        "bn": "স্যার, আমাকে বড়টা দিয়েন!",
+        "en": "Sir, give me the big one!"
+      },
+      {
+        "id": "ps-03-188",
+        "t": 188,
+        "speaker": "teacher",
+        "bn": "হা হা, তানভীর। আচ্ছা মিতু, ১/৩ বলতে হলে টুকরোগুলো কেমন হতে হবে?",
+        "en": "Ha ha, Tanvir. OK Mitu, for it to be 1/3, what must the pieces be like?"
+      },
+      {
+        "id": "ps-03-200",
+        "t": 200,
+        "speaker": "mitu",
+        "bn": "সমান মাপের।",
+        "en": "The same size.",
+        "misconceptionId": "FR-03"
+      },
+      {
+        "id": "ps-03-208",
+        "t": 208,
+        "speaker": "teacher",
+        "bn": "একদম ঠিক। সাব্বির, তুমি একমত?",
+        "en": "Exactly right. Sabbir, do you agree?"
+      },
+      {
+        "id": "ps-03-215",
+        "t": 215,
+        "speaker": "sabbir",
+        "bn": "হ্যাঁ। কিন্তু স্যার, তাহলে প্রথম ছবিটা কোন ভগ্নাংশ?",
+        "en": "Yes. But Sir, then what fraction is the first picture?"
+      },
+      {
+        "id": "ps-03-228",
+        "t": 228,
+        "speaker": "teacher",
+        "bn": "ভালো প্রশ্ন, কাল দেখব। আজ এখানেই।",
+        "en": "Good question, we'll look at it tomorrow. That's all for today."
+      }
+    ],
+    "knowledgeEvents": [
+      {
+        "t": 11,
+        "personaId": "rafi",
+        "misconceptionId": "FR-02",
+        "change": "surfaced",
+        "cause": "Added across: 1/2 + 1/2 = 2/4."
+      },
+      {
+        "t": 28,
+        "personaId": "rafi",
+        "misconceptionId": "FR-02",
+        "change": "wavering",
+        "cause": "Simplified 2/4 to 1/2 and noticed the contradiction."
+      },
+      {
+        "t": 44,
+        "personaId": "rafi",
+        "misconceptionId": "FR-02",
+        "change": "cleared",
+        "cause": "Counter-example: half a roti plus half a roti is not half a roti."
+      },
+      {
+        "t": 128,
+        "personaId": "mitu",
+        "misconceptionId": "FR-03",
+        "change": "surfaced",
+        "cause": "Called one of three unequal pieces 1/3."
+      },
+      {
+        "t": 174,
+        "personaId": "mitu",
+        "misconceptionId": "FR-03",
+        "change": "wavering",
+        "cause": "Fair-share cake story."
+      },
+      {
+        "t": 200,
+        "personaId": "mitu",
+        "misconceptionId": "FR-03",
+        "change": "cleared",
+        "cause": "Stated the equal-parts condition in her own words."
+      }
+    ],
+    "coachScore": {
+      "overall": 3.6,
+      "items": [
+        {
+          "key": "questions",
+          "score": 4,
+          "comment": "Opened with a question that exposed the error, and built on Nusrat’s question.",
+          "evidence": [
+            {
+              "t": 0,
+              "quote": "Rafi, using your method, what is 1/2 + 1/2?"
+            },
+            {
+              "t": 66,
+              "quote": "Can we find one piece size that can make both a half and a third?"
+            }
+          ],
+          "label": "Questions asked"
+        },
+        {
+          "key": "inclusion",
+          "score": 3,
+          "comment": "Mitu brought in by name and spoke four times. Sabbir only at the very end.",
+          "evidence": [
+            {
+              "t": 112,
+              "quote": "Mitu, is this 1/3?"
+            }
+          ],
+          "label": "Inclusion of all students"
+        },
+        {
+          "key": "cleared",
+          "score": 4,
+          "comment": "Both targeted misconceptions cleared: FR-02 for Rafi, FR-03 for Mitu.",
+          "evidence": [
+            {
+              "t": 44,
+              "quote": "It makes a whole roti. So my rule is wrong!"
+            },
+            {
+              "t": 200,
+              "quote": "The same size."
+            }
+          ],
+          "label": "Misconceptions cleared"
+        },
+        {
+          "key": "checking",
+          "score": 3,
+          "comment": "No exit check. Sabbir's question at the end was the perfect one, and it was deferred.",
+          "evidence": [
+            {
+              "t": 228,
+              "quote": "Good question, we'll look at it tomorrow."
+            }
+          ],
+          "label": "Checking for understanding"
+        },
+        {
+          "key": "clarity",
+          "score": 4,
+          "comment": "Short, concrete prompts. The cake story was clear.",
+          "evidence": [
+            {
+              "t": 158,
+              "quote": "I give you the smallest piece. Did you get one-third?"
+            }
+          ],
+          "label": "Clarity"
+        }
+      ],
+      "strength": "Opening with a counter-example let Rafi discover his own mistake.",
+      "nextStep": "End with a quick exit question for every student, e.g. \"Show me with fingers: is 1/4 + 1/4 more or less than 1/2?\""
+    },
+    "keyMoments": [
+      {
+        "id": "km-03-1",
+        "t": 44,
+        "type": "breakthrough",
+        "title": "Rafi catches his own mistake",
+        "description": "Half plus half did the work. No rule needed.",
+        "turnId": "ps-03-44"
+      },
+      {
+        "id": "km-03-2",
+        "t": 112,
+        "type": "good-question",
+        "title": "Mitu, by name",
+        "description": "A question she could answer, asked directly. She spoke four times after this.",
+        "turnId": "ps-03-112"
+      },
+      {
+        "id": "km-03-3",
+        "t": 200,
+        "type": "breakthrough",
+        "title": "Mitu states the equal-parts rule",
+        "description": "In her own words, after the fair-share cake story.",
+        "turnId": "ps-03-200"
+      },
+      {
+        "id": "km-03-4",
+        "t": 228,
+        "type": "missed-chance",
+        "title": "Sabbir's question deferred",
+        "description": "It was a ready-made check for understanding for the whole class.",
+        "turnId": "ps-03-228"
+      }
+    ],
+    "mentorStatus": "reviewed",
+    "mentorComments": [
+      {
+        "id": "mc-03-1",
+        "sessionId": "ps-03",
+        "keyMomentId": "km-03-2",
+        "t": 112,
+        "mentorId": "tch-shirin",
+        "text": "Lovely. Mitu by name, with a question she could answer. Notice how much she says once she is asked.",
+        "createdAt": "2026-11-25T15:05:00+06:00"
+      },
+      {
+        "id": "mc-03-2",
+        "sessionId": "ps-03",
+        "keyMomentId": "km-03-4",
+        "t": 228,
+        "mentorId": "tch-shirin",
+        "text": "Sabbir's question was gold. Even 30 seconds on \"what fraction is it then?\" would have checked everyone's understanding.",
+        "createdAt": "2026-11-25T15:09:00+06:00"
+      }
+    ],
+    "mentorScore": {
+      "sessionId": "ps-03",
+      "mentorId": "tch-shirin",
+      "agreesWithCoach": true,
+      "adjustments": [],
+      "overallNote": "Your best yet. The counter-example opening is now a habit worth keeping."
+    }
+  },
+  {
+    "id": "ps-04",
+    "title": "Reteach rehearsal: all three fraction misconceptions",
+    "topic": "fractions",
+    "misconceptionIds": [
+      "FR-01",
+      "FR-02",
+      "FR-03"
+    ],
+    "basedOnTestId": "t-7a-fractions",
+    "teacherId": "tch-ashish",
+    "date": "2026-11-28",
+    "durationSec": 345,
+    "mode": "voice",
+    "personaIds": [
+      "rafi",
+      "mitu",
+      "sabbir",
+      "nusrat",
+      "tanvir"
+    ],
+    "transcript": [
+      {
+        "id": "ps-04-0",
+        "t": 0,
+        "speaker": "teacher",
+        "bn": "আজ হাতে দুটো একই মাপের কাগজের রুটি। একটা সমান দুই ভাগ, একটা সমান তিন ভাগ করেছি। সাব্বির, কোন ভাগের একটা টুকরো নিতে চাও?",
+        "en": "Today I have two paper rotis of the same size. One is cut into 2 equal parts, one into 3. Sabbir, which piece would you take?"
+      },
+      {
+        "id": "ps-04-14",
+        "t": 14,
+        "speaker": "sabbir",
+        "bn": "তিন ভাগেরটা, স্যার। ৩ বড় সংখ্যা, তাই ১/৩ বড়।",
+        "en": "The one from 3 parts, Sir. 3 is the bigger number, so 1/3 is bigger.",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-04-23",
+        "t": 23,
+        "speaker": "teacher",
+        "bn": "ঠিক আছে, দুটো টুকরো পাশাপাশি রাখো। কী দেখছ?",
+        "en": "OK, put the two pieces side by side. What do you see?"
+      },
+      {
+        "id": "ps-04-37",
+        "t": 37,
+        "speaker": "sabbir",
+        "bn": "ওহ... দুই ভাগেরটা বড়। কিন্তু ৩ তো বড় সংখ্যা...",
+        "en": "Oh... the piece from 2 parts is bigger. But 3 is the bigger number...",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-04-50",
+        "t": 50,
+        "speaker": "teacher",
+        "bn": "তানভীর, তুমি বলো, দুজনে ভাগ করলে বেশি পাবে, না তিনজনে?",
+        "en": "Tanvir, you tell me: do you get more sharing between two, or among three?"
+      },
+      {
+        "id": "ps-04-61",
+        "t": 61,
+        "speaker": "tanvir",
+        "bn": "দুজনে! তিনজনে ভাগ করলে রাফি অর্ধেক খেয়ে ফেলবে।",
+        "en": "Between two! Among three, Rafi will eat half of it."
+      },
+      {
+        "id": "ps-04-70",
+        "t": 70,
+        "speaker": "rafi",
+        "bn": "আরে! আমি তো এক-তৃতীয়াংশই খাব, স্যার!",
+        "en": "Hey! I'll only eat one-third, Sir!"
+      },
+      {
+        "id": "ps-04-79",
+        "t": 79,
+        "speaker": "teacher",
+        "bn": "হা হা। সাব্বির, রুটিটা যত বেশি জনে ভাগ করব, প্রত্যেকের টুকরো কেমন হবে?",
+        "en": "Ha ha. Sabbir, the more people share the roti, what happens to each person’s piece?"
+      },
+      {
+        "id": "ps-04-102",
+        "t": 102,
+        "speaker": "sabbir",
+        "bn": "ছোট হবে... ওহ! তাহলে ১/৩ ছোট, ১/২ বড়! হর মানে কয়জনে ভাগ।",
+        "en": "It gets smaller... Oh! So 1/3 is smaller and 1/2 is bigger! The denominator is how many people share.",
+        "misconceptionId": "FR-01"
+      },
+      {
+        "id": "ps-04-115",
+        "t": 115,
+        "speaker": "teacher",
+        "bn": "দারুণ, সাব্বির! এবার মিতুকে বুঝিয়ে বলো তো।",
+        "en": "Brilliant, Sabbir! Now explain it to Mitu."
+      },
+      {
+        "id": "ps-04-124",
+        "t": 124,
+        "speaker": "sabbir",
+        "bn": "মিতু, দেখো, একই রুটি বেশি ভাগে কাটলে প্রতিটা টুকরো ছোট হয়।",
+        "en": "Mitu, look: if you cut the same roti into more parts, each piece is smaller."
+      },
+      {
+        "id": "ps-04-136",
+        "t": 136,
+        "speaker": "teacher",
+        "bn": "মিতু, তাহলে ১/৫ আর ১/৪-এর মধ্যে কোনটা বড়?",
+        "en": "Mitu, so which is bigger, 1/5 or 1/4?"
+      },
+      {
+        "id": "ps-04-146",
+        "t": 146,
+        "speaker": "mitu",
+        "bn": "১/৪, স্যার। চারজনে ভাগ করলে টুকরো বড় হয়।",
+        "en": "1/4, Sir. Sharing among four gives a bigger piece."
+      },
+      {
+        "id": "ps-04-156",
+        "t": 156,
+        "speaker": "teacher",
+        "bn": "চমৎকার। এবার যোগ। রাফি, তোমার নিয়মে ১/২ + ১/২ কত?",
+        "en": "Excellent. Now adding. Rafi, using your method, what is 1/2 + 1/2?"
+      },
+      {
+        "id": "ps-04-165",
+        "t": 165,
+        "speaker": "rafi",
+        "bn": "২/৪! সহজ!",
+        "en": "2/4! Easy!",
+        "misconceptionId": "FR-02"
+      },
+      {
+        "id": "ps-04-176",
+        "t": 176,
+        "speaker": "teacher",
+        "bn": "২/৪ সহজ করলে কত? অর্ধেক রুটি আর অর্ধেক রুটি মিলে কত রুটি?",
+        "en": "What is 2/4 simplified? Half a roti and half a roti make how much roti?"
+      },
+      {
+        "id": "ps-04-188",
+        "t": 188,
+        "speaker": "rafi",
+        "bn": "১/২... না, পুরো রুটি! তাহলে লব আর হর আলাদা করে যোগ করা যায় না।",
+        "en": "1/2... no, a whole roti! So you can't add the tops and bottoms separately.",
+        "misconceptionId": "FR-02"
+      },
+      {
+        "id": "ps-04-199",
+        "t": 199,
+        "speaker": "teacher",
+        "bn": "নুসরাত, তাহলে ১/২ + ১/৩ কীভাবে করবে?",
+        "en": "Nusrat, so how would you do 1/2 + 1/3?"
+      },
+      {
+        "id": "ps-04-207",
+        "t": 207,
+        "speaker": "nusrat",
+        "bn": "আগে একই মাপের টুকরো বানাব। ছয় ভাগ: ৩/৬ + ২/৬ = ৫/৬।",
+        "en": "First I'd make same-size pieces. Sixths: 3/6 + 2/6 = 5/6."
+      },
+      {
+        "id": "ps-04-220",
+        "t": 220,
+        "speaker": "teacher",
+        "bn": "কেন ছয় ভাগ, নুসরাত?",
+        "en": "Why sixths, Nusrat?"
+      },
+      {
+        "id": "ps-04-227",
+        "t": 227,
+        "speaker": "nusrat",
+        "bn": "কারণ ছয় ভাগ দিয়ে অর্ধেকও বানানো যায়, এক-তৃতীয়াংশও।",
+        "en": "Because sixths can make both a half and a third."
+      },
+      {
+        "id": "ps-04-240",
+        "t": 240,
+        "speaker": "teacher",
+        "bn": "এবার এই আয়তক্ষেত্রটা দেখো, তিনটা অসমান টুকরো। তানভীর, রং করা টুকরোটা কি ১/৩?",
+        "en": "Now look at this rectangle: three unequal pieces. Tanvir, is the shaded piece 1/3?"
+      },
+      {
+        "id": "ps-04-251",
+        "t": 251,
+        "speaker": "tanvir",
+        "bn": "উম... হ্যাঁ? না না, টুকরোগুলো তো সমান না!",
+        "en": "Um... yes? No no, the pieces aren't equal!",
+        "misconceptionId": "FR-03"
+      },
+      {
+        "id": "ps-04-262",
+        "t": 262,
+        "speaker": "teacher",
+        "bn": "ঠিক ধরেছ! কেন সমান হতে হবে, তানভীর?",
+        "en": "Well spotted! Why must they be equal, Tanvir?"
+      },
+      {
+        "id": "ps-04-270",
+        "t": 270,
+        "speaker": "tanvir",
+        "bn": "নইলে কেউ বড় টুকরো পাবে, কেউ ছোট। ক্রিকেটে ওভার ভাগ করার মতো!",
+        "en": "Otherwise someone gets a bigger piece and someone a smaller one. Like splitting an over in cricket!",
+        "misconceptionId": "FR-03"
+      },
+      {
+        "id": "ps-04-282",
+        "t": 282,
+        "speaker": "teacher",
+        "bn": "শেষ প্রশ্ন। সবাই আঙুল দেখাও: ১/৬ বড় হলে এক আঙুল, ১/৮ বড় হলে দুই আঙুল।",
+        "en": "Last question. Everyone show me: one finger if 1/6 is bigger, two fingers if 1/8 is bigger."
+      },
+      {
+        "id": "ps-04-298",
+        "t": 298,
+        "speaker": "rafi",
+        "bn": "এক আঙুল! সবাই এক আঙুল দেখাচ্ছে, স্যার।",
+        "en": "One finger! Everyone's showing one finger, Sir."
+      },
+      {
+        "id": "ps-04-305",
+        "t": 305,
+        "speaker": "teacher",
+        "bn": "সাব্বির, মিতু, নুসরাত, তানভীর, সবাই এক আঙুল। সাব্বির, কেন এক আঙুল?",
+        "en": "Sabbir, Mitu, Nusrat, Tanvir: all one finger. Sabbir, why one finger?"
+      },
+      {
+        "id": "ps-04-316",
+        "t": 316,
+        "speaker": "sabbir",
+        "bn": "কারণ ছয়জনে ভাগ করলে আটজনের চেয়ে বড় টুকরো পাওয়া যায়।",
+        "en": "Because sharing among six gives a bigger piece than among eight."
+      },
+      {
+        "id": "ps-04-330",
+        "t": 330,
+        "speaker": "teacher",
+        "bn": "আজকের ক্লাস খুব ভালো হলো। ধন্যবাদ সবাইকে।",
+        "en": "Today's class went really well. Thank you, everyone."
+      }
+    ],
+    "knowledgeEvents": [
+      {
+        "t": 14,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "surfaced",
+        "cause": "Chose the piece from 3 parts because 3 > 2."
+      },
+      {
+        "t": 37,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "wavering",
+        "cause": "Saw the two pieces side by side."
+      },
+      {
+        "t": 102,
+        "personaId": "sabbir",
+        "misconceptionId": "FR-01",
+        "change": "cleared",
+        "cause": "Concrete model: two identical paper rotis cut into 2 and 3."
+      },
+      {
+        "t": 165,
+        "personaId": "rafi",
+        "misconceptionId": "FR-02",
+        "change": "surfaced",
+        "cause": "Added across: 1/2 + 1/2 = 2/4."
+      },
+      {
+        "t": 188,
+        "personaId": "rafi",
+        "misconceptionId": "FR-02",
+        "change": "cleared",
+        "cause": "Counter-example: half plus half makes a whole roti."
+      },
+      {
+        "t": 251,
+        "personaId": "tanvir",
+        "misconceptionId": "FR-03",
+        "change": "surfaced",
+        "cause": "First said yes to one of three unequal pieces being 1/3."
+      },
+      {
+        "t": 270,
+        "personaId": "tanvir",
+        "misconceptionId": "FR-03",
+        "change": "cleared",
+        "cause": "Explained why parts must be equal, with a cricket example."
+      }
+    ],
+    "coachScore": {
+      "overall": 4.4,
+      "items": [
+        {
+          "key": "questions",
+          "score": 5,
+          "comment": "Open questions that made students reason, plus \"why?\" follow-ups.",
+          "evidence": [
+            {
+              "t": 79,
+              "quote": "The more people share the roti, what happens to each person’s piece?"
+            },
+            {
+              "t": 220,
+              "quote": "Why sixths, Nusrat?"
+            }
+          ],
+          "label": "Questions asked"
+        },
+        {
+          "key": "inclusion",
+          "score": 4,
+          "comment": "Every student spoke. Mitu answered but was not yet asked to explain.",
+          "evidence": [
+            {
+              "t": 136,
+              "quote": "Mitu, so which is bigger, 1/5 or 1/4?"
+            },
+            {
+              "t": 50,
+              "quote": "Tanvir, you tell me"
+            }
+          ],
+          "label": "Inclusion of all students"
+        },
+        {
+          "key": "cleared",
+          "score": 5,
+          "comment": "All three targeted misconceptions cleared, each with a different move.",
+          "evidence": [
+            {
+              "t": 102,
+              "quote": "So 1/3 is smaller and 1/2 is bigger!"
+            },
+            {
+              "t": 188,
+              "quote": "So you can't add the tops and bottoms separately."
+            },
+            {
+              "t": 270,
+              "quote": "Otherwise someone gets a bigger piece and someone a smaller one."
+            }
+          ],
+          "label": "Misconceptions cleared"
+        },
+        {
+          "key": "checking",
+          "score": 4,
+          "comment": "Whole-class finger vote, then a \"why\" to one student. Could add one more why.",
+          "evidence": [
+            {
+              "t": 282,
+              "quote": "Everyone show me: one finger if 1/6 is bigger"
+            },
+            {
+              "t": 305,
+              "quote": "Sabbir, why one finger?"
+            }
+          ],
+          "label": "Checking for understanding"
+        },
+        {
+          "key": "clarity",
+          "score": 4,
+          "comment": "Clear and concrete. The finger-vote instruction was a little long.",
+          "evidence": [
+            {
+              "t": 0,
+              "quote": "One is cut into 2 equal parts, one into 3."
+            }
+          ],
+          "label": "Clarity"
+        }
+      ],
+      "strength": "You led with the model, not the rule, and every student spoke.",
+      "nextStep": "Give Mitu a chance to explain, not only answer: ask her \"why?\" after a right answer, as you did with Nusrat."
+    },
+    "keyMoments": [
+      {
+        "id": "km-04-1",
+        "t": 102,
+        "type": "breakthrough",
+        "title": "Sabbir clears FR-01 at 01:42",
+        "description": "Two identical paper rotis, side by side. Under two minutes.",
+        "turnId": "ps-04-102"
+      },
+      {
+        "id": "km-04-2",
+        "t": 115,
+        "type": "good-question",
+        "title": "\"Explain it to Mitu\"",
+        "description": "Sabbir teaching a classmate locks in his new understanding.",
+        "turnId": "ps-04-115"
+      },
+      {
+        "id": "km-04-3",
+        "t": 282,
+        "type": "good-question",
+        "title": "Whole-class finger vote",
+        "description": "Every student answered at once, then one explained why.",
+        "turnId": "ps-04-282"
+      }
+    ],
+    "mentorStatus": "pending",
+    "mentorComments": []
+  }
+]

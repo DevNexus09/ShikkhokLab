@@ -51,7 +51,11 @@ export function ClassTrendChart({ trend }: { trend?: ClassTrendPoint[] }) {
       }
     >
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={rows} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
+        <LineChart
+          accessibilityLayer={false}
+          data={rows}
+          margin={{ top: 8, right: 12, left: -20, bottom: 0 }}
+        >
           <CartesianGrid vertical={false} stroke="var(--color-line)" />
           <XAxis
             dataKey="week"

@@ -7,8 +7,9 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { Tabs } from '@/components/ui/Tabs'
 import { AgreementCard } from '@/features/mentor/AgreementCard'
 import { InboxList } from '@/features/mentor/InboxList'
+import { useRole } from '@/context/useRole'
 import { useAsync } from '@/lib/useAsync'
-import { getMentor, getMentorInbox } from '@/services/mockApi'
+import { getMentorInbox } from '@/services/api'
 
 const FILTERS = [
   { id: 'pending', label: 'New' },
@@ -18,7 +19,7 @@ const FILTERS = [
 
 export function MentorInboxPage() {
   const inbox = useAsync(getMentorInbox, 'mentor-inbox')
-  const mentor = useAsync(getMentor, 'mentor')
+  const { account } = useRole()
   const [filter, setFilter] = useState('pending')
 
   const items = inbox.data?.filter((i) => filter === 'all' || i.session.mentorStatus === filter)
@@ -27,7 +28,7 @@ export function MentorInboxPage() {
   const list = inbox.error ? (
     <ErrorState error={inbox.error} onRetry={inbox.reload} />
   ) : !items ? (
-    <div className="space-y-3" aria-busy="true" aria-label="Loading shared sessions">
+    <div className="space-y-3" role="status" aria-busy="true" aria-label="Loading shared sessions">
       {[0, 1, 2].map((i) => (
         <Skeleton key={i} className="h-28 w-full" />
       ))}
@@ -47,8 +48,8 @@ export function MentorInboxPage() {
       <PageHeader
         title="Mentor inbox"
         subtitle={
-          mentor.data
-            ? `Mrs. ${mentor.data.name} · ${mentor.data.designation}`
+          account?.designation
+            ? `${account.name} · ${account.designation}`
             : 'Practice sessions teachers have shared with you'
         }
       />

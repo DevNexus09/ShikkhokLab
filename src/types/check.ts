@@ -44,6 +44,8 @@ export interface LowConfidenceRead {
   readAs: string
   alternatives: string[]
   reason: string
+  /** The photographed answer box can be shown. */
+  hasPhoto?: boolean
 }
 
 export interface UnmatchedCluster {
@@ -53,9 +55,11 @@ export interface UnmatchedCluster {
   studentIds: string[]
   note: string
   suggestedName?: string
+  /** The school's draft bank entry, once the teacher has named the pattern. */
+  bankEntryId?: string
 }
 
-export type TestStatus = 'completed' | 'processing' | 'draft'
+export type TestStatus = 'completed' | 'processing' | 'draft' | 'failed'
 
 export interface DiagnosticTest {
   id: string
@@ -71,6 +75,8 @@ export interface DiagnosticTest {
   lowConfidence: LowConfidenceRead[]
   unmatchedClusters: UnmatchedCluster[]
   recheckId?: string
+  /** Set on a re-check's own sheets: the test it repeats. */
+  recheckOf?: string
 }
 
 /** Lightweight row for lists. */

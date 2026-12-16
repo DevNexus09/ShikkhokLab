@@ -1,3 +1,14 @@
 dist
 node_modules
 package-lock.json
+backend/.venv
+backend/fixtures
+test-results
+playwright-report
+coverage
+.impeccable
+backend/migrations/README
+backend/openapi.json
+backend/.local-files
+backend/app/pipeline/sheet_layout.json
+graphify-out

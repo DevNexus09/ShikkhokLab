@@ -1,0 +1,41 @@
+{
+  "id": "RA-02",
+  "title": {
+    "en": "Reversing the order in a ratio",
+    "bn": "অনুপাতে ক্রম উল্টে ফেলা"
+  },
+  "topic": "ratio",
+  "description": "The student writes the quantities in the order they notice them rather than the order asked, so \"boys to girls\" becomes girls:boys.",
+  "detectionRule": "Gives the correct two numbers in the wrong order, e.g. 18:22 when asked for girls to boys with 22 girls.",
+  "exampleItem": "A class has 18 boys and 22 girls. Write the ratio of girls to boys.",
+  "exampleWrongAnswer": "18:22 (9:11)",
+  "exampleCorrectAnswer": "22:18 (11:9)",
+  "aiBehaviour": {
+    "says": {
+      "bn": "প্রশ্নে আগে ছেলেদের কথা আছে, তাই ১৮:২২।",
+      "en": "The question mentions boys first, so 18:22."
+    },
+    "insistsWhen": "They think a ratio is \"just the two numbers\" and order does not matter.",
+    "convincedBy": "Reading the ratio back as a sentence: \"for every 18 girls there are 22 boys\". Is that true?"
+  },
+  "clearingMoves": [
+    {
+      "kind": "student-explains",
+      "title": "Say it as a sentence",
+      "description": "Ask the student to read their ratio aloud as \"for every ... there are ...\".",
+      "example": "\"Read your answer to me as a sentence about girls.\""
+    },
+    {
+      "kind": "counter-example",
+      "title": "Swap the drink",
+      "description": "Sherbet 1:4 syrup to water versus 4:1. Which would you drink?",
+      "example": "\"Same numbers, different order. Same sherbet?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 4: Ratio and Proportion",
+    "learningOutcome": "Express the relationship between two quantities as a ratio in the given order."
+  },
+  "prevalence": 41
+}

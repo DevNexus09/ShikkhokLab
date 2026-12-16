@@ -1,17 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useToast } from '@/context/useToast'
+import { openClassroom, REAL_LESSONS } from '@/services/api'
 import type {
   Bilingual,
+  Classroom,
   KnowledgeState,
   KnowledgeStateEvent,
+  Lesson,
   LiveRun,
-  Persona,
   PersonaId,
   SimScript,
+  StudentReply,
   TeacherLine,
-  ClassMove,
   TranscriptTurn,
 } from '@/types'
-import { createSim, respond, silenceCheck, STUDENT_ORDER, type SimConfig } from './simulation'
+import { silenceNote, STUDENT_ORDER } from './simulation'
 
 export interface DirectorNote {
   t: number
@@ -20,51 +23,55 @@ export interface DirectorNote {
 
 export interface ListeningState {
   heard: string
-  line: TeacherLine
+  /** The scripted line being typed out; absent when a real microphone is listening. */
+  line?: TeacherLine
 }
 
-const CAUSE: Record<ClassMove, string> = {
-  'ask-mitu': 'Asked Mitu by name',
-  model: 'Concrete model',
-  counter: 'Counter-example',
-  explain: 'Asked to explain',
-  check: 'Whole-class check',
+export interface ConnectionState {
+  state: 'open' | 'lost' | 'closed'
+  why?: string
 }
 
-type Options = {
-  personas: Persona[]
-  script: SimScript
-  seats?: Partial<Record<PersonaId, string>>
-  mode: 'voice' | 'text'
+type Knowledge = Record<PersonaId, KnowledgeState>
+
+function knowledgeAfter(seats: Lesson['seats'], events: KnowledgeStateEvent[]): Knowledge {
+  const start = STUDENT_ORDER.map((p) => [p, seats[p] ? 'holds' : 'cleared'])
+  return Object.fromEntries([...start, ...events.map((e) => [e.personaId, e.change])]) as Knowledge
 }
 
-/** Runs the scripted lesson: timer, reply queue with typing delays, fake mic and autopilot. */
-export function useClassroom({ personas, script, seats, mode }: Options) {
-  const [sim, setSim] = useState(() => createSim(seats))
-  const simRef = useRef(sim)
+type Options = { lesson: Lesson; script: SimScript }
+
+/** Shows one lesson as it happens: timer, replies with typing delays, microphone and autopilot. */
+export function useClassroom({ lesson, script }: Options) {
+  const { mode, minutes } = lesson
+  const { toast } = useToast()
+  const [connection, setConnection] = useState<ConnectionState>({
+    state: REAL_LESSONS ? 'lost' : 'open',
+  })
   const [elapsed, setElapsed] = useState(0)
   const [turns, setTurns] = useState<TranscriptTurn[]>([])
   const [notes, setNotes] = useState<DirectorNote[]>([])
   const [events, setEvents] = useState<KnowledgeStateEvent[]>([])
-  const [knowledge, setKnowledge] = useState(() =>
-    Object.fromEntries(STUDENT_ORDER.map((p) => [p, sim.students[p].knowledge])),
-  )
   const [bubbles, setBubbles] = useState<Partial<Record<PersonaId, Bilingual>>>({})
   const [typing, setTyping] = useState<PersonaId | null>(null)
   const [speaking, setSpeaking] = useState<PersonaId | null>(null)
   const [listening, setListening] = useState<ListeningState | null>(null)
+  /** The class has heard the teacher and not answered yet. */
+  const [thinking, setThinking] = useState(false)
   // ?autopilot=1 (the demo tour link) starts the scripted lesson straight away.
   const [autopilot, setAutopilotState] = useState(() =>
     new URLSearchParams(window.location.search).has('autopilot'),
   )
   const [lastLine, setLastLine] = useState<TeacherLine>()
 
+  const room = useRef<Classroom | null>(null)
   const startedAt = useRef(0)
   const elapsedRef = useRef(0)
   const queueFreeAt = useRef(0)
   const timers = useRef(new Set<number>())
   const spokenIdx = useRef(0)
   const pilot = useRef({ start: 0, next: 0 })
+  const mitu = useRef({ spokeAt: 0, notedAt: 0 })
 
   const later = useCallback((fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -78,56 +85,79 @@ export function useClassroom({ personas, script, seats, mode }: Options) {
     setNotes((n) => [...n, { t: elapsedRef.current, text }])
   }, [])
 
-  const send = useCallback(
-    (line: TeacherLine) => {
-      const t = elapsedRef.current
-      const config: SimConfig = {
-        script,
-        names: Object.fromEntries(personas.map((p) => [p.id, p.name])) as SimConfig['names'],
-      }
-      const text = line.bn === line.en ? line.bn : `${line.bn} ${line.en}`
-      const res = respond(simRef.current, { text, move: line.move, t }, config)
-      simRef.current = res.state
-      setSim(res.state)
-      setLastLine(line)
-      setTurns((ts) => [
-        ...ts,
-        { id: `live-${ts.length}`, t, speaker: 'teacher', bn: line.bn, en: line.en },
-      ])
-      res.notes.forEach(note)
-
-      const cause = line.move ? CAUSE[line.move] : 'Teacher prompt'
-      let at = Math.max(Date.now(), queueFreeAt.current)
-      for (const r of res.replies) {
-        const shownAt = at + r.typingMs
-        later(() => setTyping(r.speaker), at - Date.now())
-        later(() => {
-          const now = elapsedRef.current
-          setTyping(null)
-          setSpeaking(r.speaker)
-          setBubbles((b) => ({ ...b, [r.speaker]: r.line }))
-          setTurns((ts) => [
-            ...ts,
-            { id: `live-${ts.length}`, t: now, speaker: r.speaker, ...r.line },
-          ])
-          if (r.note) note(r.note)
-          if (r.change) {
-            const misconceptionId = simRef.current.students[r.speaker].misconceptionId ?? ''
-            const change = r.change
-            setEvents((e) => [
-              ...e,
-              { t: now, personaId: r.speaker, misconceptionId, change, cause },
-            ])
-            setKnowledge((k) => ({ ...k, [r.speaker]: change as KnowledgeState }))
-          }
-        }, shownAt - Date.now())
-        later(() => setSpeaking((s) => (s === r.speaker ? null : s)), shownAt + 2200 - Date.now())
-        at = shownAt + 700
-      }
-      queueFreeAt.current = at
+  /** Students answer one after another, each after thinking for a moment. */
+  const showReply = useCallback(
+    (reply: StudentReply) => {
+      const speaker = reply.turn.speaker as PersonaId
+      const now = Date.now()
+      const at = Math.max(now, queueFreeAt.current)
+      const shownAt = at + reply.typingMs
+      later(() => setTyping(speaker), at - now)
+      later(() => {
+        setTyping(null)
+        setSpeaking(speaker)
+        setBubbles((b) => ({ ...b, [speaker]: reply.turn }))
+        setTurns((ts) => [...ts, reply.turn])
+        if (speaker === 'mitu') mitu.current = { ...mitu.current, spokeAt: elapsedRef.current }
+        if (reply.note) note(reply.note)
+        const { event } = reply
+        if (event) setEvents((e) => [...e, event])
+      }, shownAt - now)
+      later(() => setSpeaking((s) => (s === speaker ? null : s)), shownAt + 2200 - now)
+      queueFreeAt.current = shownAt + 700
     },
-    [later, note, personas, script],
+    [later, note],
   )
+
+  useEffect(() => {
+    const pending = timers.current
+    const forget = () => {
+      pending.forEach(window.clearTimeout)
+      pending.clear()
+      queueFreeAt.current = 0
+    }
+    const opened = openClassroom(lesson, {
+      onReady: (now) => {
+        forget()
+        startedAt.current = Date.now() - now.elapsed * 1000
+        setTurns(now.turns)
+        setEvents(now.events)
+        setTyping(null)
+        setListening(null)
+        setThinking(false)
+      },
+      onHeard: (heard) => setListening({ heard }),
+      onTeacherTurn: (turn, move, answered) => {
+        setListening(null)
+        setThinking(!answered)
+        setLastLine({ bn: turn.bn, en: turn.en, move })
+        setTurns((ts) =>
+          ts.some((x) => x.id === turn.id)
+            ? ts.map((x) => (x.id === turn.id ? turn : x))
+            : [...ts, turn],
+        )
+      },
+      onReply: showReply,
+      onNote: note,
+      onTrouble: (message) => {
+        setListening(null)
+        toast({ tone: 'error', title: message })
+      },
+      onConnection: (state, why) => {
+        setConnection({ state, why })
+        if (state === 'open') return
+        setListening(null)
+        setThinking(false)
+      },
+    })
+    room.current = opened
+    return () => {
+      opened.leave()
+      forget()
+    }
+  }, [lesson, note, showReply, toast])
+
+  const send = useCallback((line: TeacherLine) => room.current?.say(line), [])
 
   /** Fake live transcription: types the line out, then sends it. */
   const speak = useCallback(
@@ -149,8 +179,14 @@ export function useClassroom({ personas, script, seats, mode }: Options) {
   )
 
   const toggleMic = useCallback(() => {
-    if (listening) return
-    speak(script.spoken[spokenIdx.current++ % script.spoken.length])
+    if (!REAL_LESSONS) {
+      if (!listening) speak(script.spoken[spokenIdx.current++ % script.spoken.length])
+    } else if (listening) {
+      room.current?.stopListening()
+    } else {
+      setListening({ heard: '' })
+      room.current?.startListening()
+    }
   }, [listening, script.spoken, speak])
 
   const setAutopilot = useCallback(
@@ -166,12 +202,16 @@ export function useClassroom({ personas, script, seats, mode }: Options) {
   const tickRef = useRef<() => void>(() => {})
   useEffect(() => {
     tickRef.current = () => {
+      if (connection.state !== 'open') return
       const t = Math.floor((Date.now() - startedAt.current) / 1000)
       elapsedRef.current = t
       setElapsed(t)
-      const silence = silenceCheck(simRef.current, t)
-      simRef.current = silence.state
-      if (silence.note) note(silence.note)
+      const silence = silenceNote(mitu.current.spokeAt, mitu.current.notedAt, t)
+      if (silence) {
+        mitu.current = { ...mitu.current, notedAt: t }
+        note(silence)
+      }
+      if (t === (minutes - 1) * 60) note('One minute left of the time you planned')
       if (!autopilot) return
       const { start, next } = pilot.current
       const step = script.autopilot[next]
@@ -179,21 +219,15 @@ export function useClassroom({ personas, script, seats, mode }: Options) {
         setAutopilotState(false)
         note('Demo autopilot finished')
       } else if (step && t - start >= step.at) {
-        pilot.current.next += 1
+        pilot.current = { start, next: next + 1 }
         if (mode === 'voice') speak(step)
         else send(step)
       }
     }
   })
-
   useEffect(() => {
-    startedAt.current = Date.now()
     const id = window.setInterval(() => tickRef.current(), 1000)
-    const pending = timers.current
-    return () => {
-      window.clearInterval(id)
-      pending.forEach(window.clearTimeout)
-    }
+    return () => window.clearInterval(id)
   }, [])
 
   const getRun = (): LiveRun => ({
@@ -204,19 +238,19 @@ export function useClassroom({ personas, script, seats, mode }: Options) {
   })
 
   return {
-    sim,
+    connection,
     elapsed,
     turns,
     notes,
-    knowledge: knowledge as Record<PersonaId, KnowledgeState>,
+    knowledge: knowledgeAfter(lesson.seats, events),
     bubbles,
     typing,
     speaking,
     listening,
+    thinking,
     autopilot,
     lastLine,
     send,
-    speak,
     toggleMic,
     setAutopilot,
     getRun,

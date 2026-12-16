@@ -1,0 +1,27 @@
+# Every Monday: OWASP ZAP looks at staging from outside (missing headers, leaked details).
+# It only reads; it does not attack. Turned off until variable FLY_STAGING_ENABLED=true.
+name: ZAP baseline
+
+on:
+  schedule: [{ cron: '0 2 * * 1' }]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zap:
+    if: vars.FLY_STAGING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - https://shikkhok-lab-staging.vercel.app
+          - https://shikkhok-api-staging.fly.dev/api/v1/health
+    steps:
+      - uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ matrix.target }}
+          allow_issue_writing: false
+          artifact_name: zap-${{ strategy.job-index }}

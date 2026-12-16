@@ -1,0 +1,41 @@
+{
+  "id": "DE-05",
+  "title": {
+    "en": "Decimal point separates two whole numbers",
+    "bn": "দশমিক বিন্দু দুটি আলাদা সংখ্যা ভাগ করে"
+  },
+  "topic": "decimals",
+  "description": "The student treats each side of the point as a separate whole number, so 0.9 + 0.3 = 0.12 and 2.5 + 1.7 = 3.12.",
+  "detectionRule": "Adds the digits after the point as a whole number without carrying, e.g. 0.9 + 0.3 = 0.12.",
+  "exampleItem": "0.9 + 0.3 = ?",
+  "exampleWrongAnswer": "0.12",
+  "exampleCorrectAnswer": "1.2",
+  "aiBehaviour": {
+    "says": {
+      "bn": "বামে ০ আর ০ মিলে ০, ডানে ৯ আর ৩ মিলে ১২। তাই ০.১২।",
+      "en": "On the left 0 and 0 is 0, on the right 9 and 3 is 12. So 0.12."
+    },
+    "insistsWhen": "Problems are set as bare numbers with no unit or context.",
+    "convincedBy": "Money: 90 paisa plus 30 paisa is 1 taka 20 paisa, so the answer must be more than 1."
+  },
+  "clearingMoves": [
+    {
+      "kind": "concrete-model",
+      "title": "Paisa add up",
+      "description": "Add 0.9 taka and 0.3 taka with coins and notes.",
+      "example": "\"90 paisa and 30 paisa. Do you have more than one taka?\""
+    },
+    {
+      "kind": "estimation",
+      "title": "Sense check",
+      "description": "Both numbers are close to 1. Can their sum be less than either of them?",
+      "example": "\"0.12 is smaller than 0.9. Did adding make it smaller?\""
+    }
+  ],
+  "nctb": {
+    "classLevel": 7,
+    "chapter": "Chapter 3: Decimals",
+    "learningOutcome": "Add and subtract decimals using place value."
+  },
+  "prevalence": 37
+}

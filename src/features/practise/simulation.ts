@@ -10,12 +10,14 @@ import type {
 
 /**
  * Deterministic classroom engine. No AI: simple rules pick who answers and which scripted line
- * they say. Same inputs always give the same replies, so a demo can be rehearsed.
+ * they say. Same inputs always give the same replies, so a demo can be rehearsed. The backend falls
+ * back on a copy of it (backend/app/domain/classroom_engine.py): change both, then run
+ * `npm run golden`, which exports the cases that keep them equal.
  */
 
 export const STUDENT_ORDER: PersonaId[] = ['rafi', 'mitu', 'sabbir', 'nusrat', 'tanvir']
 
-const DEFAULT_SEATS: Record<PersonaId, string> = {
+export const DEFAULT_SEATS: Record<PersonaId, string> = {
   rafi: 'FR-02',
   mitu: 'FR-03',
   sabbir: 'FR-01',
@@ -42,7 +44,6 @@ export interface SimState {
   students: Record<PersonaId, StudentState>
   turn: number
   modelsShown: number
-  mituFlaggedAt: number
   /** How many times each persona+cue has been used, so lines rotate. */
   used: Record<string, number>
 }
@@ -80,7 +81,7 @@ export function createSim(seats: Partial<Record<PersonaId, string>> = {}): SimSt
       lastSpokeAt: 0,
     }
   }
-  return { students, turn: 0, modelsShown: 0, mituFlaggedAt: 0, used: {} }
+  return { students, turn: 0, modelsShown: 0, used: {} }
 }
 
 const MODEL_RE = /model|draw|picture|roti|bar|মডেল|রুটি|ছবি|আঁক/i
@@ -193,14 +194,12 @@ export function respond(prev: SimState, input: SimInput, { script, names }: SimC
   return { state: s, replies, notes }
 }
 
-/** Called every second: Mitu never volunteers, so flag every 2 minutes she stays silent. */
-export function silenceCheck(prev: SimState, t: number): { state: SimState; note?: string } {
-  const since = Math.max(prev.students.mitu.lastSpokeAt, prev.mituFlaggedAt)
-  if (t - since < 120) return { state: prev }
-  return {
-    state: { ...prev, mituFlaggedAt: t },
-    note: `Mitu has not spoken for ${Math.round((t - prev.students.mitu.lastSpokeAt) / 60)} min`,
-  }
+const SILENCE_SECONDS = 120
+
+/** Mitu never volunteers, so note every 2 minutes that she stays silent. */
+export function silenceNote(spokeAt: number, notedAt: number, now: number): string | undefined {
+  if (now - Math.max(spokeAt, notedAt) < SILENCE_SECONDS) return undefined
+  return `Mitu has not spoken for ${Math.round((now - spokeAt) / 60)} min`
 }
 
 /** Fill `{name}` in a teacher line template. */

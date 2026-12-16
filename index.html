@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
     <meta
       name="description"
       content="Shikkhok Lab helps Class 6, 7, 8 maths teachers in Bangladesh check answer sheets for misconceptions, rehearse reteaching with simulated AI students, and prove learning with a re-check."
@@ -18,16 +21,36 @@
     <meta property="og:image" content="/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0f5132" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- The headings' font, which the biggest text on every page waits for. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hind+Siliguri:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2"
     />
     <title>Shikkhok Lab: Check, Practise, Prove</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown until the app has loaded, which takes seconds on a slow phone connection. -->
+    <div id="root">
+      <p
+        role="status"
+        style="
+          display: grid;
+          place-items: center;
+          min-height: 100dvh;
+          margin: 0;
+          font:
+            700 1.5rem system-ui,
+            sans-serif;
+          color: #0f5132;
+          background: #fbf8f2;
+        "
+      >
+        Shikkhok Lab is loading…
+      </p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

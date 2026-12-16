@@ -13,7 +13,8 @@ import { useToast } from '@/context/useToast'
 import { ReviewTranscript } from '@/features/mentor/ReviewTranscript'
 import { RubricScorePanel } from '@/features/mentor/RubricScorePanel'
 import { useAsync } from '@/lib/useAsync'
-import { getSession, getTeachers, submitMentorReview } from '@/services/mockApi'
+import { messageOf } from '@/lib/validate'
+import { getSession, getTeachers, submitMentorReview } from '@/services/api'
 import type { PracticeSession, RubricScores } from '@/types'
 
 /** A reviewed session starts from the mentor's earlier scores: the coach's, with their adjustments. */
@@ -56,8 +57,14 @@ function Review({ session, teacherName }: { session: PracticeSession; teacherNam
       t: session.transcript.find((t) => t.id === turnId)!.t,
       text,
     }))
-    await submitMentorReview(session.id, scores as RubricScores, pinList)
-    setSubmitting(false)
+    try {
+      await submitMentorReview(session.id, scores as RubricScores, pinList)
+    } catch (e) {
+      toast({ title: 'Review not sent', description: messageOf(e), tone: 'error' })
+      return
+    } finally {
+      setSubmitting(false)
+    }
     setReviewed(true)
     setSheetOpen(false)
     toast({
@@ -133,7 +140,7 @@ export function MentorReviewPage() {
     )
   if (!session.data || !teachers.data)
     return (
-      <div className="space-y-6" aria-busy="true" aria-label="Loading session">
+      <div className="space-y-6" role="status" aria-busy="true" aria-label="Loading session">
         <Skeleton className="h-16 w-2/3" />
         <Skeleton className="h-96" />
       </div>

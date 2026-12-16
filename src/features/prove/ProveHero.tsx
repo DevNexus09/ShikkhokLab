@@ -29,27 +29,37 @@ type ProveHeroProps = { result: ReCheckResult; misconception: Misconception }
 export function ProveHero({ result, misconception }: ProveHeroProps) {
   const after = useCountTo(result.before, result.after)
   const drop = percentDrop(result.before, result.after)
-  const belief = `${misconception.exampleWrongAnswer} > ${misconception.exampleCorrectAnswer}`
+  // "Which is bigger, 1/6 or 1/8?" reads well as "1/8 > 1/6"; other mistakes go by their name.
+  const comparison =
+    misconception.exampleItem.includes('bigger') &&
+    /^[\d./]+$/.test(misconception.exampleWrongAnswer)
+  const belief = comparison
+    ? `${misconception.exampleWrongAnswer} > ${misconception.exampleCorrectAnswer}`
+    : misconception.title.en
 
   return (
     <Card className="overflow-hidden">
       <div className="space-y-5 bg-primary-50 p-5 sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="success" icon={<TrendingDown />}>
-            {drop}% fewer students
-          </Badge>
+          {result.after < result.before && (
+            <Badge tone="success" icon={<TrendingDown />}>
+              {drop}% fewer students
+            </Badge>
+          )}
           <Badge tone="info" icon={<Globe2 />}>
             SDG 4.1 · Measured learning gain
           </Badge>
         </div>
 
         <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-          <MathText text={belief} variant="inline" />: {result.before} students down to{' '}
+          <MathText text={belief} variant="inline" />: {result.before}{' '}
+          {result.after < result.before ? 'students down to' : 'students before, now'}{' '}
           {result.after}
         </h2>
         <p className="sr-only">
           {misconception.id}, {misconception.title.en}: held by {result.before} students before
-          reteaching and {result.after} after, a {drop}% reduction.
+          reteaching and {result.after} after
+          {result.after < result.before && `, a ${drop}% reduction`}.
         </p>
 
         <div aria-hidden="true" className="flex items-center gap-4 sm:gap-8">

@@ -7,6 +7,8 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { Tabs } from '@/components/ui/Tabs'
 import { useToast } from '@/context/useToast'
 import { buildRows } from '@/features/check/answerCells'
+import { checkStepPath } from '@/features/check/checkFormat'
+import { FailedPhotos } from '@/features/check/FailedPhotos'
 import { MisconceptionResultCard } from '@/features/check/MisconceptionResultCard'
 import { ReadCheckCard } from '@/features/check/ReadCheckCard'
 import { ResultsHeader } from '@/features/check/ResultsHeader'
@@ -15,7 +17,8 @@ import { StudentHeatmap } from '@/features/check/StudentHeatmap'
 import { StudentList } from '@/features/check/StudentList'
 import { UnnamedPatterns } from '@/features/check/UnnamedPatterns'
 import { useAsync } from '@/lib/useAsync'
-import { getCheckResults } from '@/services/mockApi'
+import { messageOf } from '@/lib/validate'
+import { confirmAnswer, cropUrl, getCheckResults } from '@/services/api'
 import type { CheckResults, LowConfidenceRead } from '@/types'
 
 const readKey = (r: LowConfidenceRead) => `${r.studentId}:${r.questionNumber}`
@@ -40,24 +43,35 @@ function Section({
   )
 }
 
-function Results({ results }: { results: CheckResults }) {
+function Results({ results: loaded }: { results: CheckResults }) {
   const { toast } = useToast()
+  const [results, setResults] = useState(loaded)
   const { test, section, summary } = results
-  const [resolved, setResolved] = useState<string[]>([])
+  const [saving, setSaving] = useState<string>()
   const rows = useMemo(() => buildRows(results), [results])
 
-  const pending = test.lowConfidence.filter((r) => !resolved.includes(readKey(r)))
+  const pending = test.lowConfidence
+  const resolved = loaded.test.lowConfidence.length - pending.length
   const sheetsToCheck = new Set(pending.map((r) => r.studentId)).size
+  const seen = new Set(test.answers.map((a) => a.studentId))
+  const missing = section.students.filter((s) => !seen.has(s.id))
   const studentOf = (id: string) => section.students.find((s) => s.id === id)
 
-  function resolve(read: LowConfidenceRead, answer: string) {
-    const left = pending.length - 1
-    setResolved((r) => [...r, readKey(read)])
-    toast({
-      title: `Q${read.questionNumber} saved as ${answer}`,
-      description: left ? `${left} reads left to check.` : 'Every answer is now checked.',
-      tone: 'success',
-    })
+  async function resolve(read: LowConfidenceRead, answer: string) {
+    setSaving(readKey(read))
+    try {
+      const after = await confirmAnswer(test.id, read.studentId, read.questionNumber, answer)
+      const left = after.test.lowConfidence.length
+      setResults(after)
+      toast({
+        title: `Q${read.questionNumber} saved as ${answer || 'empty'}`,
+        description: left ? `${left} reads left to check.` : 'Every answer is now checked.',
+        tone: 'success',
+      })
+    } catch (e) {
+      toast({ title: 'Not saved', description: messageOf(e), tone: 'error' })
+    }
+    setSaving(undefined)
   }
 
   const views = [
@@ -93,7 +107,17 @@ function Results({ results }: { results: CheckResults }) {
   return (
     <div className="space-y-8">
       <ResultsHeader results={results} needCheck={sheetsToCheck} />
-      <ResultsStats results={results} resolvedReads={resolved.length} />
+      {missing.length > 0 && (
+        <p className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-info-100 bg-info-50 p-4 text-info-700">
+          {missing.length} of {section.students.length} students have no sheet here yet.
+          <ButtonLink to={checkStepPath(test.id, 'upload')} variant="outline" size="sm">
+            Add more photos
+          </ButtonLink>
+        </p>
+      )}
+      <ResultsStats results={results} resolvedReads={resolved} />
+
+      <FailedPhotos testId={test.id} missing={missing} />
 
       <Section
         title="What your class holds"
@@ -116,8 +140,10 @@ function Results({ results }: { results: CheckResults }) {
               <li key={readKey(r)}>
                 <ReadCheckCard
                   read={r}
+                  photoUrl={cropUrl(test.id, r)}
+                  busy={saving !== undefined}
                   student={studentOf(r.studentId)}
-                  onResolve={(answer) => resolve(r, answer)}
+                  onResolve={(answer) => void resolve(r, answer)}
                 />
               </li>
             ))}
@@ -152,7 +178,7 @@ export function CheckResultsPage() {
     )
   if (!data)
     return (
-      <div className="space-y-6" aria-busy="true" aria-label="Loading results">
+      <div className="space-y-6" role="status" aria-busy="true" aria-label="Loading results">
         <Skeleton className="h-16 w-2/3" />
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (

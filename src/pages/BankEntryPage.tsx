@@ -11,7 +11,7 @@ import { Tabs } from '@/components/ui/Tabs'
 import { Behaves, Clears, Detect, Nctb } from '@/features/bank/EntryParts'
 import { SeenInClasses } from '@/features/bank/SeenInClasses'
 import { useAsync } from '@/lib/useAsync'
-import { getBankEntry } from '@/services/mockApi'
+import { getBankEntry } from '@/services/api'
 import type { Misconception } from '@/types'
 
 type EntrySection = {
@@ -159,7 +159,7 @@ export function BankEntryPage() {
     )
   if (!data)
     return (
-      <div className="space-y-6" aria-busy="true" aria-label="Loading entry">
+      <div className="space-y-6" role="status" aria-busy="true" aria-label="Loading entry">
         <Skeleton className="h-16 w-2/3" />
         <Skeleton className="h-96" />
       </div>
